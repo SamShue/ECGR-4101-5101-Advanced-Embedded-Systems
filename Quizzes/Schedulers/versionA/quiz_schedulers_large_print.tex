@@ -1,0 +1,152 @@
+\documentclass[20pt]{extarticle}
+
+% Large-print accommodation copy: bigger base font, single column, tighter
+% (but still usable) answer space to avoid excessive page count.
+\usepackage[top=0.3in, bottom=0.3in, left=0.35in, right=0.35in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Ragged-right text avoids overfull lines caused by long inline \texttt{}
+% identifiers at this large font size, and is also friendlier to read.
+\RaggedRight
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.45in}
+
+% Set this to the letter identifying this quiz version (e.g. A, B).
+\newcommand{\quizVersion}{A}
+
+\definecolor{taskorange}{RGB}{255,171,64}
+
+\tikzset{
+  ev/.style={star, star points=10, star point ratio=0.55,
+    fill=taskorange, text=black, draw=none, font=\bfseries\small,
+    align=center, minimum size=1.3cm, inner sep=0pt},
+}
+
+% Left-aligned (not centered) list of the four MCQ options, used instead of
+% a centered block so long options wrap readably at this large font size.
+\newcommand{\lpoptions}[4]{%
+\begin{itemize}[leftmargin=1.6em, itemsep=10pt, topsep=6pt, label={}]
+\item \textbf{(A)} #1
+\item \textbf{(B)} #2
+\item \textbf{(C)} #3
+\item \textbf{(D)} #4
+\end{itemize}}
+
+% Blank timeline axis (0--110 us in 10 us steps) and the three lanes
+% (TaskA, TaskB, Idle) used by Question 1, enlarged for large print.
+\newcommand{\schedAxis}{%
+  \foreach \t in {0,10,...,110} {
+    \draw[gray!55, dash pattern=on 2pt off 2pt] (\t/10,-0.6) -- (\t/10,3.0);
+    \node[below, font=\footnotesize, gray!70] at (\t/10,-0.6) {\t};
+  }
+  \node[anchor=east, font=\footnotesize, gray!70] at (-0.25,-1.15) {Time (us):};
+  \node[anchor=east, font=\normalsize] at (-0.35,2) {TaskA:};
+  \node[anchor=east, font=\normalsize] at (-0.35,1) {TaskB:};
+  \node[anchor=east, font=\normalsize] at (-0.35,0) {Idle:};
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    \textbf{ECGR 4101/5101 --- Advanced Embedded Systems}\par
+    \textbf{Quiz 3: Schedulers --- Version \quizVersion\ (Large Print)}\\[6pt]
+    Name: \makebox[2.3in]{\hrulefill} \quad Date: \makebox[1.4in]{\hrulefill}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.05in}
+\textit{For Question 1, complete the timeline diagram and answer the short follow-up questions. For Question 2, circle the letter of the correct answer.}
+
+\vspace{0.05in}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=2pt]
+
+\item \textbf{(6 points)} Two threads are managed by a preemptive, priority-based scheduler with no time slicing. \texttt{TaskA} has higher priority than \texttt{TaskB} (the scheduler's idle thread is lower priority than both, and only runs when neither is ready).
+
+\begin{itemize}[leftmargin=*, itemsep=4pt, topsep=4pt]
+  \item \textbf{TaskA}: event-driven. Each time its event occurs, it runs for 20~us. Its event occurs once, at t = 30~us.
+  \item \textbf{TaskB}: periodic. Each time it runs it takes 40~us to finish, and it becomes ready again 10~us after the completion of its \emph{previous} run. It starts at t = 0~us.
+\end{itemize}
+
+\newpage
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=10pt]
+\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm, y=0.95cm, >={Stealth[length=4mm]}]
+  \schedAxis
+  \node[ev] (ev1) at (3,4.0) {TaskA\\Event!};
+  \draw[->, taskorange, line width=2.5pt] (ev1.south) -- (3,2.42);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[resume, label=(\alph*), leftmargin=*, itemsep=10pt]
+\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}? \makebox[2in]{\hrulefill}
+
+\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
+
+\vspace{0.3in}
+\noindent\hrulefill
+\end{enumerate}
+
+\newpage
+
+\item \textbf{(4 points)} Basic scheduling and thread concepts.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=10pt]
+\item \textbf{(1 point)} What is a context switch?
+
+\lpoptions{The OS saving and restoring a thread's register state so it can pause and later resume exactly where it left off}{The permanent transfer of a variable's value from one thread to another}{The moment a thread calls a function defined in a different thread}{The process of recompiling code for a different target processor}
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[resume, label=(\alph*), leftmargin=*, itemsep=10pt]
+\item \textbf{(1 point)} Which statement correctly distinguishes preemptive scheduling from cooperative scheduling?
+
+\lpoptions{Preemptive scheduling only runs one task per power cycle; cooperative scheduling can run many}{In preemptive scheduling a higher-priority task can forcibly interrupt a running task; in cooperative scheduling a task keeps running until it voluntarily yields}{Cooperative scheduling requires specialized interrupt hardware that preemptive scheduling does not}{There is no real difference -- the two terms describe the same behavior}
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[resume, label=(\alph*), leftmargin=*, itemsep=10pt]
+\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+
+\lpoptions{To give the scheduler something to run whenever every other thread is blocked or suspended}{To periodically reset the stack pointer of every other thread}{To permanently hold the highest priority in the system}{To replace the need for a hardware timer interrupt}
+
+\item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
+
+\lpoptions{A fixed, equal time slice assigned to each, elapsing in strict rotation}{Whichever one is currently running keeps running until it blocks, yields, or finishes (or a higher-priority thread preempts both)}{Whichever thread was created first in the code always keeps running forever}{The compiler decides, once, at build time, and this cannot change at runtime}
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

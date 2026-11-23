@@ -1,0 +1,247 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Set this to the letter identifying this quiz version (e.g. A, B).
+\newcommand{\quizVersion}{A}
+
+% Solution text (answers, derivation steps) is shown in red throughout this guide.
+\newcommand{\sol}[1]{\textcolor{red}{#1}}
+
+\definecolor{taskblue}{RGB}{74,134,232}
+\definecolor{taskgreen}{RGB}{52,168,83}
+\definecolor{idlegray}{RGB}{189,189,189}
+\definecolor{taskorange}{RGB}{255,171,64}
+
+\tikzset{
+  ev/.style={star, star points=10, star point ratio=0.55,
+    fill=taskorange, text=black, draw=none, font=\bfseries\scriptsize,
+    align=center, minimum size=0.9cm, inner sep=0pt},
+}
+
+% Blank timeline axis and the three lanes (TaskA, TaskB, Idle), parameterized
+% on the final time tick #1 (in 10 us steps) so both versions can reuse it.
+\newcommand{\schedAxis}[1]{%
+  \foreach \t in {0,10,...,#1} {
+    \draw[gray!55, dash pattern=on 2pt off 2pt] (\t/10,-0.5) -- (\t/10,2.6);
+    \node[below, font=\scriptsize, gray!70] at (\t/10,-0.5) {\t};
+  }
+  \node[anchor=east, font=\scriptsize, gray!70] at (-0.2,-0.95) {Time (us):};
+  \node[anchor=east, font=\small] at (-0.3,2) {TaskA:};
+  \node[anchor=east, font=\small] at (-0.3,1) {TaskB:};
+  \node[anchor=east, font=\small] at (-0.3,0) {Idle:};
+}
+
+% Solved-schedule bar: a filled rectangle from time #1 to time #2 (in 10 us
+% steps, matching \schedAxis's x coordinates) in lane #3 (2=TaskA, 1=TaskB,
+% 0=Idle), filled with color #4.
+\newcommand{\taskbar}[4]{%
+  \draw[fill=#4, draw=black!55] (#1,#3-0.32) rectangle (#2,#3+0.32);
+}
+
+% Header matching the quiz layout, with an "Answer Key" label in place of the Name/Date fields.
+\newcommand{\solutionsHeader}{%
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 3: Schedulers --- Version \quizVersion\ (Solutions Guide)}\\[8pt]
+    \textbf{Answer Key}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.1in}
+\textit{The correct choice for each question is shown in \sol{red}, along with the solved timeline diagram.}
+
+\vspace{0.1in}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\quizVersion}{A}
+\solutionsHeader
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(6 points)} Two threads are managed by a preemptive, priority-based scheduler with no time slicing. \texttt{TaskA} has higher priority than \texttt{TaskB} (the scheduler's idle thread is lower priority than both, and only runs when neither is ready).
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskA}: event-driven. Each time its event occurs, it runs for 20~us. Its event occurs once, at t = 30~us.
+  \item \textbf{TaskB}: periodic. Each time it runs it takes 40~us to finish, and it becomes ready again 10~us after the completion of its \emph{previous} run. It starts at t = 0~us.
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
+  \schedAxis{110}
+  \taskbar{0}{3}{1}{taskgreen}   % TaskB release 1: 0-30 us (partial, 30 of 40)
+  \taskbar{3}{5}{2}{taskblue}    % TaskA event @30, runs 30-50
+  \taskbar{5}{6}{1}{taskgreen}   % TaskB resumes 50-60 (final 10, completes)
+  \taskbar{6}{7}{0}{idlegray}    % Idle 60-70
+  \taskbar{7}{11}{1}{taskgreen}  % TaskB release 2 @70, runs 70-110
+  \node[ev] (ev1) at (3,3.3) {TaskA\\Event!};
+  \draw[->, taskorange, line width=2pt] (ev1.south) -- (3,2.35);
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}?\quad \sol{t = 30~us}
+
+\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
+
+\sol{Between t = 60~us and t = 70~us, \texttt{TaskB} has already finished its first 40~us run (completing at t = 60~us) but is not re-released until 10~us after that completion, i.e. t = 70~us. \texttt{TaskA} has no more events in this window, so there is genuinely nothing ready to run between t = 60~us and t = 70~us -- the processor sits idle rather than \texttt{TaskB} starting early, because \texttt{TaskB} is not yet ready.}
+\end{enumerate}
+
+\item \textbf{(4 points)} Basic scheduling and thread concepts.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=8pt]
+
+\item \textbf{(1 point)} What is a context switch?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\sol{\textbf{(A)} The OS saving and restoring a thread's register state so it can pause and later resume exactly where it left off} & \textbf{(B)} The permanent transfer of a variable's value from one thread to another \\[3pt]
+\textbf{(C)} The moment a thread calls a function defined in a different thread & \textbf{(D)} The process of recompiling code for a different target processor \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Which statement correctly distinguishes preemptive scheduling from cooperative scheduling?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\textbf{(A)} Preemptive scheduling only runs one task per power cycle; cooperative scheduling can run many & \sol{\textbf{(B)} In preemptive scheduling a higher-priority task can forcibly interrupt a running task; in cooperative scheduling a task keeps running until it voluntarily yields} \\[3pt]
+\textbf{(C)} Cooperative scheduling requires specialized interrupt hardware that preemptive scheduling does not & \textbf{(D)} There is no real difference -- the two terms describe the same behavior \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\sol{\textbf{(A)} To give the scheduler something to run whenever every other thread is blocked or suspended} & \textbf{(B)} To periodically reset the stack pointer of every other thread \\[3pt]
+\textbf{(C)} To permanently hold the highest priority in the system & \textbf{(D)} To replace the need for a hardware timer interrupt \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\textbf{(A)} A fixed, equal time slice assigned to each, elapsing in strict rotation & \sol{\textbf{(B)} Whichever one is currently running keeps running until it blocks, yields, or finishes (or a higher-priority thread preempts both)} \\[3pt]
+\textbf{(C)} Whichever thread was created first in the code always keeps running forever & \textbf{(D)} The compiler decides, once, at build time, and this cannot change at runtime \\
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\quizVersion}{B}
+\solutionsHeader
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(6 points)} Two threads are managed by a preemptive, priority-based scheduler with no time slicing. \texttt{TaskA} has higher priority than \texttt{TaskB} (the scheduler's idle thread is lower priority than both, and only runs when neither is ready).
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskA}: event-driven. Each time its event occurs, it runs for 15~us. Its event occurs once, at t = 20~us.
+  \item \textbf{TaskB}: periodic. Each time it runs it takes 35~us to finish, and it becomes ready again 15~us after the completion of its \emph{previous} run. It starts at t = 0~us.
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 100~us, showing which thread (or the idle thread) has the processor at every point in time.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
+  \schedAxis{100}
+  \taskbar{0}{2}{1}{taskgreen}   % TaskB release 1: 0-20 us (partial, 20 of 35)
+  \taskbar{2}{3.5}{2}{taskblue}  % TaskA event @20, runs 20-35
+  \taskbar{3.5}{5}{1}{taskgreen} % TaskB resumes 35-50 (final 15, completes)
+  \taskbar{5}{6.5}{0}{idlegray}  % Idle 50-65
+  \taskbar{6.5}{10}{1}{taskgreen}% TaskB release 2 @65, runs 65-100
+  \node[ev] (ev1) at (2,3.3) {TaskA\\Event!};
+  \draw[->, taskorange, line width=2pt] (ev1.south) -- (2,2.35);
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}?\quad \sol{t = 20~us}
+
+\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
+
+\sol{Between t = 50~us and t = 65~us, \texttt{TaskB} has already finished its first 35~us run (completing at t = 50~us) but is not re-released until 15~us after that completion, i.e. t = 65~us. \texttt{TaskA} has no more events in this window, so there is genuinely nothing ready to run between t = 50~us and t = 65~us -- the processor sits idle rather than \texttt{TaskB} starting early, because \texttt{TaskB} is not yet ready.}
+\end{enumerate}
+
+\item \textbf{(4 points)} Basic scheduling and thread concepts.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=8pt]
+
+\item \textbf{(1 point)} What is a context switch?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\textbf{(A)} The permanent transfer of a variable's value from one thread to another & \textbf{(B)} The process of recompiling code for a different target processor \\[3pt]
+\sol{\textbf{(C)} The OS saving and restoring a thread's register state so it can pause and later resume exactly where it left off} & \textbf{(D)} The moment a thread calls a function defined in a different thread \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Which statement correctly distinguishes preemptive scheduling from cooperative scheduling?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\textbf{(A)} Cooperative scheduling requires specialized interrupt hardware that preemptive scheduling does not & \textbf{(B)} There is no real difference -- the two terms describe the same behavior \\[3pt]
+\textbf{(C)} Preemptive scheduling only runs one task per power cycle; cooperative scheduling can run many & \sol{\textbf{(D)} In preemptive scheduling a higher-priority task can forcibly interrupt a running task; in cooperative scheduling a task keeps running until it voluntarily yields} \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\textbf{(A)} To replace the need for a hardware timer interrupt & \textbf{(B)} To periodically reset the stack pointer of every other thread \\[3pt]
+\sol{\textbf{(C)} To give the scheduler something to run whenever every other thread is blocked or suspended} & \textbf{(D)} To permanently hold the highest priority in the system \\
+\end{tabular}
+\end{center}
+
+\item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
+
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\sol{\textbf{(A)} Whichever one is currently running keeps running until it blocks, yields, or finishes (or a higher-priority thread preempts both)} & \textbf{(B)} The compiler decides, once, at build time, and this cannot change at runtime \\[3pt]
+\textbf{(C)} A fixed, equal time slice assigned to each, elapsing in strict rotation & \textbf{(D)} Whichever thread was created first in the code always keeps running forever \\
+\end{tabular}
+\end{center}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

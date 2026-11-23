@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.4in, bottom=0.4in, left=0.6in, right=0.6in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Set this to the letter identifying this quiz version (e.g. A, B).
+\newcommand{\quizVersion}{B}
+
+\definecolor{taskorange}{RGB}{255,171,64}
+
+\tikzset{
+  ev/.style={star, star points=10, star point ratio=0.55,
+    fill=taskorange, text=black, draw=none, font=\bfseries\scriptsize,
+    align=center, minimum size=0.9cm, inner sep=0pt},
+}
+
+% Blank timeline axis (0--100 us in 10 us steps) and the three lanes
+% (TaskA, TaskB, Idle) used by Question 1.
+\newcommand{\schedAxis}{%
+  \foreach \t in {0,10,...,100} {
+    \draw[gray!55, dash pattern=on 2pt off 2pt] (\t/10,-0.5) -- (\t/10,2.6);
+    \node[below, font=\scriptsize, gray!70] at (\t/10,-0.5) {\t};
+  }
+  \node[anchor=east, font=\scriptsize, gray!70] at (-0.2,-0.95) {Time (us):};
+  \node[anchor=east, font=\small] at (-0.3,2) {TaskA:};
+  \node[anchor=east, font=\small] at (-0.3,1) {TaskB:};
+  \node[anchor=east, font=\small] at (-0.3,0) {Idle:};
+}
+
+% Lays out four multiple-choice answers in a compact 2x2 grid.
+\newcommand{\mcfour}[4]{%
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+#1 & #2 \\[3pt]
+#3 & #4 \\
+\end{tabular}
+\end{center}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 3: Schedulers --- Version \quizVersion}\\[8pt]
+    Name: \makebox[2in]{\hrulefill} \quad Date: \makebox[1.1in]{\hrulefill}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.05in}
+\textit{For Question 1, complete the timeline diagram and answer the short follow-up questions in the space provided. For Question 2, circle the letter of the correct answer.}
+
+\vspace{0.05in}
+
+\setlist[enumerate]{topsep=0pt, itemsep=2pt, parsep=0pt}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=3pt]
+
+\item \textbf{(6 points)} Two threads are managed by a preemptive, priority-based scheduler with no time slicing. \texttt{TaskA} has higher priority than \texttt{TaskB} (the scheduler's idle thread is lower priority than both, and only runs when neither is ready).
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskA}: event-driven. Each time its event occurs, it runs for 15~us. Its event occurs once, at t = 20~us.
+  \item \textbf{TaskB}: periodic. Each time it runs it takes 35~us to finish, and it becomes ready again 15~us after the completion of its \emph{previous} run. It starts at t = 0~us.
+\end{itemize}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=3pt]
+
+\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 100~us, showing which thread (or the idle thread) has the processor at every point in time.
+
+\begin{center}
+\begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
+  \schedAxis
+  \node[ev] (ev1) at (2,3.3) {TaskA\\Event!};
+  \draw[->, taskorange, line width=2pt] (ev1.south) -- (2,2.35);
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}? \makebox[1.2in]{\hrulefill}
+
+\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
+
+\vspace{0.18in}
+\noindent\hrulefill
+
+\end{enumerate}
+
+\item \textbf{(4 points)} Basic scheduling and thread concepts.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=3pt]
+
+\item \textbf{(1 point)} What is a context switch?
+
+\mcfour{\textbf{(A)} The permanent transfer of a variable's value from one thread to another}{\textbf{(B)} The process of recompiling code for a different target processor}{\textbf{(C)} The OS saving and restoring a thread's register state so it can pause and later resume exactly where it left off}{\textbf{(D)} The moment a thread calls a function defined in a different thread}
+
+\item \textbf{(1 point)} Which statement correctly distinguishes preemptive scheduling from cooperative scheduling?
+
+\mcfour{\textbf{(A)} Cooperative scheduling requires specialized interrupt hardware that preemptive scheduling does not}{\textbf{(B)} There is no real difference -- the two terms describe the same behavior}{\textbf{(C)} Preemptive scheduling only runs one task per power cycle; cooperative scheduling can run many}{\textbf{(D)} In preemptive scheduling a higher-priority task can forcibly interrupt a running task; in cooperative scheduling a task keeps running until it voluntarily yields}
+
+\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+
+\mcfour{\textbf{(A)} To replace the need for a hardware timer interrupt}{\textbf{(B)} To periodically reset the stack pointer of every other thread}{\textbf{(C)} To give the scheduler something to run whenever every other thread is blocked or suspended}{\textbf{(D)} To permanently hold the highest priority in the system}
+
+\item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
+
+\mcfour{\textbf{(A)} Whichever one is currently running keeps running until it blocks, yields, or finishes (or a higher-priority thread preempts both)}{\textbf{(B)} The compiler decides, once, at build time, and this cannot change at runtime}{\textbf{(C)} A fixed, equal time slice assigned to each, elapsing in strict rotation}{\textbf{(D)} Whichever thread was created first in the code always keeps running forever}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
