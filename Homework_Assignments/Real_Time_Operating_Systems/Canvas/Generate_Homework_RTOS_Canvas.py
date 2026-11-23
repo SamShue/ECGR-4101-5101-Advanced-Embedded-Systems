@@ -8,7 +8,7 @@ self-contained HTML file per variant (student / instructor key). Two
 diagrams are drawn with matplotlib and embedded as base64 data URIs, so the
 HTML can be pasted straight into Canvas's Rich Content Editor "</> HTML
 Editor" view with no separate file upload: the priority-inversion timeline
-used in Problem 6, and the Problem 3 scheduling-exercise timeline (blank
+used in Problem 5, and the Problem 2 scheduling-exercise timeline (blank
 for the student version, solved for the instructor key). The same PNGs are
 also written to ./build/images/.
 
@@ -80,7 +80,7 @@ def draw_priority_inversion(path: Path) -> None:
     plt.close(fig)
 
 
-# Solved schedule for the Problem 3 scheduling exercise: (start_us, end_us,
+# Solved schedule for the Problem 2 scheduling exercise: (start_us, end_us,
 # lane, color). Lanes: 3=TaskH, 2=TaskM, 1=TaskL, 0=Idle. Matches the
 # \taskbar entries in ../LaTeX/homework_rtos.tex exactly.
 SCHED_SEGMENTS = [
@@ -107,7 +107,7 @@ SCHED_EVENTS = [
 
 
 def draw_scheduling_timeline(path: Path, show_solution: bool) -> None:
-    """Problem 3 scheduling-exercise timeline from t=0 to t=200 us across
+    """Problem 2 scheduling-exercise timeline from t=0 to t=200 us across
     the TaskH/TaskM/TaskL/Idle lanes. Blank except for the event markers
     when show_solution is False (student copy); filled in with the solved
     schedule from SCHED_SEGMENTS when True (instructor key)."""
@@ -164,114 +164,7 @@ def lettered_list(items) -> str:
     return '<ol type="a">\n' + "\n".join(items) + "\n</ol>"
 
 
-CODE_BLOCK = """
-<pre style="background:#f4f4f4; padding:10px; border:1px solid #ccc;"><code>void motorStepTask(void) {
-  while (getTick() - lastStepTime &lt; 500);   // busy-wait right here
-  stepMotorForward();
-  lastStepTime = getTick();
-}
-
-void stopButtonTask(void) {
-  if (stopButtonPressed())
-    haltMotor();
-}
-
-while (1) {
-  motorStepTask();
-  stopButtonTask();
-}
-</code></pre>
-"""
-
-
 def build_body(diagram_uri: str, sched_uri: str, key: bool) -> str:
-    p1 = [
-        question(
-            "Explain why a quick press-and-release of the stop button is "
-            "likely to go completely undetected if it happens while "
-            "<code>motorStepTask()</code> is busy-waiting, even though "
-            "<code>stopButtonTask()</code> is called again and again inside "
-            "the same <code>while(1)</code> loop.",
-            4,
-            "While <code>motorStepTask()</code> is stuck in its busy-wait "
-            "loop, control never returns to the <code>while(1)</code> loop, "
-            "so <code>stopButtonTask()</code> cannot run at all for up to "
-            "500&nbsp;ms at a time. If the operator presses and releases the "
-            "button entirely within that window, the input pin has already "
-            "returned to its unpressed level by the time "
-            "<code>stopButtonTask()</code> finally checks it, so the press "
-            "is never seen at all &mdash; for a safety-related function like "
-            "this, that is a serious problem, not just an inconvenience.", key),
-        question(
-            "Suppose <code>motorStepTask()</code> is rewritten so that it "
-            "checks the elapsed time and returns immediately if 500&nbsp;ms "
-            "have not yet passed, stepping the motor and returning only once "
-            "they have &mdash; without ever busy-waiting inside the function. "
-            "What is this general style of scheduling called, and what does "
-            "it mean, conceptually, for a task to &ldquo;cooperate&rdquo; "
-            "with the rest of the system?",
-            4,
-            "This is cooperative scheduling. &ldquo;Cooperating&rdquo; means "
-            "each task is written so that it voluntarily and quickly gives "
-            "up the CPU (by returning or otherwise yielding) rather than "
-            "holding onto it, trusting that the other tasks will do the "
-            "same.", key),
-        question(
-            "This rewritten <code>motorStepTask()</code> still needs a "
-            "variable like <code>lastStepTime</code> to remember the tick "
-            "count from the last time it ran. Explain why this value cannot "
-            "simply be a local variable declared inside "
-            "<code>motorStepTask()</code>, and what this implies about what "
-            "a &ldquo;thread&rdquo; running under an RTOS needs to have of "
-            "its own that a plain function call does not.",
-            5,
-            "A local variable's storage (the function's stack frame) is "
-            "destroyed the moment the function returns, so a local "
-            "<code>lastStepTime</code> would be reset to garbage every "
-            "single call instead of remembering the previous step time. A "
-            "thread needs its own persistent storage &mdash; in particular, "
-            "its own stack and saved execution context &mdash; that survives "
-            "across the many separate &ldquo;turns&rdquo; it is given, which "
-            "is exactly what an RTOS sets up for each thread it creates.", key),
-        question(
-            "Now suppose the stop button is instead wired to trigger a "
-            "hardware interrupt the instant it is pressed, and the interrupt "
-            "handler itself halts the motor (rather than the main loop "
-            "periodically asking &ldquo;has the button been pressed?&rdquo;). "
-            "What general term describes this style of handling the "
-            "stop-button task compared to the cooperative version in part "
-            "(b), and why does it no longer matter how long "
-            "<code>motorStepTask()</code> takes between checks, or how brief "
-            "the button press is?",
-            4,
-            "This is preemptive scheduling/servicing: the button press "
-            "itself forcibly interrupts whatever is currently running, "
-            "rather than waiting for that code to voluntarily check whether "
-            "the button is pressed. Because the hardware guarantees the "
-            "handler runs immediately on the press, it no longer matters how "
-            "long <code>motorStepTask()</code> takes between checks, nor "
-            "whether the press-and-release happens faster than the main "
-            "loop could have polled for it.", key),
-        question(
-            "As an application grows to include many tasks with very "
-            "different timing requirements (some periodic, some triggered "
-            "by external events, some with strict deadlines), explain why "
-            "hand-coding all of their interactions inside one big "
-            "<code>while(1)</code> loop &mdash; even a carefully cooperative "
-            "one &mdash; eventually becomes impractical. What part of an "
-            "RTOS exists specifically to take over this responsibility?",
-            5,
-            "With only a handful of tasks it is feasible for a programmer to "
-            "reason about every possible ordering and timing interaction by "
-            "hand, but as the number of tasks grows, the number of possible "
-            "interleavings and worst-case delays grows far faster, making it "
-            "increasingly difficult (and eventually impossible in practice) "
-            "to guarantee by inspection that no task will miss a deadline or "
-            "block another for too long. The scheduler is the part of an "
-            "RTOS that takes over the job of deciding, at every moment, "
-            "which ready task should run next.", key),
-    ]
-
     p2 = [
         question(
             "In your own words, define what a &ldquo;thread&rdquo; is in "
@@ -611,19 +504,10 @@ def build_body(diagram_uri: str, sched_uri: str, key: bool) -> str:
                  "the Idle thread.")
 
     return f"""
-<h2>Problem 1: From Busy-Waiting to a Scheduler</h2>
-<p>Consider an embedded application controlling a small conveyor belt.
-Among other things, it needs to pulse a stepper motor forward once every
-500&nbsp;ms to keep the belt moving, and it also needs to react as quickly
-as possible whenever an operator presses a momentary safety-stop button
-wired to a digital input pin. A first attempt at this is written as:</p>
-{CODE_BLOCK}
-{lettered_list(p1)}
-
-<h2>Problem 2: Threads, Context Switches, and Scheduling Policies</h2>
+<h2>Problem 1: Threads, Context Switches, and Scheduling Policies</h2>
 {lettered_list(p2)}
 
-<h2>Problem 3: Scheduling Exercise</h2>
+<h2>Problem 2: Scheduling Exercise</h2>
 <p>Three threads are managed by a preemptive, priority-based scheduler with
 <strong>no time slicing</strong>. From highest to lowest priority, they are:
 <code>TaskH</code>, then <code>TaskM</code>, then <code>TaskL</code> (the
@@ -648,17 +532,17 @@ in time, and mark where any preemptions happen.</p>
   style="max-width:100%;"></p>
 {lettered_list(p_sched)}
 
-<h2>Problem 4: Real-Time Behavior and Determinism</h2>
+<h2>Problem 3: Real-Time Behavior and Determinism</h2>
 {lettered_list(p3)}
 
-<h2>Problem 5: Synchronization with Queues and Semaphores</h2>
+<h2>Problem 4: Synchronization with Queues and Semaphores</h2>
 <p>Suppose one thread continually produces data (for example, samples read
 from a sensor) and a second thread continually consumes that data (for
 example, computing a running average) by sharing a common buffer between
 them.</p>
 {lettered_list(p4)}
 
-<h2>Problem 6: Mutexes and Priority Inversion</h2>
+<h2>Problem 5: Mutexes and Priority Inversion</h2>
 <p>The timeline below shows three threads of different priority:
 <code>TaskH</code> (high priority), <code>TaskM</code> (medium priority),
 and <code>TaskL</code> (low priority). <code>TaskL</code> and
