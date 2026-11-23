@@ -4,11 +4,13 @@ Build the Canvas-friendly HTML version of the "Real-Time Operating Systems"
 homework.
 
 Produces the same problems as ../LaTeX/homework_rtos.tex, as a single
-self-contained HTML file per variant (student / instructor key). The
-priority-inversion timeline used in Problem 5 is drawn with matplotlib and
-embedded as a base64 data URI, so the HTML can be pasted straight into
-Canvas's Rich Content Editor "</> HTML Editor" view with no separate file
-upload. The same PNG is also written to ./build/images/.
+self-contained HTML file per variant (student / instructor key). Two
+diagrams are drawn with matplotlib and embedded as base64 data URIs, so the
+HTML can be pasted straight into Canvas's Rich Content Editor "</> HTML
+Editor" view with no separate file upload: the priority-inversion timeline
+used in Problem 6, and the Problem 3 scheduling-exercise timeline (blank
+for the student version, solved for the instructor key). The same PNGs are
+also written to ./build/images/.
 
 Usage:
     python Generate_Homework_RTOS_Canvas.py
@@ -27,6 +29,8 @@ HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
 IMAGES_DIR = BUILD / "images"
 DIAGRAM_PATH = IMAGES_DIR / "priority_inversion.png"
+SCHED_BLANK_PATH = IMAGES_DIR / "scheduling_blank.png"
+SCHED_KEY_PATH = IMAGES_DIR / "scheduling_key.png"
 
 sys.dont_write_bytecode = True
 
@@ -76,6 +80,71 @@ def draw_priority_inversion(path: Path) -> None:
     plt.close(fig)
 
 
+# Solved schedule for the Problem 3 scheduling exercise: (start_us, end_us,
+# lane, color). Lanes: 3=TaskH, 2=TaskM, 1=TaskL, 0=Idle. Matches the
+# \taskbar entries in ../LaTeX/homework_rtos.tex exactly.
+SCHED_SEGMENTS = [
+    (0, 25, 2, "#4a86e8"),     # TaskM release 1
+    (25, 40, 1, "#34a853"),    # TaskL starts @20 (ready), runs 25-40
+    (40, 65, 2, "#4a86e8"),    # TaskM release 2 @40, runs 40-65
+    (65, 70, 1, "#34a853"),    # TaskL resumes 65-70
+    (70, 85, 3, "#ffab40"),    # TaskH event @70, runs 70-85
+    (85, 110, 2, "#4a86e8"),   # TaskM release 3 @85, runs 85-110
+    (110, 125, 1, "#34a853"),  # TaskL resumes 110-125
+    (125, 150, 2, "#4a86e8"),  # TaskM release 4 @125, runs 125-150
+    (150, 165, 3, "#ffab40"),  # TaskH event @150, runs 150-165
+    (165, 190, 2, "#4a86e8"),  # TaskM release 5 @165, runs 165-190
+    (190, 195, 1, "#34a853"),  # TaskL resumes 190-195, finishes
+    (195, 200, 0, "#bdbdbd"),  # Idle 195-200
+]
+
+# TaskH/TaskL event markers: (time_us, label, color, lane).
+SCHED_EVENTS = [
+    (20, "TaskL\nEvent!", "#34a853", 1),
+    (70, "TaskH\nEvent!", "#ffab40", 3),
+    (150, "TaskH\nEvent!", "#ffab40", 3),
+]
+
+
+def draw_scheduling_timeline(path: Path, show_solution: bool) -> None:
+    """Problem 3 scheduling-exercise timeline from t=0 to t=200 us across
+    the TaskH/TaskM/TaskL/Idle lanes. Blank except for the event markers
+    when show_solution is False (student copy); filled in with the solved
+    schedule from SCHED_SEGMENTS when True (instructor key)."""
+    fig, ax = plt.subplots(figsize=(10, 3.6), dpi=150)
+    ax.set_xlim(-28, 205)
+    ax.set_ylim(-1.1, 4.9)
+    ax.axis("off")
+
+    rows = {"TaskH": 3, "TaskM": 2, "TaskL": 1, "Idle": 0}
+    for label, y in rows.items():
+        ax.text(-6, y, label + ":", ha="right", va="center", fontsize=10, family="serif")
+
+    for t in range(0, 201, 10):
+        ax.plot([t, t], [-0.4, 3.5], color="0.82", lw=0.8, ls=":", zorder=0)
+        ax.text(t, -0.55, str(t), ha="center", va="top", fontsize=7,
+                family="serif", color="0.45")
+    ax.text(-6, -0.95, "Time (us):", ha="right", va="center", fontsize=8,
+            family="serif", color="0.45")
+
+    if show_solution:
+        for start, end, lane, color in SCHED_SEGMENTS:
+            ax.add_patch(Rectangle((start, lane - 0.3), end - start, 0.6,
+                                    fc=color, ec="0.3", lw=0.8))
+
+    for t, label, color, lane in SCHED_EVENTS:
+        ax.text(t, 4.55, label, ha="center", va="center", fontsize=8,
+                fontweight="bold", color="black" if color == "#ffab40" else "white",
+                family="serif",
+                bbox=dict(boxstyle="round,pad=0.35", fc=color, ec="none"))
+        ax.annotate("", xy=(t, lane + 0.35), xytext=(t, 4.15),
+                    arrowprops=dict(arrowstyle="->", lw=1.8, color=color))
+
+    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def img_data_uri(path: Path) -> str:
     data = base64.b64encode(path.read_bytes()).decode("ascii")
     return f"data:image/png;base64,{data}"
@@ -115,7 +184,7 @@ while (1) {
 """
 
 
-def build_body(diagram_uri: str, key: bool) -> str:
+def build_body(diagram_uri: str, sched_uri: str, key: bool) -> str:
     p1 = [
         question(
             "Explain why a quick press-and-release of the stop button is "
@@ -293,6 +362,34 @@ def build_body(diagram_uri: str, key: bool) -> str:
             "this need (and is commonly also used to perform low-priority "
             "housekeeping, such as freeing resources of deleted threads) "
             "whenever no other thread is ready.", key),
+    ]
+
+    p_sched = [
+        question(
+            "At t = 40 us, TaskM preempts TaskL partway through TaskL's "
+            "run. Describe what has to happen to TaskL at that instant so "
+            "that it can correctly resume later from exactly where it left "
+            "off, rather than starting over from the beginning.",
+            5,
+            "TaskL's current register state (including its program counter "
+            "and stack pointer) has to be saved to its own thread control "
+            "block/stack at the moment it is preempted, and TaskL moves "
+            "from running back to ready (it is not finished, just paused). "
+            "Later, when TaskL is finally given the processor again, the "
+            "kernel reloads exactly that saved state, so TaskL resumes "
+            "mid-instruction exactly as if it had never been interrupted.", key),
+        question(
+            "Suppose this same thread set were instead run with time "
+            "slicing enabled. Would the schedule you built above change at "
+            "all? Why or why not?",
+            4,
+            "No &mdash; time slicing only changes how the processor is "
+            "shared between ready threads of <em>equal</em> priority. Every "
+            "preemption in this schedule happens because a strictly "
+            "higher-priority thread becomes ready, which already takes the "
+            "processor away immediately regardless of whether time slicing "
+            "is enabled, so nothing about this particular schedule would "
+            "change.", key),
     ]
 
     p3 = [
@@ -508,6 +605,11 @@ def build_body(diagram_uri: str, key: bool) -> str:
            "mutex, immediately preempts TaskL until t3. TaskL then resumes, "
            "finishes, and releases the mutex at t4, finally letting TaskH run.")
 
+    sched_alt = ("Scheduling timeline from t=0 to t=200 us for TaskH "
+                 "(highest priority, event-driven), TaskM (medium priority, "
+                 "periodic), and TaskL (lowest priority, event-driven), plus "
+                 "the Idle thread.")
+
     return f"""
 <h2>Problem 1: From Busy-Waiting to a Scheduler</h2>
 <p>Consider an embedded application controlling a small conveyor belt.
@@ -521,17 +623,42 @@ wired to a digital input pin. A first attempt at this is written as:</p>
 <h2>Problem 2: Threads, Context Switches, and Scheduling Policies</h2>
 {lettered_list(p2)}
 
-<h2>Problem 3: Real-Time Behavior and Determinism</h2>
+<h2>Problem 3: Scheduling Exercise</h2>
+<p>Three threads are managed by a preemptive, priority-based scheduler with
+<strong>no time slicing</strong>. From highest to lowest priority, they are:
+<code>TaskH</code>, then <code>TaskM</code>, then <code>TaskL</code> (the
+scheduler's idle thread is lower priority than all three, and only runs
+when none of them are ready).</p>
+<ul>
+  <li><strong>TaskH</strong> (highest priority): event-driven. Each time its
+    event occurs, it runs for 15&nbsp;us. Its event occurs at t = 70&nbsp;us
+    and again at t = 150&nbsp;us.</li>
+  <li><strong>TaskM</strong> (medium priority): periodic. Each time it runs
+    it takes 25&nbsp;us to finish, and it becomes ready again 15&nbsp;us
+    after the completion of its <em>previous</em> run. It starts at
+    t = 0&nbsp;us.</li>
+  <li><strong>TaskL</strong> (lowest priority): event-driven. Its event
+    occurs once, at t = 20&nbsp;us, and the run it triggers takes
+    40&nbsp;us to finish.</li>
+</ul>
+<p>Complete the timeline below from t = 0&nbsp;us to t = 200&nbsp;us,
+showing which thread (or the idle thread) has the processor at every point
+in time, and mark where any preemptions happen.</p>
+<p style="text-align:center;"><img src="{sched_uri}" alt="{sched_alt}"
+  style="max-width:100%;"></p>
+{lettered_list(p_sched)}
+
+<h2>Problem 4: Real-Time Behavior and Determinism</h2>
 {lettered_list(p3)}
 
-<h2>Problem 4: Synchronization with Queues and Semaphores</h2>
+<h2>Problem 5: Synchronization with Queues and Semaphores</h2>
 <p>Suppose one thread continually produces data (for example, samples read
 from a sensor) and a second thread continually consumes that data (for
 example, computing a running average) by sharing a common buffer between
 them.</p>
 {lettered_list(p4)}
 
-<h2>Problem 5: Mutexes and Priority Inversion</h2>
+<h2>Problem 6: Mutexes and Priority Inversion</h2>
 <p>The timeline below shows three threads of different priority:
 <code>TaskH</code> (high priority), <code>TaskM</code> (medium priority),
 and <code>TaskL</code> (low priority). <code>TaskL</code> and
@@ -544,7 +671,7 @@ never touches that resource or that mutex at all.</p>
 """
 
 
-def build_html(diagram_uri: str, key: bool) -> str:
+def build_html(diagram_uri: str, sched_uri: str, key: bool) -> str:
     suffix = " -- Instructor Key" if key else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -562,7 +689,7 @@ FreeRTOS, CMSIS-RTOS2, or any other RTOS. Any pseudocode below uses plain,
 made-up function names. Answer every question in your own words, in a
 sentence or two unless a question says otherwise, based on what we covered
 in class.</p>
-{build_body(diagram_uri, key)}
+{build_body(diagram_uri, sched_uri, key)}
 </body>
 </html>
 """
@@ -571,16 +698,20 @@ in class.</p>
 def main() -> int:
     BUILD.mkdir(parents=True, exist_ok=True)
     draw_priority_inversion(DIAGRAM_PATH)
+    draw_scheduling_timeline(SCHED_BLANK_PATH, show_solution=False)
+    draw_scheduling_timeline(SCHED_KEY_PATH, show_solution=True)
     uri = img_data_uri(DIAGRAM_PATH)
+    sched_blank_uri = img_data_uri(SCHED_BLANK_PATH)
+    sched_key_uri = img_data_uri(SCHED_KEY_PATH)
 
     student = BUILD / "homework_rtos_student.html"
     key = BUILD / "homework_rtos_key.html"
-    student.write_text(build_html(uri, key=False), encoding="utf-8")
-    key.write_text(build_html(uri, key=True), encoding="utf-8")
+    student.write_text(build_html(uri, sched_blank_uri, key=False), encoding="utf-8")
+    key.write_text(build_html(uri, sched_key_uri, key=True), encoding="utf-8")
 
     print(f"Wrote {student}")
     print(f"Wrote {key}")
-    print(f"Wrote reference image to {DIAGRAM_PATH}")
+    print(f"Wrote reference images to {DIAGRAM_PATH}, {SCHED_BLANK_PATH}, {SCHED_KEY_PATH}")
     return 0
 
 
