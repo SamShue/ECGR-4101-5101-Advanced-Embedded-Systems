@@ -71,7 +71,7 @@
 \end{minipage}}
 
 \vspace{0.05in}
-\textit{For Question 1, complete the timeline diagram and answer the short follow-up questions in the space provided. For Question 2, circle the letter of the correct answer.}
+\textit{For Question 1, complete the timeline diagram in the space provided. For Question 2, circle the letter of the correct answer.}
 
 \vspace{0.05in}
 
@@ -86,9 +86,7 @@
   \item \textbf{TaskB}: periodic. Each time it runs it takes 40~us to finish, and it becomes ready again 10~us after the completion of its \emph{previous} run. It starts at t = 0~us.
 \end{itemize}
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=3pt]
-
-\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
+Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
 
 \begin{center}
 \begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
@@ -97,15 +95,6 @@
   \draw[->, taskorange, line width=2pt] (ev1.south) -- (3,2.35);
 \end{tikzpicture}
 \end{center}
-
-\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}? \makebox[1.2in]{\hrulefill}
-
-\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
-
-\vspace{0.18in}
-\noindent\hrulefill
-
-\end{enumerate}
 
 \item \textbf{(4 points)} Basic scheduling and thread concepts.
 
@@ -119,9 +108,9 @@
 
 \mcfour{\textbf{(A)} Preemptive scheduling only runs one task per power cycle; cooperative scheduling can run many}{\textbf{(B)} In preemptive scheduling a higher-priority task can forcibly interrupt a running task; in cooperative scheduling a task keeps running until it voluntarily yields}{\textbf{(C)} Cooperative scheduling requires specialized interrupt hardware that preemptive scheduling does not}{\textbf{(D)} There is no real difference -- the two terms describe the same behavior}
 
-\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+\item \textbf{(1 point)} A thread is currently waiting for data to arrive in an empty queue. Which thread state is it in?
 
-\mcfour{\textbf{(A)} To give the scheduler something to run whenever every other thread is blocked or suspended}{\textbf{(B)} To periodically reset the stack pointer of every other thread}{\textbf{(C)} To permanently hold the highest priority in the system}{\textbf{(D)} To replace the need for a hardware timer interrupt}
+\mcfour{\textbf{(A)} Running}{\textbf{(B)} Ready}{\textbf{(C)} Blocked (waiting)}{\textbf{(D)} Suspended}
 
 \item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
 

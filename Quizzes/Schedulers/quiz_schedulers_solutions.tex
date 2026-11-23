@@ -95,8 +95,7 @@
   \item \textbf{TaskB}: periodic. Each time it runs it takes 40~us to finish, and it becomes ready again 10~us after the completion of its \emph{previous} run. It starts at t = 0~us.
 \end{itemize}
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
+Complete the timeline below from t = 0~us to t = 110~us, showing which thread (or the idle thread) has the processor at every point in time.
 
 \begin{center}
 \begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
@@ -111,12 +110,7 @@
 \end{tikzpicture}
 \end{center}
 
-\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}?\quad \sol{t = 30~us}
-
-\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
-
-\sol{Between t = 60~us and t = 70~us, \texttt{TaskB} has already finished its first 40~us run (completing at t = 60~us) but is not re-released until 10~us after that completion, i.e. t = 70~us. \texttt{TaskA} has no more events in this window, so there is genuinely nothing ready to run between t = 60~us and t = 70~us -- the processor sits idle rather than \texttt{TaskB} starting early, because \texttt{TaskB} is not yet ready.}
-\end{enumerate}
+\sol{\texttt{TaskA} preempts \texttt{TaskB} at t = 30~us. The processor is idle from t = 60~us to t = 70~us: \texttt{TaskB} finishes its first run at t = 60~us but is not re-released until 10~us later (t = 70~us), and \texttt{TaskA} has no further events in this window, so nothing is ready to run in between.}
 
 \item \textbf{(4 points)} Basic scheduling and thread concepts.
 
@@ -140,12 +134,12 @@
 \end{tabular}
 \end{center}
 
-\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+\item \textbf{(1 point)} A thread is currently waiting for data to arrive in an empty queue. Which thread state is it in?
 
 \begin{center}
 \begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
-\sol{\textbf{(A)} To give the scheduler something to run whenever every other thread is blocked or suspended} & \textbf{(B)} To periodically reset the stack pointer of every other thread \\[3pt]
-\textbf{(C)} To permanently hold the highest priority in the system & \textbf{(D)} To replace the need for a hardware timer interrupt \\
+\textbf{(A)} Running & \textbf{(B)} Ready \\[3pt]
+\sol{\textbf{(C)} Blocked (waiting)} & \textbf{(D)} Suspended \\
 \end{tabular}
 \end{center}
 
@@ -177,9 +171,6 @@
   \item \textbf{TaskB}: periodic. Each time it runs it takes 35~us to finish, and it becomes ready again 15~us after the completion of its \emph{previous} run. It starts at t = 0~us.
 \end{itemize}
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 100~us, showing which thread (or the idle thread) has the processor at every point in time.
-
 \begin{center}
 \begin{tikzpicture}[x=0.8cm, y=0.75cm, >={Stealth[length=3mm]}]
   \schedAxis{100}
@@ -193,12 +184,7 @@
 \end{tikzpicture}
 \end{center}
 
-\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}?\quad \sol{t = 20~us}
-
-\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
-
-\sol{Between t = 50~us and t = 65~us, \texttt{TaskB} has already finished its first 35~us run (completing at t = 50~us) but is not re-released until 15~us after that completion, i.e. t = 65~us. \texttt{TaskA} has no more events in this window, so there is genuinely nothing ready to run between t = 50~us and t = 65~us -- the processor sits idle rather than \texttt{TaskB} starting early, because \texttt{TaskB} is not yet ready.}
-\end{enumerate}
+\sol{\texttt{TaskA} preempts \texttt{TaskB} at t = 20~us. The processor is idle from t = 50~us to t = 65~us: \texttt{TaskB} finishes its first run at t = 50~us but is not re-released until 15~us later (t = 65~us), and \texttt{TaskA} has no further events in this window, so nothing is ready to run in between.}
 
 \item \textbf{(4 points)} Basic scheduling and thread concepts.
 
@@ -222,12 +208,12 @@
 \end{tabular}
 \end{center}
 
-\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+\item \textbf{(1 point)} A thread is currently waiting for data to arrive in an empty queue. Which thread state is it in?
 
 \begin{center}
 \begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
-\textbf{(A)} To replace the need for a hardware timer interrupt & \textbf{(B)} To periodically reset the stack pointer of every other thread \\[3pt]
-\sol{\textbf{(C)} To give the scheduler something to run whenever every other thread is blocked or suspended} & \textbf{(D)} To permanently hold the highest priority in the system \\
+\textbf{(A)} Suspended & \sol{\textbf{(B)} Blocked (waiting)} \\[3pt]
+\textbf{(C)} Ready & \textbf{(D)} Running \\
 \end{tabular}
 \end{center}
 

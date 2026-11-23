@@ -79,7 +79,7 @@
 \end{minipage}}
 
 \vspace{0.05in}
-\textit{For Question 1, complete the timeline diagram and answer the short follow-up questions. For Question 2, circle the letter of the correct answer.}
+\textit{For Question 1, complete the timeline diagram. For Question 2, circle the letter of the correct answer.}
 
 \vspace{0.05in}
 
@@ -94,8 +94,7 @@
 
 \newpage
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=10pt]
-\item \textbf{(4 points)} Complete the timeline below from t = 0~us to t = 100~us, showing which thread (or the idle thread) has the processor at every point in time.
+Complete the timeline below from t = 0~us to t = 100~us, showing which thread (or the idle thread) has the processor at every point in time.
 
 \begin{center}
 \begin{tikzpicture}[x=1.0cm, y=0.95cm, >={Stealth[length=4mm]}]
@@ -104,18 +103,6 @@
   \draw[->, taskorange, line width=2.5pt] (ev1.south) -- (2,2.42);
 \end{tikzpicture}
 \end{center}
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[resume, label=(\alph*), leftmargin=*, itemsep=10pt]
-\item \textbf{(1 point)} At what time does \texttt{TaskA} preempt \texttt{TaskB}? \makebox[2in]{\hrulefill}
-
-\item \textbf{(1 point)} In your diagram, there is a stretch of time where the processor is idle even though \texttt{TaskB} still has work left to do. Why does \texttt{TaskB} not simply keep running during that stretch?
-
-\vspace{0.3in}
-\noindent\hrulefill
-\end{enumerate}
 
 \newpage
 
@@ -138,9 +125,9 @@
 \newpage
 
 \begin{enumerate}[resume, label=(\alph*), leftmargin=*, itemsep=10pt]
-\item \textbf{(1 point)} Why does an RTOS kernel include a built-in idle thread?
+\item \textbf{(1 point)} A thread is currently waiting for data to arrive in an empty queue. Which thread state is it in?
 
-\lpoptions{To replace the need for a hardware timer interrupt}{To periodically reset the stack pointer of every other thread}{To give the scheduler something to run whenever every other thread is blocked or suspended}{To permanently hold the highest priority in the system}
+\lpoptions{Suspended}{Blocked (waiting)}{Ready}{Running}
 
 \item \textbf{(1 point)} Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. What determines when the processor switches from one to the other?
 
