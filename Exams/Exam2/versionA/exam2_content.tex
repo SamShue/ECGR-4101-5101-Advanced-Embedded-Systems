@@ -260,7 +260,7 @@ Node 3 & 0x3B1 & \\
 
 \newpage
 
-% ======================= PAGE 6: SCHEDULING TIMELINE =======================
+% ======================= PAGE 6: SCHEDULING TIMELINE + TIME SLICING =======================
 \examRunningHeader
 
 \begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
@@ -277,7 +277,7 @@ Node 3 & 0x3B1 & \\
 Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. The events for TaskH and TaskL are marked.
 
 \begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+\begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \schedAxis{160}
   \evstar{5.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
   \evstar{12.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
@@ -287,11 +287,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 
 \end{enumerate}
 
-\newpage
-
-% ======================= PAGE 7: TIME SLICING =======================
-\examRunningHeader
-
+\lpbreak
 \begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
 \item \textbf{(10 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 20~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
@@ -305,7 +301,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 Complete the timeline below from \tm{0} to \tm{100}, showing which thread (or the idle thread) has the processor at every point in time. TaskB's arrival is marked.
 
 \begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+\begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \tsAxis{100}
   \evstar{0.5}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
 \end{tikzpicture}
@@ -315,7 +311,7 @@ Complete the timeline below from \tm{0} to \tm{100}, showing which thread (or th
 
 \newpage
 
-% ======================= PAGE 8: MUTEXES =======================
+% ======================= PAGE 7: MUTEXES =======================
 \examRunningHeader
 
 \begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
