@@ -45,7 +45,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{94}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{104}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -218,6 +218,23 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} \texttt{AdcTask}/\texttt{UartTask} share an 8-element \texttt{buffer}; blanks 1--4 are unprotected.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(3 points)} \sol{Any correctly described interleaving is acceptable, e.g.: \texttt{AdcTask} is partway through its \texttt{for} loop -- it has already overwritten \texttt{buffer[0]} through \texttt{buffer[3]} with fresh samples but has not yet reached \texttt{buffer[4]} through \texttt{buffer[7]} -- when the RTOS switches to \texttt{UartTask}. \texttt{UartTask} then runs its own \texttt{for} loop over the entire array and transmits a message built from a mix of newly updated samples (indices 0--3) and stale samples left over from the previous pass (indices 4--7), a reading that never actually existed in the sensor data at any single instant.}
+
+\item \textbf{(4 points)} \sol{Blank 1: \texttt{lock(bufferLock)}. Blank 2: \texttt{unlock(bufferLock)}. Blank 3: \texttt{lock(bufferLock)}. Blank 4: \texttt{unlock(bufferLock)}. (1 point each.) The lock must surround each task's entire \texttt{for} loop, not just a single array access, so that neither task can ever observe the buffer partway through being overwritten.}
+
+\item \textbf{(3 points)} \sol{Checking whether \texttt{busy} equals 0 and then setting it to 1 are two separate steps, and the RTOS can switch threads in between them. If both threads happen to check \texttt{busy} while it is still 0 before either one gets a chance to set it to 1, both will conclude the array is free and proceed to use it at the same time -- exactly the situation the flag was meant to prevent. A mutex's lock operation performs this check-and-set as a single, uninterruptible step, which a plain variable cannot guarantee on its own.}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION B %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -372,6 +389,23 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 \end{center}
 
 \sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--55; TaskB 55--80; idle 80--100. TaskB becomes ready at 8 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40) until a thread's \emph{remaining} work is less than a full slice: TaskA only needs 15 more us at t = 40, so it finishes early at 55 instead of using the whole slice, and TaskB (needing 25 more us) then runs straight through to completion at 80 without any further rotation, since TaskA is already done. Nothing is ready from 80--100, so the processor sits idle. Award roughly 2 points per correctly drawn segment (5 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} \texttt{AdcTask}/\texttt{UartTask} share a 6-element \texttt{buffer}; blanks 1--4 are unprotected.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(3 points)} \sol{Any correctly described interleaving is acceptable, e.g.: \texttt{AdcTask} is partway through its \texttt{for} loop -- it has already overwritten \texttt{buffer[0]} through \texttt{buffer[2]} with fresh samples but has not yet reached \texttt{buffer[3]} through \texttt{buffer[5]} -- when the RTOS switches to \texttt{UartTask}. \texttt{UartTask} then runs its own \texttt{for} loop over the entire array and transmits a message built from a mix of newly updated samples (indices 0--2) and stale samples left over from the previous pass (indices 3--5), a reading that never actually existed in the sensor data at any single instant.}
+
+\item \textbf{(4 points)} \sol{Blank 1: \texttt{lock(bufferLock)}. Blank 2: \texttt{unlock(bufferLock)}. Blank 3: \texttt{lock(bufferLock)}. Blank 4: \texttt{unlock(bufferLock)}. (1 point each.) The lock must surround each task's entire \texttt{for} loop, not just a single array access, so that neither task can ever observe the buffer partway through being overwritten.}
+
+\item \textbf{(3 points)} \sol{Checking whether \texttt{busy} equals 0 and then setting it to 1 are two separate steps, and the RTOS can switch threads in between them. If both threads happen to check \texttt{busy} while it is still 0 before either one gets a chance to set it to 1, both will conclude the array is free and proceed to use it at the same time -- exactly the situation the flag was meant to prevent. A mutex's lock operation performs this check-and-set as a single, uninterruptible step, which a plain variable cannot guarantee on its own.}
+
+\end{enumerate}
 
 \end{enumerate}
 

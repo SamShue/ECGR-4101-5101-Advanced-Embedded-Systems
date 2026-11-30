@@ -25,7 +25,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{94}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{104}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -310,5 +310,48 @@ Complete the timeline below from \tm{0} to \tm{100}, showing which thread (or th
   \evstar{0.5}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 8: MUTEXES =======================
+\examRunningHeader
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(10 points)} Two threads share an array of eight ADC samples, \texttt{buffer}. \texttt{AdcTask} continually overwrites every element of the array with a freshly read sample, and \texttt{UartTask} continually reads through the array to format and transmit its contents. The RTOS may switch between the two threads at any moment. The pseudocode below does not yet protect the shared array; \texttt{bufferLock} is a mutex that is available to both threads.
+
+\vspace{0.05in}
+\codepair{%
+\textbf{AdcTask:}\\
+loop forever:\\
+\hspace*{1.2em}1. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}for i = 0 to 7:\\
+\hspace*{2.4em}buffer[i] = read\_adc(i)\\
+\hspace*{1.2em}2. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}delay(10 ms)}{%
+\textbf{UartTask:}\\
+loop forever:\\
+\hspace*{1.2em}3. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}msg = empty string\\
+\hspace*{1.2em}for i = 0 to 7:\\
+\hspace*{2.4em}append(msg, buffer[i])\\
+\hspace*{1.2em}4. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}transmit(msg)\\
+\hspace*{1.2em}delay(100 ms)}
+
+\lpbreak
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(3 points)} Ignoring the blanks for now, describe one specific sequence of events (which thread is running, and when the RTOS switches threads) that causes \texttt{UartTask} to transmit an inconsistent mixture of old and new samples.
+
+\vs{1.0in}
+
+\item \textbf{(4 points)} Fill in blanks 1--4 above using \texttt{lock} and \texttt{unlock} on \texttt{bufferLock} so that the program is correct.
+
+\item \textbf{(3 points)} A student proposes using a plain global variable \texttt{busy} instead of a mutex: each thread waits until \texttt{busy} is 0, sets it to 1, uses the array, and then sets it back to 0. Explain why this does not reliably protect the array.
+
+\vs{0.9in}
+\end{enumerate}
 
 \end{enumerate}
