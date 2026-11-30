@@ -45,7 +45,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{93}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{86}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -197,22 +197,6 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(7 points)} \texttt{SamplerTask} / \texttt{ReporterTask} with mutex \texttt{dataLock}.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(3 points)} \sol{Example: \texttt{SamplerTask} has stored new values in \texttt{samples[0]} and \texttt{samples[1]} when the RTOS switches to \texttt{ReporterTask}. \texttt{ReporterTask} averages \texttt{samples[0]} and \texttt{samples[1]} from the new round with \texttt{samples[2]} and \texttt{samples[3]} from the previous round, and prints a value that does not correspond to any single set of readings. Award 1 point for a switch in the middle of the update loop, 1 point for stating which elements are new and old, and 1 point for the resulting incorrect average. Accept any equivalent interleaving (for example, \texttt{ReporterTask} being interrupted partway through summing).}
-
-\item \textbf{(2 points)} \sol{Blanks 1 and 3: \texttt{mutex\_acquire(dataLock)}. Blanks 2 and 4: \texttt{mutex\_release(dataLock)}. 0.5 points per blank. The acquire must come before the loop that touches \texttt{samples} and the release after it, in both threads.}
-
-\item \textbf{(2 points)} \sol{Checking \texttt{busy} and then setting it is not a single uninterruptible step. A thread can be switched out after seeing \texttt{busy == 0} but before setting it to 1; the other thread then also sees 0, sets it, and both use the array at once. A mutex makes the check-and-take atomic inside the kernel (for example, by preventing a context switch during that step), so only one thread can succeed. Award 1 point for identifying the gap between check and set, and 1 point for the consequence or the role of the kernel.}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION B %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -347,22 +331,6 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 \sol{(a) \textbf{(10 points)} Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--45; TaskH 45--55; TaskM 55--70; TaskL 70--80; idle 80--90; TaskM 90--105; TaskH 105--115; TaskM 115--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 15 but waits for TaskM; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 45 and again at 105; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
 \sol{(b) \textbf{(2 points)} TaskL finishes at \textbf{t = 80 us}.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(7 points)} \texttt{ScanTask} / \texttt{ControlTask} with mutex \texttt{scanLock}.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(3 points)} \sol{Example: \texttt{ScanTask} has stored new values in \texttt{ranges[0]} and \texttt{ranges[1]} when the RTOS switches to \texttt{ControlTask}. \texttt{ControlTask} totals \texttt{ranges[0]} and \texttt{ranges[1]} from the new round with \texttt{ranges[2]} and \texttt{ranges[3]} from the previous round, and prints a total that does not correspond to any single set of readings. Award 1 point for a switch in the middle of the update loop, 1 point for stating which elements are new and old, and 1 point for the resulting incorrect total. Accept any equivalent interleaving (for example, \texttt{ControlTask} being interrupted partway through summing).}
-
-\item \textbf{(2 points)} \sol{Blanks 1 and 3: \texttt{mutex\_acquire(scanLock)}. Blanks 2 and 4: \texttt{mutex\_release(scanLock)}. 0.5 points per blank. The acquire must come before the loop that touches \texttt{ranges} and the release after it, in both threads.}
-
-\item \textbf{(2 points)} \sol{Checking \texttt{inUse} and then setting it is not a single uninterruptible step. A thread can be switched out after seeing \texttt{inUse == 0} but before setting it to 1; the other thread then also sees 0, sets it, and both use the array at once. A mutex makes the check-and-take atomic inside the kernel (for example, by preventing a context switch during that step), so only one thread can succeed. Award 1 point for identifying the gap between check and set, and 1 point for the consequence or the role of the kernel.}
-\end{enumerate}
 
 \end{enumerate}
 

@@ -25,7 +25,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{93}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{86}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -287,49 +287,6 @@ Node 3 & 0x3B1 & \\
 \end{center}
 
 \item \textbf{(2 points)} At what time does TaskL finish its run? \hfill \tm{\makebox[0.6in]{\hrulefill}}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-% ======================= PAGE 7: MUTEXES =======================
-\examRunningHeader
-
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
-
-\item \textbf{(7 points)} Two threads share an array of four sensor readings. \texttt{SamplerTask} stores a new reading in every element of the array, and \texttt{ReporterTask} averages the four elements and prints the result. The RTOS may switch between the two threads at any moment. The pseudocode below does not yet protect the shared array; \texttt{dataLock} is a mutex that is available to both threads.
-
-\vspace{0.05in}
-\codepair{%
-\textbf{SamplerTask:}\\
-loop forever:\\
-\hspace*{1.2em}1. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}for i = 0 to 3:\\
-\hspace*{2.4em}samples[i] = read\_sensor()\\
-\hspace*{1.2em}2. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}sleep(10 ms)}{%
-\textbf{ReporterTask:}\\
-loop forever:\\
-\hspace*{1.2em}3. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}sum = 0\\
-\hspace*{1.2em}for i = 0 to 3:\\
-\hspace*{2.4em}sum = sum + samples[i]\\
-\hspace*{1.2em}4. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}print(sum / 4)\\
-\hspace*{1.2em}sleep(100 ms)}
-
-\lpbreak
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(3 points)} Ignoring the blanks for now, describe one specific sequence of events (which thread is running, and when the RTOS switches threads) that causes \texttt{ReporterTask} to print an incorrect average.
-
-\vs{1.0in}
-
-\item \textbf{(2 points)} Fill in blanks 1--4 above using \texttt{mutex\_acquire} and \texttt{mutex\_release} on \texttt{dataLock} so that the program is correct.
-
-\item \textbf{(2 points)} A student proposes using a plain global variable \texttt{busy} instead of a mutex: each thread waits until \texttt{busy} is 0, sets it to 1, uses the array, and then sets it back to 0. Explain why this does not reliably protect the array.
-
-\vs{0.9in}
 \end{enumerate}
 
 \end{enumerate}
