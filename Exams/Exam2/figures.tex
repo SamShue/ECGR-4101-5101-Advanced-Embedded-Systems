@@ -1,0 +1,147 @@
+% Shared figures and layout helpers for Exam 2 (all versions, the large-print
+% copies, and the solutions guide). Input by every exam file with
+% \input{../figures} (or \input{figures} from the solutions guide).
+%
+% The large-print copies define the scale/font macros below (with \newcommand)
+% before inputting this file, so the \providecommand defaults here only apply
+% to the standard copies and the solutions guide.
+
+\providecommand{\diagfont}{\small}      % font inside the USB/CAN frame diagrams
+\providecommand{\diagscale}{0.94}     % overall scale of the USB/CAN frame diagrams
+\providecommand{\pidfont}{\normalsize}  % font of the USB PID reference table
+\providecommand{\schedx}{0.88cm}        % horizontal scale of the timelines
+\providecommand{\schedy}{1.0cm}         % vertical scale of the timelines
+\providecommand{\schedfont}{\small}     % lane labels on the timelines
+\providecommand{\schedtick}{\scriptsize}% tick labels on the timelines
+
+\definecolor{taskblue}{RGB}{74,134,232}
+\definecolor{taskgreen}{RGB}{52,168,83}
+\definecolor{taskorange}{RGB}{255,171,64}
+\definecolor{idlegray}{RGB}{189,189,189}
+
+\tikzset{
+  hev/.style={star, star points=10, star point ratio=0.55,
+    fill=taskorange, text=black, draw=none, font=\bfseries\scriptsize,
+    align=center, minimum size=1.0cm, inner sep=0pt},
+  lev/.style={star, star points=10, star point ratio=0.55,
+    fill=taskgreen, text=white, draw=none, font=\bfseries\scriptsize,
+    align=center, minimum size=1.0cm, inner sep=0pt},
+}
+
+% Time expression such as "t = 55 us" that never breaks across lines.
+\newcommand{\tm}[1]{\mbox{t = #1~us}}
+
+% Empty box for writing a single decoded bit, and a long blank line for
+% filling in a line of pseudocode.
+\newcommand{\bitbox}{\fbox{\rule{0pt}{0.28in}\rule{0.28in}{0pt}}\,}
+\newcommand{\codeblank}{\makebox[2.2in]{\hrulefill}}
+
+% ---------------------------------------------------------------------------
+% USB and CAN frame structure diagrams (not to scale), shown below each
+% waveform to help students locate fields.
+% ---------------------------------------------------------------------------
+\newcommand{\usbFrameDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=\diagscale, transform shape, field/.style={draw, minimum height=0.8cm, align=center, font=\diagfont, inner sep=2pt}]
+\node[field, minimum width=1.6cm] (idle1) {Idle};
+\node[field, minimum width=2.1cm, right=0pt of idle1] (sync) {SYNC\\8 bits};
+\node[field, minimum width=2.1cm, right=0pt of sync] (pid) {PID\\8 bits};
+\node[field, minimum width=4.2cm, right=0pt of pid] (data) {DATA\\8 bits $\times$ bytes};
+\node[field, minimum width=2.6cm, right=0pt of data] (crc) {CRC16\\16 bits};
+\node[field, minimum width=2.4cm, right=0pt of crc] (eop) {EOP\\SE0,SE0,J};
+\node[field, minimum width=1.6cm, right=0pt of eop] (idle2) {Idle};
+\draw[->] ([yshift=-0.35cm]idle1.south west) -- node[below, font=\diagfont]{transmission order} ([yshift=-0.35cm]idle2.south east);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\canFrameDiagram}{%
+\begin{center}
+\begin{tikzpicture}[scale=\diagscale, transform shape, field/.style={draw, minimum height=0.8cm, align=center, font=\diagfont, inner sep=1.5pt}]
+\node[field, minimum width=1.3cm] (idle1) {Idle};
+\node[field, minimum width=1.1cm, right=0pt of idle1] (sof) {SOF\\1};
+\node[field, minimum width=1.8cm, right=0pt of sof] (id) {ID\\11};
+\node[field, minimum width=1.1cm, right=0pt of id] (rtr) {RTR\\1};
+\node[field, minimum width=1.1cm, right=0pt of rtr] (ide) {IDE\\1};
+\node[field, minimum width=1.0cm, right=0pt of ide] (r0) {r0\\1};
+\node[field, minimum width=1.4cm, right=0pt of r0] (dlc) {DLC\\4};
+\node[field, minimum width=3.4cm, right=0pt of dlc] (data) {DATA\\8 $\times$ bytes};
+\node[field, minimum width=1.8cm, right=0pt of data] (crc) {CRC\\15};
+\node[field, minimum width=3.9cm, right=0pt of crc] (tail) {Delim/ACK/\\Delim/EOF/IFS};
+\draw[->] ([yshift=-0.35cm]idle1.south west) -- node[below, font=\diagfont]{transmission order} ([yshift=-0.35cm]tail.south east);
+\end{tikzpicture}
+\end{center}}
+
+% Reference table of 4-bit USB PID values (MSB first), so students are not
+% expected to memorize PID codes.
+\newcommand{\usbPidTable}{%
+\begin{center}
+\pidfont
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{PID} & OUT & IN & SOF & SETUP & DATA0 & DATA1 & ACK & NAK \\
+\hline
+\textbf{4-bit value} & 0001 & 1001 & 0101 & 1101 & 0011 & 1011 & 0010 & 1010 \\
+\hline
+\end{tabular}
+\end{center}}
+
+% ---------------------------------------------------------------------------
+% Flash memory map: bootloader at the fixed boot address of flash, application
+% above it. #1 is the bootloader's address range and #2 the application's
+% (the exam leaves the start of the application range for students to find).
+% ---------------------------------------------------------------------------
+\newcommand{\flashMapDiagram}[2]{%
+\begin{center}
+\begin{tikzpicture}[region/.style={draw, align=center, font=\small, text width=4.8cm, inner sep=4pt}]
+\node[region, minimum height=1.6cm, fill=blue!5] (app) {Application\\[1pt] #2\\[1pt] own vector table at its base};
+\node[region, minimum height=1.0cm, fill=orange!10, below=0pt of app] (boot) {Bootloader\\[1pt] #1\\[1pt] own vector table at its base};
+\draw[->, thick] ([xshift=-0.9cm]boot.south west) -- (boot.south west);
+\node[anchor=south east, font=\scriptsize, align=right] at ([xshift=-0.9cm]boot.south west) {hardware\\fetches SP\\and reset\\vector here,\\always};
+\draw[->, thick, dashed] (boot.east) -- ([xshift=1.4cm]boot.east) |- (app.south east);
+\node[right, font=\scriptsize, align=left] at ([xshift=1.4cm,yshift=0.25cm]boot.east) {bootloader\\jumps here\\to run the\\application};
+\end{tikzpicture}
+\end{center}}
+
+% ---------------------------------------------------------------------------
+% Scheduling timelines.
+% \schedAxis{end}: blank timeline from 0 to #1 us (major ticks every 10 us,
+%   faint gridlines every 5 us) with lanes TaskH, TaskM, TaskL, and Idle.
+% \pinvAxis{end}: same, with only the TaskH, TaskM, and TaskL lanes.
+% \taskbar{start}{end}{lane}{color}: solved-schedule bar (times in 10 us units).
+% \evstar{time}{style}{label}{arrow target y}{arrow color}: event marker.
+% ---------------------------------------------------------------------------
+\newcommand{\schedGrid}[3]{% #1 end time, #2 gridline bottom y, #3 gridline top y
+  \foreach \t in {0,5,...,#1} {
+    \draw[gray!30, dotted] (\t/10,#2) -- (\t/10,#3);
+  }
+  \foreach \t in {0,10,...,#1} {
+    \draw[gray!60, dash pattern=on 2pt off 2pt] (\t/10,#2) -- (\t/10,#3);
+    \node[below, font=\schedtick, gray!70] at (\t/10,#2) {\t};
+  }
+  \node[anchor=east, font=\schedtick, gray!70] at (-0.2,#2-0.45) {Time (us):};
+}
+
+\newcommand{\schedAxis}[1]{%
+  \schedGrid{#1}{-0.6}{4.4}
+  \node[anchor=east, font=\schedfont] at (-0.3,3) {TaskH:};
+  \node[anchor=east, font=\schedfont] at (-0.3,2) {TaskM:};
+  \node[anchor=east, font=\schedfont] at (-0.3,1) {TaskL:};
+  \node[anchor=east, font=\schedfont] at (-0.3,0) {Idle:};
+}
+
+\newcommand{\pinvAxis}[1]{%
+  \schedGrid{#1}{-0.6}{3.4}
+  \node[anchor=east, font=\schedfont] at (-0.3,2) {TaskH:};
+  \node[anchor=east, font=\schedfont] at (-0.3,1) {TaskM:};
+  \node[anchor=east, font=\schedfont] at (-0.3,0) {TaskL:};
+}
+
+\newcommand{\taskbar}[4]{%
+  \draw[fill=#4, draw=black!55] (#1,#3-0.32) rectangle (#2,#3+0.32);
+}
+
+\newcommand{\evstar}[5]{%
+  \node[#2] at (#1,5.0) {#3};
+  \draw[->, #5, line width=2.2pt] (#1,4.4) -- (#1,#4);
+}

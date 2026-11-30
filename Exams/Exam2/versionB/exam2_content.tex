@@ -1,0 +1,386 @@
+% Version A body of Exam 2 (cover page through the last question). Included by
+% both exam2.tex and exam2_large_print.tex so the two copies stay identical in
+% content; the wrappers only differ in page layout and figure scale.
+
+% ======================= COVER PAGE =======================
+\input{../exam2_cover}
+
+% ======================= BLANK PAGE (keeps cover page on its own sheet when printing double-sided) =======================
+\thispagestyle{empty}
+\mbox{}
+\newpage
+
+% ======================= PAGE 1: HEADER + GRADE CIRCLE + USB =======================
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Exam 2 --- Version \examVersion}\\[8pt]
+    Name: \makebox[2in]{\hrulefill} \quad Date: \makebox[1.1in]{\hrulefill}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{100}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.15in}
+
+\noindent\textbf{Part 1: USB and CAN Bus}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(18 points)} The figure below is a capture of the D+ and D- lines during a single USB data packet. The numbers along the top count the bit times, and each dotted line marks the boundary between two bit times.
+
+\begin{center}
+\includegraphics[width=\linewidth]{usb_waveform.png}
+\end{center}
+\vspace{-6pt}
+\usbFrameDiagram
+\vspace{-8pt}
+\usbPidTable
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(3 points)} Is this a low-speed or full-speed packet? Circle one, and show how you determined this from the waveform.
+
+\centerline{\textbf{Low-speed (1.5 Mbit/s)} \hspace{0.6in} \textbf{Full-speed (12 Mbit/s)}}
+\vs{0.45in}
+
+\item \textbf{(2 points)} List each bit time that contains a stuff bit, or write ``none.'' \hfill \makebox[1.5in]{\hrulefill}
+
+\item \textbf{(4 points)} Fill in the first and last bit time of each field.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Field} & SYNC & PID & DATA & CRC16 \\
+\hline
+\textbf{First bit time} & \hspace{0.7in} & \hspace{0.7in} & \hspace{0.7in} & \hspace{0.7in} \\
+\hline
+\textbf{Last bit time} & & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\item \textbf{(4 points)} Decode the PID field. Write the 8 decoded PID bits in the order they were sent, then give the packet type.
+
+\vspace{0.1in}
+\noindent PID bits: \bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox \hfill Packet type: \makebox[1.2in]{\hrulefill}
+
+\item \textbf{(5 points)} Decode the data byte carried by this packet. Write the 8 decoded data bits in the order they were sent, then give the data byte in hex.
+
+\vspace{0.1in}
+\noindent Data bits: \bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox \hfill Data byte: 0x\makebox[0.6in]{\hrulefill}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 2: CAN =======================
+\examRunningHeader
+
+\begin{enumerate}[start=2, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(18 points)} The figure below is a capture of the CAN\_H and CAN\_L lines during a single standard-frame CAN data frame.
+
+\begin{center}
+\includegraphics[width=\linewidth]{can_waveform.png}
+\end{center}
+\vspace{-6pt}
+\canFrameDiagram
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(2 points)} List each bit time that contains a stuff bit, or write ``none.'' \hfill \makebox[1.5in]{\hrulefill}
+
+\item \textbf{(2 points)} How many data bytes does this frame carry? \hfill \makebox[1.2in]{\hrulefill}
+
+\item \textbf{(3 points)} Decode the 11-bit identifier carried by this frame. Give your answer in hex. Show your work.
+
+\vs{0.55in}
+\hfill Identifier: 0x\makebox[0.8in]{\hrulefill}
+
+\lpbreak
+\item \textbf{(4 points)} Decode the data byte(s) carried by this frame. List them in the order they were sent, in hex.
+
+\vs{0.5in}
+\hfill Data byte(s): \makebox[2in]{\hrulefill}
+
+\item \textbf{(7 points)} Three nodes begin transmitting at the same moment, each sending a standard frame with the 11-bit identifier shown below.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\hline
+Node 1 & 0x5D0 & \hspace{2.2in} \\
+\hline
+Node 2 & 0x5C4 & \\
+\hline
+Node 3 & 0x5CC & \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=6pt]
+\item \textbf{(2 points)} Complete the binary column of the table above.
+\item \textbf{(2 points)} Whose frame ends up on the bus? \hfill Node \makebox[0.6in]{\hrulefill}
+\item \textbf{(3 points)} For each node that does not win, give the identifier bit at which it stops transmitting (count the first identifier bit sent as bit 1). \hfill Node \makebox[0.4in]{\hrulefill}: bit \makebox[0.4in]{\hrulefill} \quad Node \makebox[0.4in]{\hrulefill}: bit \makebox[0.4in]{\hrulefill}
+\end{enumerate}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 3: STARTUP PROCESS =======================
+\examRunningHeader
+
+\noindent\textbf{Part 2: Startup Process and Bootloaders}
+
+\begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(6 points)} The six events below all take place on a Cortex-M microcontroller between power-up and the end of the startup process. Write the numbers 1 through 6 in the blanks to put the events in the order in which they occur (1 = first, 6 = last).
+
+\vspace{0.1in}
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\hspace{0.15in}}p{0.75\linewidth}@{}}
+\makebox[0.45in]{\hrulefill} & Early core and device setup runs (clock tree, etc.) \\
+\makebox[0.45in]{\hrulefill} & The \texttt{.data} section is copied from flash into SRAM \\
+\makebox[0.45in]{\hrulefill} & Hardware loads the reset vector and begins running the reset handler \\
+\makebox[0.45in]{\hrulefill} & \texttt{main()} begins executing \\
+\makebox[0.45in]{\hrulefill} & Hardware loads the initial stack pointer \\
+\makebox[0.45in]{\hrulefill} & The \texttt{.bss} section is zeroed in SRAM \\
+\end{tabular}
+\end{center}
+
+\lpbreak
+\item \textbf{(6 points)} Consider the following global variable declarations in a bare-metal program.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(4 points)} For each declaration, circle the section of the program image that the variable is placed in.
+
+\begin{center}
+\tabfont
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Declaration} & \textbf{Section (circle one)} \\
+\hline
+\texttt{static int errorCount;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
+\hline
+\texttt{int motorLimit = 12;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
+\hline
+\texttt{int thresholdLo = 3;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
+\hline
+\texttt{static uint8\_t txBuffer[16];} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
+\hline
+\end{tabular}
+\end{center}
+
+\item \textbf{(2 points)} Suppose the startup code skips the \texttt{.data} copy but performs every other step normally. Circle every variable above that would \textbf{not} hold its intended value when \texttt{main()} begins.
+
+\centerline{\texttt{errorCount} \hspace{0.3in} \texttt{motorLimit} \hspace{0.3in} \texttt{thresholdLo} \hspace{0.3in} \texttt{txBuffer}}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 4: BOOTLOADER =======================
+\examRunningHeader
+
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(14 points)} A bootloader and the application it manages are built as two separate programs that share one flash chip. The flash chip spans addresses 0x0800\_0000 through 0x0807\_FFFF. The bootloader occupies the first 32 KB of flash, and the application's region begins immediately after the bootloader and extends to the end of flash.
+
+\vspace{-4pt}
+\flashMapDiagram{0x0800\_0000 -- 0x0800\_7FFF}{??? -- 0x0807\_FFFF}
+\vspace{-6pt}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(2 points)} Which program must be placed at the base address of flash (0x0800\_0000)? Explain why.
+
+\vs{0.6in}
+
+\lpbreak
+\item \textbf{(4 points)} The application's linker script describes its flash region as shown below. Fill in the two missing values, in hex.
+
+\begin{center}
+\texttt{FLASH (rx) : ORIGIN = 0x\makebox[1.1in]{\hrulefill}, LENGTH = 0x\makebox[1.1in]{\hrulefill}}
+\end{center}
+
+\item \textbf{(2 points)} Suppose the application's linker script mistakenly used \texttt{ORIGIN = 0x08000000}. What problem would this cause?
+
+\vs{0.6in}
+
+\item \textbf{(3 points)} The bootloader jumps to the application's reset handler but never changes the processor's vector table pointer. An interrupt then fires. Whose interrupt handler runs, the bootloader's or the application's? Explain why.
+
+\vs{0.8in}
+
+\item \textbf{(3 points)} Name the step the application's startup code must perform to fix this, and explain why leaving it out may go unnoticed until late in development.
+
+\vs{0.8in}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 5: RTOS CONCEPTS =======================
+\examRunningHeader
+
+\noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
+
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(12 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item When the OS stops running one thread and starts running another, what must it do with the first thread's execution state so that the thread can resume later?
+
+\mcfour{\textbf{(A)} Discard it; the thread restarts from its first instruction the next time it runs}{\textbf{(B)} Save the CPU register values, including the program counter and stack pointer, in memory dedicated to that thread}{\textbf{(C)} Copy it into the registers of the next thread}{\textbf{(D)} Nothing, because the processor keeps a separate set of registers for every thread}
+
+\item Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. When can the processor switch from the running thread to the other?
+
+\mcfour{\textbf{(A)} After a fixed time slice elapses}{\textbf{(B)} Never; the thread that was created first runs forever}{\textbf{(C)} When the running thread blocks, yields, or finishes}{\textbf{(D)} Only when the microcontroller is reset}
+
+\lpbreak
+\item Why does a preemptive scheduler need a periodic timer interrupt?
+
+\mcfour{\textbf{(A)} To count how many threads exist}{\textbf{(B)} To flush the instruction cache}{\textbf{(C)} To reclaim the memory of finished threads}{\textbf{(D)} So the scheduler can regain the processor and run a higher-priority thread, even if the running thread never blocks or yields}
+
+\item What specifically distinguishes a real-time operating system from a general-purpose operating system?
+
+\mcfour{\textbf{(A)} A real-time OS guarantees that certain operations complete within a specific time limit; a general-purpose OS has no such guarantee}{\textbf{(B)} A real-time OS always executes instructions faster}{\textbf{(C)} A real-time OS can only run one task at a time}{\textbf{(D)} A real-time OS can only run on desktop processors}
+
+\lpbreak
+\item A thread tries to add an item to a message queue that is currently full. What does the RTOS do?
+
+\mcfour{\textbf{(A)} Silently overwrites the oldest item in the queue}{\textbf{(B)} Blocks the thread until another thread removes an item}{\textbf{(C)} Deletes an item from the queue to make room}{\textbf{(D)} Restarts the RTOS}
+
+\item Which statement correctly compares mutexes and semaphores?
+
+\mcfour{\textbf{(A)} A mutex may be released by any thread; a semaphore must be released by the thread that acquired it}{\textbf{(B)} Neither one involves any notion of which thread releases it}{\textbf{(C)} Mutexes can only be used inside interrupt handlers}{\textbf{(D)} A mutex is released by the same thread that acquired it; a semaphore may be released by a different thread or by an interrupt handler}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 6: SCHEDULING TIMELINE =======================
+\examRunningHeader
+
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(12 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskH}: event-driven. Each time its event occurs, it runs for 10~us. Its events occur at \tm{45} and \tm{105}.
+  \item \textbf{TaskM}: periodic. Each time it runs it takes 20~us to finish, and it becomes ready again 20~us after the completion of its \emph{previous} run. It starts at \tm{0}.
+  \item \textbf{TaskL}: event-driven. Its event occurs once, at \tm{15}, and the run it triggers takes 30~us to finish.
+\end{itemize}
+
+\lpbreak
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(10 points)} Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. The events for TaskH and TaskL are marked.
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \schedAxis{160}
+  \evstar{4.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{10.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{1.5}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\item \textbf{(2 points)} At what time does TaskL finish its run? \hfill \tm{\makebox[0.6in]{\hrulefill}}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 7: MUTEXES =======================
+\examRunningHeader
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(7 points)} Two threads share an array of four distance readings. \texttt{ScanTask} stores a new reading in every element of the array, and \texttt{ControlTask} totals the four elements and prints the result. The RTOS may switch between the two threads at any moment. The pseudocode below does not yet protect the shared array; \texttt{scanLock} is a mutex that is available to both threads.
+
+\vspace{0.05in}
+\codepair{%
+\textbf{ScanTask:}\\
+loop forever:\\
+\hspace*{1.2em}1. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}for i = 0 to 3:\\
+\hspace*{2.4em}ranges[i] = read\_lidar()\\
+\hspace*{1.2em}2. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}sleep(20 ms)}{%
+\textbf{ControlTask:}\\
+loop forever:\\
+\hspace*{1.2em}3. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}total = 0\\
+\hspace*{1.2em}for i = 0 to 3:\\
+\hspace*{2.4em}total = total + ranges[i]\\
+\hspace*{1.2em}4. \makebox[1.9in]{\hrulefill}\\
+\hspace*{1.2em}print(total)\\
+\hspace*{1.2em}sleep(200 ms)}
+
+\lpbreak
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(3 points)} Ignoring the blanks for now, describe one specific sequence of events (which thread is running, and when the RTOS switches threads) that causes \texttt{ControlTask} to print an incorrect total.
+
+\vs{1.0in}
+
+\item \textbf{(2 points)} Fill in blanks 1--4 above using \texttt{mutex\_acquire} and \texttt{mutex\_release} on \texttt{scanLock} so that the program is correct.
+
+\item \textbf{(2 points)} A student proposes using a plain global variable \texttt{inUse} instead of a mutex: each thread waits until \texttt{inUse} is 0, sets it to 1, uses the array, and then sets it back to 0. Explain why this does not reliably protect the array.
+
+\vs{0.9in}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 8: PRIORITY INVERSION =======================
+\examRunningHeader
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(7 points)} Three threads run under a preemptive, priority-based scheduler with no time slicing: TaskH (highest priority), TaskM (medium priority), and TaskL (lowest priority). TaskL and TaskH use the same mutex to protect a shared resource. TaskM never uses the mutex.
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskL}: ready at \tm{0}. It immediately acquires the mutex, needs 30~us of processor time while holding it, and releases the mutex when that time is complete.
+  \item \textbf{TaskH}: ready at \tm{10}. It needs the mutex right away, and needs 15~us of processor time once it has the mutex.
+  \item \textbf{TaskM}: ready at \tm{15}. It needs 40~us of processor time and does not use the mutex.
+\end{itemize}
+
+The timeline below is provided for your scratch work; it will not be graded.
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \pinvAxis{100}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(2 points)} If no thread's priority is ever changed, when does TaskH finish? \hfill \tm{\makebox[0.6in]{\hrulefill}}
+
+\item \textbf{(2 points)} If the RTOS uses priority inheritance, when does TaskH finish? \hfill \tm{\makebox[0.6in]{\hrulefill}}
+
+\item \textbf{(3 points)} Explain, in terms of TaskL and TaskM, why TaskH finishes earlier with priority inheritance than without it.
+
+\vs{1.0in}
+\end{enumerate}
+
+\end{enumerate}

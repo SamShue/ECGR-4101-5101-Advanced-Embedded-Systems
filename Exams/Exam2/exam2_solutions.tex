@@ -1,0 +1,475 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Set this to the letter identifying this exam version (e.g. A, B).
+\newcommand{\examVersion}{A}
+
+% Solution text (answers, derivation steps) is shown in red throughout this guide.
+\newcommand{\sol}[1]{\textcolor{red}{#1}}
+
+% Layout hooks that only the large-print exam copy uses; unused here, but
+% figures.tex and the shared macros expect them to exist.
+\newcommand{\diagfont}{\small}
+
+% Shared figures (frame diagrams, flash map, scheduling timelines).
+\input{figures}
+
+% Header matching the exam layout, with an "Answer Key" label in place of the Name/Date fields.
+\newcommand{\solutionsHeader}{%
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Exam 2 --- Version \examVersion\ (Solutions Guide)}\\[8pt]
+    \textbf{Answer Key}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{100}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.1in}
+\textit{Answers and derivation steps are shown in \sol{red}. Point values are given in parentheses; award partial credit as described.}
+
+\vspace{0.1in}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION A %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\examVersion}{A}
+\solutionsHeader
+
+\noindent\textbf{Part 1: USB and CAN Bus}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(18 points)} USB packet: full-speed, DATA1, data byte 0xFC.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(3 points)} \sol{\textbf{Full-speed (12 Mbit/s).} The 51 bit times span about 4.25~\textmu s, so one bit time is about 83~ns, which is $1/12$~Mbit/s. (A low-speed bit time would be about 667~ns.) Award 1 point for the answer and 2 points for the supporting calculation.}
+
+\item \textbf{(2 points)} \sol{Bit times \textbf{28 and 44}. Bit 28 follows six consecutive 1s (the data bits in bit times 22--27); bit 44 follows six consecutive 1s in the CRC16 field. Award 1 point per stuff bit; subtract 1 point for each extra bit time listed.}
+
+\item \textbf{(4 points)} \sol{Award 0.5 points per correct entry.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Field} & SYNC & PID & DATA & CRC16 \\
+\hline
+\textbf{First bit time} & \sol{4} & \sol{12} & \sol{20} & \sol{29} \\
+\hline
+\textbf{Last bit time} & \sol{11} & \sol{19} & \sol{27} & \sol{45} \\
+\hline
+\end{tabular}
+\end{center}
+\sol{The stuff bit at 28 is not part of any field; the stuff bit at 44 lies inside CRC16 (bit times 29--45 hold 16 CRC bits plus 1 stuff bit).}
+
+\item \textbf{(4 points)} \sol{Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \textbf{1\,1\,0\,1\,0\,0\,1\,0} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,1 \rightarrow$ \texttt{1011}, which is \textbf{DATA1}. The last four bits (\texttt{0010}) are the bitwise complement of the PID, used as a check. Award 2 points for the bits and 2 points for the packet type.}
+
+\item \textbf{(5 points)} \sol{Bit times 20--27 decode to \textbf{0\,0\,1\,1\,1\,1\,1\,1} in the order sent (least significant bit first), so the byte is \texttt{1111 1100} $=$ \textbf{0xFC}. Award 3 points for the bits (accept bits that are correctly decoded but mis-ordered for 1 point) and 2 points for the hex value (full credit for correctly converting the student's own bits).}
+\end{enumerate}
+
+\item \textbf{(18 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{Bit times \textbf{20 and 46}. Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field. Award 1 point per stuff bit; subtract 1 point for each extra bit time listed.}
+
+\item \textbf{(2 points)} \sol{\textbf{2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
+
+\item \textbf{(3 points)} \sol{The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ \textbf{0x2B6}. Award 2 points for correctly isolating the 11 ID bits and 1 point for the hex value.}
+
+\item \textbf{(4 points)} \sol{The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ \textbf{0x4C, 0xE1} (first byte sent first, most significant bit first). Award 2 points per byte.}
+
+\item \textbf{(7 points)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\hline
+Node 1 & 0x3A6 & \sol{011 1010 0110} \\
+\hline
+Node 2 & 0x3A2 & \sol{011 1010 0010} \\
+\hline
+Node 3 & 0x3B1 & \sol{011 1011 0001} \\
+\hline
+\end{tabular}
+\end{center}
+\sol{(i) 2 points: 0.67 per correct row. (ii) \textbf{Node 2} (2 points): its identifier is numerically lowest, so it holds a dominant 0 longer than the others. (iii) \textbf{Node 3 stops at ID bit 7} (it sends 1 while Node 1 and Node 2 send 0), and \textbf{Node 1 stops at ID bit 9} (it sends 1 while Node 2 sends 0). Award 1.5 points per node.}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Part 2: Startup Process and Bootloaders}
+
+\begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(6 points)} \sol{From top to bottom: \texttt{main()} begins executing = \textbf{6}; \texttt{.bss} zeroed = \textbf{5}; stack pointer loaded = \textbf{1}; \texttt{.data} copied = \textbf{4}; early core and device setup = \textbf{3}; reset vector loaded = \textbf{2}. Award 1 point per correct blank. Hardware performs the first two steps automatically; the reset handler performs everything after that.}
+
+\item \textbf{(6 points)}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(4 points)} \sol{\texttt{int sensorGain = 5;} $\rightarrow$ \texttt{.data}; \texttt{static int sampleCount;} $\rightarrow$ \texttt{.bss}; \texttt{int calOffset = 7;} $\rightarrow$ \texttt{.data}; \texttt{static uint8\_t rxBuffer[32];} $\rightarrow$ \texttt{.bss}. Award 1 point each. Variables with a nonzero initializer live in \texttt{.data}; uninitialized variables live in \texttt{.bss}.}
+
+\item \textbf{(2 points)} \sol{\texttt{sensorGain} and \texttt{calOffset}. Their initial values (5 and 7) only exist in flash; without the copy, SRAM holds whatever was there at power-up. \texttt{sampleCount} and \texttt{rxBuffer} are still zeroed by the \texttt{.bss} step. Award 1 point per correct variable; subtract 1 point per incorrect variable circled (minimum 0).}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(14 points)} Flash 0x0800\_0000--0x080F\_FFFF; bootloader occupies the first 64 KB.
+
+\flashMapDiagram{0x0800\_0000 -- 0x0800\_FFFF}{0x0801\_0000 -- 0x080F\_FFFF}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{The \textbf{bootloader}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application. 1 point for the bootloader, 1 point for the reason.}
+
+\item \textbf{(4 points)} \sol{\texttt{ORIGIN = 0x08010000} (2 points): the bootloader ends at 0x0800\_FFFF, so the application starts at the next address. \texttt{LENGTH = 0xF0000} (2 points): $\texttt{0x080FFFFF} - \texttt{0x08010000} + 1 = \texttt{0xF0000}$ bytes (960 KB). Accept equivalent forms such as \texttt{960K}.}
+
+\item \textbf{(2 points)} \sol{The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader. Any equivalent explanation of overlapping regions earns full credit.}
+
+\item \textbf{(3 points)} \sol{The \textbf{bootloader's} handler (1 point). The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running (2 points).}
+
+\item \textbf{(3 points)} \sol{The application's startup code must \textbf{update the vector table pointer} (offset register) to the base address of the application's own vector table (1 point). It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs (2 points).}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
+
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(12 points)} \sol{(a) \textbf{A}; (b) \textbf{B}; (c) \textbf{C}; (d) \textbf{B}; (e) \textbf{C}; (f) \textbf{D}. 2 points each.}
+
+\sol{\textit{Explanations.} (a) A paused thread needs its registers (including program counter and stack pointer) saved so it can resume mid-instruction. (b) With time slicing enabled, equal-priority ready threads take turns when the time slice expires. (c) A periodic timer interrupt interrupts the looping thread and gives the scheduler a chance to switch. (d) Page-fault service time is unpredictable, so deadlines cannot be guaranteed. (e) A thread that reads from an empty queue is blocked until another thread adds an item. (f) A mutex is acquired and released by the same thread; semaphores can be released by a different thread or an interrupt handler.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(12 points)} TaskH events at 55 and 125 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \schedAxis{160}
+  \taskbar{0}{2.5}{2}{taskblue}      % TaskM 0-25
+  \taskbar{2.5}{4.5}{1}{taskgreen}   % TaskL 25-45 (20 of 35)
+  \taskbar{4.5}{5.5}{2}{taskblue}    % TaskM 45-55 (release 2 at 45; 10 of 25)
+  \taskbar{5.5}{7}{3}{taskorange}    % TaskH 55-70
+  \taskbar{7}{8.5}{2}{taskblue}      % TaskM 70-85 (final 15)
+  \taskbar{8.5}{10}{1}{taskgreen}    % TaskL 85-100 (final 15)
+  \taskbar{10}{10.5}{0}{idlegray}    % Idle 100-105
+  \taskbar{10.5}{12.5}{2}{taskblue}  % TaskM 105-125 (release 3; 20 of 25)
+  \taskbar{12.5}{14}{3}{taskorange}  % TaskH 125-140
+  \taskbar{14}{14.5}{2}{taskblue}    % TaskM 140-145 (final 5)
+  \taskbar{14.5}{16}{0}{idlegray}    % Idle 145-160
+  \evstar{5.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{12.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{1}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{(a) \textbf{(10 points)} Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--55; TaskH 55--70; TaskM 70--85; TaskL 85--100; idle 100--105; TaskM 105--125; TaskH 125--140; TaskM 140--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 55 and again at 125; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award roughly 1 point per correctly drawn segment (11 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\sol{(b) \textbf{(2 points)} TaskL finishes at \textbf{t = 100 us}.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(7 points)} \texttt{SamplerTask} / \texttt{ReporterTask} with mutex \texttt{dataLock}.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(3 points)} \sol{Example: \texttt{SamplerTask} has stored new values in \texttt{samples[0]} and \texttt{samples[1]} when the RTOS switches to \texttt{ReporterTask}. \texttt{ReporterTask} averages \texttt{samples[0]} and \texttt{samples[1]} from the new round with \texttt{samples[2]} and \texttt{samples[3]} from the previous round, and prints a value that does not correspond to any single set of readings. Award 1 point for a switch in the middle of the update loop, 1 point for stating which elements are new and old, and 1 point for the resulting incorrect average. Accept any equivalent interleaving (for example, \texttt{ReporterTask} being interrupted partway through summing).}
+
+\item \textbf{(2 points)} \sol{Blanks 1 and 3: \texttt{mutex\_acquire(dataLock)}. Blanks 2 and 4: \texttt{mutex\_release(dataLock)}. 0.5 points per blank. The acquire must come before the loop that touches \texttt{samples} and the release after it, in both threads.}
+
+\item \textbf{(2 points)} \sol{Checking \texttt{busy} and then setting it is not a single uninterruptible step. A thread can be switched out after seeing \texttt{busy == 0} but before setting it to 1; the other thread then also sees 0, sets it, and both use the array at once. A mutex makes the check-and-take atomic inside the kernel (for example, by preventing a context switch during that step), so only one thread can succeed. Award 1 point for identifying the gap between check and set, and 1 point for the consequence or the role of the kernel.}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(7 points)} TaskL (0 us, holds mutex 40 us), TaskH (10 us, needs 10 us), TaskM (20 us, needs 50 us).
+
+\begin{center}
+\renewcommand{\schedx}{0.62cm}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \pinvAxis{100}
+  % No priority inheritance
+  \taskbar{0}{2}{0}{taskgreen}   % L 0-20
+  \taskbar{2}{7}{1}{taskblue}    % M 20-70
+  \taskbar{7}{9}{0}{taskgreen}   % L 70-90 (releases mutex)
+  \taskbar{9}{10}{2}{taskorange} % H 90-100
+\end{tikzpicture}
+\hspace{0.3in}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \pinvAxis{100}
+  % With priority inheritance
+  \taskbar{0}{4}{0}{taskgreen}   % L 0-40 (inherits H's priority from 10)
+  \taskbar{4}{5}{2}{taskorange}  % H 40-50
+  \taskbar{5}{10}{1}{taskblue}   % M 50-100
+\end{tikzpicture}
+\end{center}
+\par\hspace{0.9in}\sol{\small Without priority inheritance \hspace{1.7in} With priority inheritance}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{t = 100 us.} TaskL runs 0--20; TaskH becomes ready at 10 but blocks on the mutex; TaskM becomes ready at 20 and preempts TaskL, running 20--70; TaskL finishes its remaining 20 us during 70--90 and releases the mutex; TaskH runs 90--100.}
+
+\item \textbf{(2 points)} \sol{\textbf{t = 50 us.} TaskH blocks at 10; TaskL inherits TaskH's priority and runs 10--40 (finishing its 40 us) without being preempted, then releases the mutex; TaskH runs 40--50; TaskM runs 50--100.}
+
+\item \textbf{(3 points)} \sol{Without inheritance, TaskL keeps its low priority while holding the mutex, so TaskM (which does not need the mutex) preempts it and delays TaskH for TaskM's entire 50 us run. With inheritance, TaskL temporarily runs at TaskH's priority while TaskH is waiting (1 point), so TaskM can no longer preempt it (1 point), and TaskL finishes its critical section and releases the mutex much sooner, letting TaskH run at 40 instead of 90 (1 point).}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION B %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\examVersion}{B}
+\solutionsHeader
+
+\noindent\textbf{Part 1: USB and CAN Bus}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(18 points)} USB packet: low-speed, DATA0, data byte 0x3F.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(3 points)} \sol{\textbf{Low-speed (1.5 Mbit/s).} The 50 bit times span about 33~\textmu s, so one bit time is about 667~ns, which is $1/1.5$~Mbit/s. (A full-speed bit time would be about 83~ns.) Award 1 point for the answer and 2 points for the supporting calculation.}
+
+\item \textbf{(2 points)} \sol{Bit time \textbf{24} only. It follows six consecutive 1s: the last two PID bits (bit times 18--19) and the first four data bits (bit times 20--23). Subtract 1 point for each extra bit time listed.}
+
+\item \textbf{(4 points)} \sol{Award 0.5 points per correct entry.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Field} & SYNC & PID & DATA & CRC16 \\
+\hline
+\textbf{First bit time} & \sol{4} & \sol{12} & \sol{20} & \sol{29} \\
+\hline
+\textbf{Last bit time} & \sol{11} & \sol{19} & \sol{28} & \sol{44} \\
+\hline
+\end{tabular}
+\end{center}
+\sol{The stuff bit at 24 lies inside the DATA field, so DATA spans bit times 20--28 (8 data bits plus 1 stuff bit).}
+
+\item \textbf{(4 points)} \sol{Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \textbf{1\,1\,0\,0\,0\,0\,1\,1} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,0 \rightarrow$ \texttt{0011}, which is \textbf{DATA0}. The last four bits (\texttt{0011}) are the bitwise complement check nibble \texttt{1100} sent least significant bit first. Award 2 points for the bits and 2 points for the packet type.}
+
+\item \textbf{(5 points)} \sol{Bit times 20--28 decode to \texttt{1\,1\,1\,1\,[0]\,1\,1\,0\,0}, where the bracketed 0 at bit time 24 is the stuff bit and is discarded. The data bits in the order sent are \textbf{1\,1\,1\,1\,1\,1\,0\,0} (least significant bit first), so the byte is \texttt{0011 1111} $=$ \textbf{0x3F}. Award 3 points for the bits (including discarding the stuff bit) and 2 points for the hex value (full credit for correctly converting the student's own bits).}
+\end{enumerate}
+
+\item \textbf{(18 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{Bit times \textbf{21, 38, and 49}. Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field. Award 0.67 points per stuff bit; subtract 0.67 points for each extra bit time listed.}
+
+\item \textbf{(2 points)} \sol{\textbf{2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
+
+\item \textbf{(3 points)} \sol{The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ \textbf{0x0C9}. Award 2 points for correctly isolating the 11 ID bits and 1 point for the hex value.}
+
+\item \textbf{(4 points)} \sol{The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ \textbf{0x6E, 0x81} (first byte sent first, most significant bit first). Award 2 points per byte.}
+
+\item \textbf{(7 points)}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\hline
+Node 1 & 0x5D0 & \sol{101 1101 0000} \\
+\hline
+Node 2 & 0x5C4 & \sol{101 1100 0100} \\
+\hline
+Node 3 & 0x5CC & \sol{101 1100 1100} \\
+\hline
+\end{tabular}
+\end{center}
+\sol{(i) 2 points: 0.67 per correct row. (ii) \textbf{Node 2} (2 points): its identifier is numerically lowest, so it holds a dominant 0 longer than the others. (iii) \textbf{Node 1 stops at ID bit 7} (it sends 1 while Node 2 and Node 3 send 0), and \textbf{Node 3 stops at ID bit 8} (it sends 1 while Node 2 sends 0). Award 1.5 points per node.}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Part 2: Startup Process and Bootloaders}
+
+\begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(6 points)} \sol{From top to bottom: early core and device setup = \textbf{3}; \texttt{.data} copied = \textbf{4}; reset vector loaded = \textbf{2}; \texttt{main()} begins executing = \textbf{6}; stack pointer loaded = \textbf{1}; \texttt{.bss} zeroed = \textbf{5}. Award 1 point per correct blank. Hardware performs the first two steps automatically; the reset handler performs everything after that.}
+
+\item \textbf{(6 points)}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(4 points)} \sol{\texttt{static int errorCount;} $\rightarrow$ \texttt{.bss}; \texttt{int motorLimit = 12;} $\rightarrow$ \texttt{.data}; \texttt{int thresholdLo = 3;} $\rightarrow$ \texttt{.data}; \texttt{static uint8\_t txBuffer[16];} $\rightarrow$ \texttt{.bss}. Award 1 point each. Variables with a nonzero initializer live in \texttt{.data}; uninitialized variables live in \texttt{.bss}.}
+
+\item \textbf{(2 points)} \sol{\texttt{motorLimit} and \texttt{thresholdLo}. Their initial values (12 and 3) only exist in flash; without the copy, SRAM holds whatever was there at power-up. \texttt{errorCount} and \texttt{txBuffer} are still zeroed by the \texttt{.bss} step. Award 1 point per correct variable; subtract 1 point per incorrect variable circled (minimum 0).}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(14 points)} Flash 0x0800\_0000--0x0807\_FFFF; bootloader occupies the first 32 KB.
+
+\flashMapDiagram{0x0800\_0000 -- 0x0800\_7FFF}{0x0800\_8000 -- 0x0807\_FFFF}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{The \textbf{bootloader}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application. 1 point for the bootloader, 1 point for the reason.}
+
+\item \textbf{(4 points)} \sol{\texttt{ORIGIN = 0x08008000} (2 points): the bootloader ends at 0x0800\_7FFF, so the application starts at the next address. \texttt{LENGTH = 0x78000} (2 points): $\texttt{0x0807FFFF} - \texttt{0x08008000} + 1 = \texttt{0x78000}$ bytes (480 KB). Accept equivalent forms such as \texttt{480K}.}
+
+\item \textbf{(2 points)} \sol{The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader. Any equivalent explanation of overlapping regions earns full credit.}
+
+\item \textbf{(3 points)} \sol{The \textbf{bootloader's} handler (1 point). The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running (2 points).}
+
+\item \textbf{(3 points)} \sol{The application's startup code must \textbf{update the vector table pointer} (offset register) to the base address of the application's own vector table (1 point). It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs (2 points).}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
+
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(12 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{A}; (e) \textbf{B}; (f) \textbf{D}. 2 points each.}
+
+\sol{\textit{Explanations.} (a) The OS saves the CPU registers (including program counter and stack pointer) in memory dedicated to that thread so it can resume exactly where it stopped. (b) With time slicing disabled, equal-priority threads only switch when the running thread blocks, yields, or finishes. (c) The periodic timer interrupt lets the scheduler regain the processor and run a higher-priority thread even if the running thread never blocks or yields. (d) A real-time OS guarantees that operations complete within a specific time limit (a deadline). (e) A thread that adds an item to a full queue is blocked until another thread removes an item. (f) A mutex is acquired and released by the same thread; semaphores can be released by a different thread or an interrupt handler.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(12 points)} TaskH events at 45 and 105 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 15 us (30 us run).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \schedAxis{160}
+  \taskbar{0}{2}{2}{taskblue}        % TaskM 0-20
+  \taskbar{2}{4}{1}{taskgreen}       % TaskL 20-40 (20 of 30)
+  \taskbar{4}{4.5}{2}{taskblue}      % TaskM 40-45 (release 2 at 40; 5 of 20)
+  \taskbar{4.5}{5.5}{3}{taskorange}  % TaskH 45-55
+  \taskbar{5.5}{7}{2}{taskblue}      % TaskM 55-70 (final 15)
+  \taskbar{7}{8}{1}{taskgreen}       % TaskL 70-80 (final 10)
+  \taskbar{8}{9}{0}{idlegray}        % Idle 80-90
+  \taskbar{9}{10.5}{2}{taskblue}     % TaskM 90-105 (release 3 at 90; 15 of 20)
+  \taskbar{10.5}{11.5}{3}{taskorange}% TaskH 105-115
+  \taskbar{11.5}{12}{2}{taskblue}    % TaskM 115-120 (final 5)
+  \taskbar{12}{14}{0}{idlegray}      % Idle 120-140
+  \taskbar{14}{16}{2}{taskblue}      % TaskM 140-160 (release 4 at 140)
+  \evstar{4.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{10.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{1.5}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{(a) \textbf{(10 points)} Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--45; TaskH 45--55; TaskM 55--70; TaskL 70--80; idle 80--90; TaskM 90--105; TaskH 105--115; TaskM 115--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 15 but waits for TaskM; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 45 and again at 105; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\sol{(b) \textbf{(2 points)} TaskL finishes at \textbf{t = 80 us}.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(7 points)} \texttt{ScanTask} / \texttt{ControlTask} with mutex \texttt{scanLock}.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(3 points)} \sol{Example: \texttt{ScanTask} has stored new values in \texttt{ranges[0]} and \texttt{ranges[1]} when the RTOS switches to \texttt{ControlTask}. \texttt{ControlTask} totals \texttt{ranges[0]} and \texttt{ranges[1]} from the new round with \texttt{ranges[2]} and \texttt{ranges[3]} from the previous round, and prints a total that does not correspond to any single set of readings. Award 1 point for a switch in the middle of the update loop, 1 point for stating which elements are new and old, and 1 point for the resulting incorrect total. Accept any equivalent interleaving (for example, \texttt{ControlTask} being interrupted partway through summing).}
+
+\item \textbf{(2 points)} \sol{Blanks 1 and 3: \texttt{mutex\_acquire(scanLock)}. Blanks 2 and 4: \texttt{mutex\_release(scanLock)}. 0.5 points per blank. The acquire must come before the loop that touches \texttt{ranges} and the release after it, in both threads.}
+
+\item \textbf{(2 points)} \sol{Checking \texttt{inUse} and then setting it is not a single uninterruptible step. A thread can be switched out after seeing \texttt{inUse == 0} but before setting it to 1; the other thread then also sees 0, sets it, and both use the array at once. A mutex makes the check-and-take atomic inside the kernel (for example, by preventing a context switch during that step), so only one thread can succeed. Award 1 point for identifying the gap between check and set, and 1 point for the consequence or the role of the kernel.}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(7 points)} TaskL (0 us, holds mutex 30 us), TaskH (10 us, needs 15 us), TaskM (15 us, needs 40 us).
+
+\begin{center}
+\renewcommand{\schedx}{0.62cm}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \pinvAxis{100}
+  % No priority inheritance
+  \taskbar{0}{1.5}{0}{taskgreen}   % L 0-15
+  \taskbar{1.5}{5.5}{1}{taskblue}  % M 15-55
+  \taskbar{5.5}{7}{0}{taskgreen}   % L 55-70 (releases mutex)
+  \taskbar{7}{8.5}{2}{taskorange}  % H 70-85
+\end{tikzpicture}
+\hspace{0.3in}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \pinvAxis{100}
+  % With priority inheritance
+  \taskbar{0}{3}{0}{taskgreen}     % L 0-30 (inherits H's priority from 10)
+  \taskbar{3}{4.5}{2}{taskorange}  % H 30-45
+  \taskbar{4.5}{8.5}{1}{taskblue}  % M 45-85
+\end{tikzpicture}
+\end{center}
+\par\hspace{0.9in}\sol{\small Without priority inheritance \hspace{1.7in} With priority inheritance}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{t = 85 us.} TaskL runs 0--15; TaskH becomes ready at 10 but blocks on the mutex; TaskM becomes ready at 15 and preempts TaskL, running 15--55; TaskL finishes its remaining 15 us during 55--70 and releases the mutex; TaskH runs 70--85.}
+
+\item \textbf{(2 points)} \sol{\textbf{t = 45 us.} TaskH blocks at 10; TaskL inherits TaskH's priority and runs 10--30 (finishing its 30 us) without being preempted by TaskM, then releases the mutex; TaskH runs 30--45; TaskM runs 45--85.}
+
+\item \textbf{(3 points)} \sol{Without inheritance, TaskL keeps its low priority while holding the mutex, so TaskM (which does not need the mutex) preempts it and delays TaskH for TaskM's entire 40 us run. With inheritance, TaskL temporarily runs at TaskH's priority while TaskH is waiting (1 point), so TaskM can no longer preempt it (1 point), and TaskL finishes its critical section and releases the mutex much sooner, letting TaskH run at 30 instead of 70 (1 point).}
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

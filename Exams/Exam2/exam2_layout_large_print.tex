@@ -1,0 +1,93 @@
+% Large-print accommodation layout for Exam 2. Included by
+% versionA/exam2_large_print.tex and versionB/exam2_large_print.tex, which set
+% \documentclass and \examVersion first. Bigger base font, single column, and
+% generous answer space; content is allowed to spill onto extra pages rather
+% than being compressed to match the standard copy's page count. The question
+% text itself is shared with the standard copy through each version's
+% exam2_content.tex.
+
+\usepackage[top=0.4in, bottom=0.4in, left=0.4in, right=0.4in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+\RaggedRight
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.5in}
+
+% Marks this build as the large-print copy.
+\newcommand{\largePrintExam}{}
+
+% Answer space: a little more generous than the standard copy.
+\newcommand{\vs}[1]{\vspace{1.15\dimexpr#1\relax}}
+
+% Layout hooks: a smaller, tighter cover so it fits on one sheet, extra page
+% breaks that keep each question's figure with its text, and a smaller table
+% font.
+\newcommand{\coverfont}{\footnotesize}
+\newcommand{\cv}[1]{\vspace{0.3\dimexpr#1\relax}}
+\newcommand{\lpbreak}{\newpage\examRunningHeader}
+\newcommand{\tabfont}{\small}
+
+% Left-aligned list of four multiple-choice answers, so long options wrap
+% readably at this font size.
+\newcommand{\mcfour}[4]{%
+\begin{itemize}[leftmargin=1.6em, itemsep=4pt, topsep=3pt, label={}]
+\item #1
+\item #2
+\item #3
+\item #4
+\end{itemize}}
+
+% Lays out two pseudocode listings one after the other.
+\newcommand{\codepair}[2]{%
+\begin{flushleft}
+\ttfamily\small #1\par\vspace{0.2in}
+#2
+\end{flushleft}}
+
+% Figure scale and font settings, enlarged for the large-print layout.
+\newcommand{\diagfont}{\footnotesize}
+\newcommand{\diagscale}{1.0}
+\newcommand{\schedx}{0.85cm}
+\newcommand{\schedy}{1.25cm}
+\newcommand{\schedfont}{\normalsize}
+\newcommand{\schedtick}{\footnotesize}
+\newcommand{\pidfont}{\scriptsize}
+
+% Shared figures (frame diagrams, flash map, scheduling timelines).
+\input{../figures}
+
+% Small running header printed at the top of every interior (post-cover) page.
+% The negative skip keeps it flush left when it is printed inside a list.
+\makeatletter
+\newcommand{\examRunningHeader}{%
+\par\noindent\hspace*{-\@totalleftmargin}%
+{\small Exam 2 --- Version \examVersion\ (Large Print) \quad Name: \makebox[2in]{\hrulefill}}\par
+\vspace{10pt}
+}
+\makeatother
+
+\pagestyle{empty}
+
+\begin{document}
+
+\input{exam2_content}
+
+% Keep each version on whole sheets when printed double-sided.
+\clearpage
+\ifodd\value{page}\else
+\thispagestyle{empty}\mbox{}\clearpage
+\fi
+
+\end{document}
