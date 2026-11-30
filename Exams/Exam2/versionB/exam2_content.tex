@@ -46,37 +46,21 @@
 \usbPidTable
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(3 points)} Is this a low-speed or full-speed packet? Circle one, and show how you determined this from the waveform.
+\item \textbf{(3 points)} Based on the bit time shown in the waveform above, is this a low-speed or full-speed USB packet?
 
-\centerline{\textbf{Low-speed (1.5 Mbit/s)} \hspace{0.6in} \textbf{Full-speed (12 Mbit/s)}}
-\vs{0.45in}
+\centerline{\textbf{(A) Low-speed (1.5 Mbit/s)} \hspace{0.6in} \textbf{(B) Full-speed (12 Mbit/s)}}
 
-\item \textbf{(2 points)} List each bit time that contains a stuff bit, or write ``none.'' \hfill \makebox[1.5in]{\hrulefill}
+\item \textbf{(3 points)} Which bit time(s) contain a stuff bit?
 
-\item \textbf{(4 points)} Fill in the first and last bit time of each field.
+\mcfour{\textbf{(A)} Bit times 20 and 25}{\textbf{(B)} No stuff bits in this packet}{\textbf{(C)} Bit time 24 only}{\textbf{(D)} Bit times 12 and 19}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.9}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-\textbf{Field} & SYNC & PID & DATA & CRC16 \\
-\hline
-\textbf{First bit time} & \hspace{0.7in} & \hspace{0.7in} & \hspace{0.7in} & \hspace{0.7in} \\
-\hline
-\textbf{Last bit time} & & & & \\
-\hline
-\end{tabular}
-\end{center}
+\item \textbf{(6 points)} Reading bit times 12--19 with NRZI decoding (no transition $=$ 1, transition $=$ 0) and checking the PID reference table above, what packet type does the PID field represent?
 
-\item \textbf{(4 points)} Decode the PID field. Write the 8 decoded PID bits in the order they were sent, then give the packet type.
+\mcfour{\textbf{(A)} ACK}{\textbf{(B)} OUT}{\textbf{(C)} DATA0}{\textbf{(D)} DATA1}
 
-\vspace{0.1in}
-\noindent PID bits: \bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox \hfill Packet type: \makebox[1.2in]{\hrulefill}
+\item \textbf{(6 points)} Decoding the data field with NRZI, what is the value of the data byte carried by this packet, in hex?
 
-\item \textbf{(5 points)} Decode the data byte carried by this packet. Write the 8 decoded data bits in the order they were sent, then give the data byte in hex.
-
-\vspace{0.1in}
-\noindent Data bits: \bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox\bitbox \hfill Data byte: 0x\makebox[0.6in]{\hrulefill}
+\mcfour{\textbf{(A)} 0x0F}{\textbf{(B)} 0xFC}{\textbf{(C)} 0xF3}{\textbf{(D)} 0x3F}
 \end{enumerate}
 
 \end{enumerate}

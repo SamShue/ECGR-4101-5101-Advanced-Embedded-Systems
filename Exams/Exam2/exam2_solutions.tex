@@ -72,29 +72,13 @@
 \item \textbf{(18 points)} USB packet: full-speed, DATA1, data byte 0xFC.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(3 points)} \sol{\textbf{Full-speed (12 Mbit/s).} The 51 bit times span about 4.25~\textmu s, so one bit time is about 83~ns, which is $1/12$~Mbit/s. (A low-speed bit time would be about 667~ns.) Award 1 point for the answer and 2 points for the supporting calculation.}
+\item \textbf{(3 points)} \sol{\textbf{(B) Full-speed (12 Mbit/s).} The 51 bit times span about 4.25~\textmu s, so one bit time is about 83~ns, which is $1/12$~Mbit/s. (A low-speed bit time would be about 667~ns.)}
 
-\item \textbf{(2 points)} \sol{Bit times \textbf{28 and 44}. Bit 28 follows six consecutive 1s (the data bits in bit times 22--27); bit 44 follows six consecutive 1s in the CRC16 field. Award 1 point per stuff bit; subtract 1 point for each extra bit time listed.}
+\item \textbf{(3 points)} \sol{\textbf{(A) Bit times 28 and 44.} Bit 28 follows six consecutive 1s (the data bits in bit times 22--27); bit 44 follows six consecutive 1s in the CRC16 field.}
 
-\item \textbf{(4 points)} \sol{Award 0.5 points per correct entry.}
+\item \textbf{(6 points)} \sol{\textbf{(B) DATA1.} Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \texttt{1\,1\,0\,1\,0\,0\,1\,0} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,1 \rightarrow$ \texttt{1011}, which is DATA1 in the reference table. The last four bits (\texttt{0010}) are the bitwise complement of the PID, used as a check.}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-\textbf{Field} & SYNC & PID & DATA & CRC16 \\
-\hline
-\textbf{First bit time} & \sol{4} & \sol{12} & \sol{20} & \sol{29} \\
-\hline
-\textbf{Last bit time} & \sol{11} & \sol{19} & \sol{27} & \sol{45} \\
-\hline
-\end{tabular}
-\end{center}
-\sol{The stuff bit at 28 is not part of any field; the stuff bit at 44 lies inside CRC16 (bit times 29--45 hold 16 CRC bits plus 1 stuff bit).}
-
-\item \textbf{(4 points)} \sol{Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \textbf{1\,1\,0\,1\,0\,0\,1\,0} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,1 \rightarrow$ \texttt{1011}, which is \textbf{DATA1}. The last four bits (\texttt{0010}) are the bitwise complement of the PID, used as a check. Award 2 points for the bits and 2 points for the packet type.}
-
-\item \textbf{(5 points)} \sol{Bit times 20--27 decode to \textbf{0\,0\,1\,1\,1\,1\,1\,1} in the order sent (least significant bit first), so the byte is \texttt{1111 1100} $=$ \textbf{0xFC}. Award 3 points for the bits (accept bits that are correctly decoded but mis-ordered for 1 point) and 2 points for the hex value (full credit for correctly converting the student's own bits).}
+\item \textbf{(6 points)} \sol{\textbf{(A) 0xFC.} Bit times 20--27 decode to \texttt{0\,0\,1\,1\,1\,1\,1\,1} in the order sent (least significant bit first), so the byte is \texttt{1111 1100} $=$ 0xFC. Option (B), 0x3F, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
 \end{enumerate}
 
 \item \textbf{(18 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
@@ -279,29 +263,13 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 \item \textbf{(18 points)} USB packet: low-speed, DATA0, data byte 0x3F.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(3 points)} \sol{\textbf{Low-speed (1.5 Mbit/s).} The 50 bit times span about 33~\textmu s, so one bit time is about 667~ns, which is $1/1.5$~Mbit/s. (A full-speed bit time would be about 83~ns.) Award 1 point for the answer and 2 points for the supporting calculation.}
+\item \textbf{(3 points)} \sol{\textbf{(A) Low-speed (1.5 Mbit/s).} The 50 bit times span about 33~\textmu s, so one bit time is about 667~ns, which is $1/1.5$~Mbit/s. (A full-speed bit time would be about 83~ns.)}
 
-\item \textbf{(2 points)} \sol{Bit time \textbf{24} only. It follows six consecutive 1s: the last two PID bits (bit times 18--19) and the first four data bits (bit times 20--23). Subtract 1 point for each extra bit time listed.}
+\item \textbf{(3 points)} \sol{\textbf{(C) Bit time 24 only.} It follows six consecutive 1s: the last two PID bits (bit times 18--19) and the first four data bits (bit times 20--23).}
 
-\item \textbf{(4 points)} \sol{Award 0.5 points per correct entry.}
+\item \textbf{(6 points)} \sol{\textbf{(C) DATA0.} Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \texttt{1\,1\,0\,0\,0\,0\,1\,1} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,0 \rightarrow$ \texttt{0011}, which is DATA0 in the reference table. The last four bits (\texttt{0011}) are the bitwise complement check nibble \texttt{1100} sent least significant bit first.}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|c|c|c|}
-\hline
-\textbf{Field} & SYNC & PID & DATA & CRC16 \\
-\hline
-\textbf{First bit time} & \sol{4} & \sol{12} & \sol{20} & \sol{29} \\
-\hline
-\textbf{Last bit time} & \sol{11} & \sol{19} & \sol{28} & \sol{44} \\
-\hline
-\end{tabular}
-\end{center}
-\sol{The stuff bit at 24 lies inside the DATA field, so DATA spans bit times 20--28 (8 data bits plus 1 stuff bit).}
-
-\item \textbf{(4 points)} \sol{Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \textbf{1\,1\,0\,0\,0\,0\,1\,1} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,0 \rightarrow$ \texttt{0011}, which is \textbf{DATA0}. The last four bits (\texttt{0011}) are the bitwise complement check nibble \texttt{1100} sent least significant bit first. Award 2 points for the bits and 2 points for the packet type.}
-
-\item \textbf{(5 points)} \sol{Bit times 20--28 decode to \texttt{1\,1\,1\,1\,[0]\,1\,1\,0\,0}, where the bracketed 0 at bit time 24 is the stuff bit and is discarded. The data bits in the order sent are \textbf{1\,1\,1\,1\,1\,1\,0\,0} (least significant bit first), so the byte is \texttt{0011 1111} $=$ \textbf{0x3F}. Award 3 points for the bits (including discarding the stuff bit) and 2 points for the hex value (full credit for correctly converting the student's own bits).}
+\item \textbf{(6 points)} \sol{\textbf{(D) 0x3F.} Bit times 20--28 decode to \texttt{1\,1\,1\,1\,[0]\,1\,1\,0\,0}, where the bracketed 0 at bit time 24 is the stuff bit and is discarded. The data bits in the order sent are \texttt{1\,1\,1\,1\,1\,1\,0\,0} (least significant bit first), so the byte is \texttt{0011 1111} $=$ 0x3F. Option (B), 0xFC, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
 \end{enumerate}
 
 \item \textbf{(18 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
