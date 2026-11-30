@@ -25,7 +25,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{86}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{94}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -265,7 +265,7 @@ Node 3 & 0x5CC & \\
 
 \begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(12 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
+\item \textbf{(10 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
 
 \begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
   \item \textbf{TaskH}: event-driven. Each time its event occurs, it runs for 10~us. Its events occur at \tm{45} and \tm{105}.
@@ -274,8 +274,7 @@ Node 3 & 0x5CC & \\
 \end{itemize}
 
 \lpbreak
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(10 points)} Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. The events for TaskH and TaskL are marked.
+Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. The events for TaskH and TaskL are marked.
 
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
@@ -286,7 +285,30 @@ Node 3 & 0x5CC & \\
 \end{tikzpicture}
 \end{center}
 
-\item \textbf{(2 points)} At what time does TaskL finish its run? \hfill \tm{\makebox[0.6in]{\hrulefill}}
 \end{enumerate}
+
+\newpage
+
+% ======================= PAGE 7: TIME SLICING =======================
+\examRunningHeader
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(10 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 20~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskA}: continuous task. It becomes ready at \tm{0} and needs 35~us of processor time in total to finish.
+  \item \textbf{TaskB}: continuous task, the \emph{same} priority as TaskA. It becomes ready at \tm{8} and needs 45~us of processor time in total to finish.
+\end{itemize}
+
+\lpbreak
+Complete the timeline below from \tm{0} to \tm{100}, showing which thread (or the idle thread) has the processor at every point in time. TaskB's arrival is marked.
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \tsAxis{100}
+  \evstar{0.8}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
 
 \end{enumerate}

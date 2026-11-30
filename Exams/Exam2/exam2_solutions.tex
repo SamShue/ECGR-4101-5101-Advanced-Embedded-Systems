@@ -45,7 +45,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{86}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{94}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -167,7 +167,7 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(12 points)} TaskH events at 55 and 125 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
+\item \textbf{(10 points)} TaskH events at 55 and 125 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
 
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
@@ -189,9 +189,30 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 \end{tikzpicture}
 \end{center}
 
-\sol{(a) \textbf{(10 points)} Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--55; TaskH 55--70; TaskM 70--85; TaskL 85--100; idle 100--105; TaskM 105--125; TaskH 125--140; TaskM 140--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 55 and again at 125; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award roughly 1 point per correctly drawn segment (11 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+\sol{Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--55; TaskH 55--70; TaskM 70--85; TaskL 85--100; idle 100--105; TaskM 105--125; TaskH 125--140; TaskM 140--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 55 and again at 125; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award roughly 1 point per correctly drawn segment (11 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
-\sol{(b) \textbf{(2 points)} TaskL finishes at \textbf{t = 100 us}.}
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 45 us total); TaskB ready at 5 us (needs 35 us total).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \tsAxis{100}
+  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
+  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 5, waits for tick at 20)
+  \taskbar{4}{6}{2}{taskblue}    % TaskA 40-60 (second slice; remaining 25 -> 5)
+  \taskbar{6}{7.5}{1}{taskgreen} % TaskB 60-75 (finishes early, final 15 of its remaining 15)
+  \taskbar{7.5}{8}{2}{taskblue}  % TaskA 75-80 (final 5, finishes; no rotation needed since TaskB is done)
+  \taskbar{8}{10}{0}{idlegray}   % Idle 80-100
+  \evstar{0.5}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--60; TaskB 60--75; TaskA 75--80; idle 80--100. TaskB becomes ready at 5 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40, TaskA 40--60) until a thread's \emph{remaining} work is less than a full slice: TaskB only needs 15 more us at t = 60, so it finishes early at 75 instead of using the whole slice, and TaskA (needing only 5 more us) finishes at 80 without any further rotation, since TaskB is already done. Nothing is ready from 80--100, so the processor sits idle. Award roughly 1.5 points per correctly drawn segment (6 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
 \end{enumerate}
 
@@ -305,7 +326,7 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 
 \begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(12 points)} TaskH events at 45 and 105 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 15 us (30 us run).
+\item \textbf{(10 points)} TaskH events at 45 and 105 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 15 us (30 us run).
 
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
@@ -328,10 +349,32 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 \end{tikzpicture}
 \end{center}
 
-\sol{(a) \textbf{(10 points)} Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--45; TaskH 45--55; TaskM 55--70; TaskL 70--80; idle 80--90; TaskM 90--105; TaskH 105--115; TaskM 115--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 15 but waits for TaskM; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 45 and again at 105; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
-
-\sol{(b) \textbf{(2 points)} TaskL finishes at \textbf{t = 80 us}.}
+\sol{Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--45; TaskH 45--55; TaskM 55--70; TaskL 70--80; idle 80--90; TaskM 90--105; TaskH 105--115; TaskM 115--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 15 but waits for TaskM; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 45 and again at 105; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
 \end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 35 us total); TaskB ready at 8 us (needs 45 us total).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \tsAxis{100}
+  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
+  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 8, waits for tick at 20)
+  \taskbar{4}{5.5}{2}{taskblue}  % TaskA 40-55 (finishes early, final 15 of its remaining 15)
+  \taskbar{5.5}{8}{1}{taskgreen} % TaskB 55-80 (second slice; remaining 25 -> finishes exactly at 80, no rotation needed since TaskA is done)
+  \taskbar{8}{10}{0}{idlegray}   % Idle 80-100
+  \evstar{0.8}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--55; TaskB 55--80; idle 80--100. TaskB becomes ready at 8 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40) until a thread's \emph{remaining} work is less than a full slice: TaskA only needs 15 more us at t = 40, so it finishes early at 55 instead of using the whole slice, and TaskB (needing 25 more us) then runs straight through to completion at 80 without any further rotation, since TaskA is already done. Nothing is ready from 80--100, so the processor sits idle. Award roughly 2 points per correctly drawn segment (5 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\end{enumerate}
+
+\end{document}
 
 \end{document}
