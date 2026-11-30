@@ -45,7 +45,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{100}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{93}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -213,43 +213,6 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(7 points)} TaskL (0 us, holds mutex 40 us), TaskH (10 us, needs 10 us), TaskM (20 us, needs 50 us).
-
-\begin{center}
-\renewcommand{\schedx}{0.62cm}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \pinvAxis{100}
-  % No priority inheritance
-  \taskbar{0}{2}{0}{taskgreen}   % L 0-20
-  \taskbar{2}{7}{1}{taskblue}    % M 20-70
-  \taskbar{7}{9}{0}{taskgreen}   % L 70-90 (releases mutex)
-  \taskbar{9}{10}{2}{taskorange} % H 90-100
-\end{tikzpicture}
-\hspace{0.3in}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \pinvAxis{100}
-  % With priority inheritance
-  \taskbar{0}{4}{0}{taskgreen}   % L 0-40 (inherits H's priority from 10)
-  \taskbar{4}{5}{2}{taskorange}  % H 40-50
-  \taskbar{5}{10}{1}{taskblue}   % M 50-100
-\end{tikzpicture}
-\end{center}
-\par\hspace{0.9in}\sol{\small Without priority inheritance \hspace{1.7in} With priority inheritance}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{t = 100 us.} TaskL runs 0--20; TaskH becomes ready at 10 but blocks on the mutex; TaskM becomes ready at 20 and preempts TaskL, running 20--70; TaskL finishes its remaining 20 us during 70--90 and releases the mutex; TaskH runs 90--100.}
-
-\item \textbf{(2 points)} \sol{\textbf{t = 50 us.} TaskH blocks at 10; TaskL inherits TaskH's priority and runs 10--40 (finishing its 40 us) without being preempted, then releases the mutex; TaskH runs 40--50; TaskM runs 50--100.}
-
-\item \textbf{(3 points)} \sol{Without inheritance, TaskL keeps its low priority while holding the mutex, so TaskM (which does not need the mutex) preempts it and delays TaskH for TaskM's entire 50 us run. With inheritance, TaskL temporarily runs at TaskH's priority while TaskH is waiting (1 point), so TaskM can no longer preempt it (1 point), and TaskL finishes its critical section and releases the mutex much sooner, letting TaskH run at 40 instead of 90 (1 point).}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION B %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -399,43 +362,6 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 \item \textbf{(2 points)} \sol{Blanks 1 and 3: \texttt{mutex\_acquire(scanLock)}. Blanks 2 and 4: \texttt{mutex\_release(scanLock)}. 0.5 points per blank. The acquire must come before the loop that touches \texttt{ranges} and the release after it, in both threads.}
 
 \item \textbf{(2 points)} \sol{Checking \texttt{inUse} and then setting it is not a single uninterruptible step. A thread can be switched out after seeing \texttt{inUse == 0} but before setting it to 1; the other thread then also sees 0, sets it, and both use the array at once. A mutex makes the check-and-take atomic inside the kernel (for example, by preventing a context switch during that step), so only one thread can succeed. Award 1 point for identifying the gap between check and set, and 1 point for the consequence or the role of the kernel.}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(7 points)} TaskL (0 us, holds mutex 30 us), TaskH (10 us, needs 15 us), TaskM (15 us, needs 40 us).
-
-\begin{center}
-\renewcommand{\schedx}{0.62cm}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \pinvAxis{100}
-  % No priority inheritance
-  \taskbar{0}{1.5}{0}{taskgreen}   % L 0-15
-  \taskbar{1.5}{5.5}{1}{taskblue}  % M 15-55
-  \taskbar{5.5}{7}{0}{taskgreen}   % L 55-70 (releases mutex)
-  \taskbar{7}{8.5}{2}{taskorange}  % H 70-85
-\end{tikzpicture}
-\hspace{0.3in}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \pinvAxis{100}
-  % With priority inheritance
-  \taskbar{0}{3}{0}{taskgreen}     % L 0-30 (inherits H's priority from 10)
-  \taskbar{3}{4.5}{2}{taskorange}  % H 30-45
-  \taskbar{4.5}{8.5}{1}{taskblue}  % M 45-85
-\end{tikzpicture}
-\end{center}
-\par\hspace{0.9in}\sol{\small Without priority inheritance \hspace{1.7in} With priority inheritance}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{t = 85 us.} TaskL runs 0--15; TaskH becomes ready at 10 but blocks on the mutex; TaskM becomes ready at 15 and preempts TaskL, running 15--55; TaskL finishes its remaining 15 us during 55--70 and releases the mutex; TaskH runs 70--85.}
-
-\item \textbf{(2 points)} \sol{\textbf{t = 45 us.} TaskH blocks at 10; TaskL inherits TaskH's priority and runs 10--30 (finishing its 30 us) without being preempted by TaskM, then releases the mutex; TaskH runs 30--45; TaskM runs 45--85.}
-
-\item \textbf{(3 points)} \sol{Without inheritance, TaskL keeps its low priority while holding the mutex, so TaskM (which does not need the mutex) preempts it and delays TaskH for TaskM's entire 40 us run. With inheritance, TaskL temporarily runs at TaskH's priority while TaskH is waiting (1 point), so TaskM can no longer preempt it (1 point), and TaskL finishes its critical section and releases the mutex much sooner, letting TaskH run at 30 instead of 70 (1 point).}
 \end{enumerate}
 
 \end{enumerate}

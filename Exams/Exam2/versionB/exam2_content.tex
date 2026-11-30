@@ -25,7 +25,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{100}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{93}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -330,41 +330,6 @@ loop forever:\\
 \item \textbf{(2 points)} A student proposes using a plain global variable \texttt{inUse} instead of a mutex: each thread waits until \texttt{inUse} is 0, sets it to 1, uses the array, and then sets it back to 0. Explain why this does not reliably protect the array.
 
 \vs{0.9in}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-% ======================= PAGE 8: PRIORITY INVERSION =======================
-\examRunningHeader
-
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
-
-\item \textbf{(7 points)} Three threads run under a preemptive, priority-based scheduler with no time slicing: TaskH (highest priority), TaskM (medium priority), and TaskL (lowest priority). TaskL and TaskH use the same mutex to protect a shared resource. TaskM never uses the mutex.
-
-\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
-  \item \textbf{TaskL}: ready at \tm{0}. It immediately acquires the mutex, needs 30~us of processor time while holding it, and releases the mutex when that time is complete.
-  \item \textbf{TaskH}: ready at \tm{10}. It needs the mutex right away, and needs 15~us of processor time once it has the mutex.
-  \item \textbf{TaskM}: ready at \tm{15}. It needs 40~us of processor time and does not use the mutex.
-\end{itemize}
-
-The timeline below is provided for your scratch work; it will not be graded.
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \pinvAxis{100}
-\end{tikzpicture}
-\end{center}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(2 points)} If no thread's priority is ever changed, when does TaskH finish? \hfill \tm{\makebox[0.6in]{\hrulefill}}
-
-\item \textbf{(2 points)} If the RTOS uses priority inheritance, when does TaskH finish? \hfill \tm{\makebox[0.6in]{\hrulefill}}
-
-\item \textbf{(3 points)} Explain, in terms of TaskL and TaskM, why TaskH finishes earlier with priority inheritance than without it.
-
-\vs{1.0in}
 \end{enumerate}
 
 \end{enumerate}
