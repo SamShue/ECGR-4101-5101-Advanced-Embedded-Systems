@@ -215,7 +215,7 @@ Node 3 & 0x5CC \\
 
 \begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(8 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
+\item \textbf{(10 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
 \item Before a single instruction of program code executes, what is the first action a Cortex-M microcontroller takes after reset?
@@ -235,6 +235,10 @@ Node 3 & 0x5CC \\
 \item A startup routine is modified to skip the step that copies \texttt{.data} from flash into SRAM, but every other step still runs normally. What is the most likely result?
 
 \mcfour{\textbf{(A)} The reset handler will never run}{\textbf{(B)} The stack pointer will be loaded from the wrong address}{\textbf{(C)} Zero-initialized global variables will not be zeroed}{\textbf{(D)} Global variables with nonzero initializers (like \texttt{int x = 5;}) will not hold their intended initial values; SRAM will contain whatever was there at power-up instead}
+
+\item Which of the following is \textbf{NOT} part of the startup process of a Cortex-M microcontroller?
+
+\mcfour{\textbf{(A)} The operating system loads the program from a hard disk into RAM}{\textbf{(B)} The reset vector is loaded and the reset handler begins executing}{\textbf{(C)} The \texttt{.data} section is copied from flash into SRAM}{\textbf{(D)} Early core and device setup, such as configuring the clock tree, runs}
 \end{enumerate}
 
 \end{enumerate}
