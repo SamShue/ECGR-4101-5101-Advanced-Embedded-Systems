@@ -22,6 +22,15 @@
 \newcommand{\gradeCircles}{%
 \raisebox{0.15in}{\gradeCircle{82}{ECGR 4101}\hspace{0.3in}\gradeCircle{102}{ECGR 5101}}}
 
+% Hooks that the solutions guide (exam2_solutions.tex) redefines before
+% inputting this file so the exam content can be reused as a solved exam. In the
+% exam copies they do nothing (or print the blank/placeholder form).
+\providecommand{\examNameDate}{Name: \makebox[1.8in]{\hrulefill} \quad Date: \makebox[0.9in]{\hrulefill}}
+\providecommand{\blankanswer}[1]{???}      % answer printed as ??? on the exam
+\providecommand{\codeAns}[1]{}             % answer line inside a code listing
+\providecommand{\timelineAnswer}[1]{}      % solved bars of a scheduling timeline
+\providecommand{\mctwo}[2]{\centerline{#1 \hspace{0.6in} #2}}  % two-choice question
+
 % Monospace code listings (used by the mutex/RTOS code question).
 \usepackage{listings}
 \providecommand{\codefont}{\small}      % font used for code listings
@@ -34,6 +43,7 @@
   keepspaces=true,
   tabsize=2,
   xleftmargin=0pt,
+  escapeinside={(*@}{@*)},
   frame=none,
   aboveskip=4pt,
   belowskip=4pt,
