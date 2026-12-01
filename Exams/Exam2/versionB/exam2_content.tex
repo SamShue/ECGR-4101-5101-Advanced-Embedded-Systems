@@ -82,22 +82,7 @@
 
 \mcfour{\textbf{(A)} The type of message being sent, which also sets its priority}{\textbf{(B)} The baud rate of the bus}{\textbf{(C)} The address of the node that should receive the message}{\textbf{(D)} The serial number of the node that sent the message}
 
-\item Three nodes begin transmitting at the same moment, each sending a standard frame with the 11-bit identifier shown below. Whose frame ends up on the bus?
-
-\begin{center}
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{|c|c|}
-\hline
-\textbf{Node} & \textbf{Identifier (hex)} \\
-\hline
-Node 1 & 0x5D0 \\
-\hline
-Node 2 & 0x5C4 \\
-\hline
-Node 3 & 0x5CC \\
-\hline
-\end{tabular}
-\end{center}
+\item Three nodes begin transmitting at the same moment, each sending a standard frame with a different 11-bit identifier: Node 1 sends 0x5D0, Node 2 sends 0x5C4, and Node 3 sends 0x5CC. Whose frame ends up on the bus?
 
 \mcfour{\textbf{(A)} Node 2}{\textbf{(B)} All three, since CAN interleaves bits from multiple transmitters}{\textbf{(C)} Node 1}{\textbf{(D)} Node 3}
 
