@@ -474,9 +474,9 @@ To protect a shared resource:\\[4pt]
 
 \mcfour{\textbf{(A)} The UART bootloader is stored in SRAM2, which is retained}{\textbf{(B)} The factory bootloader lives in system memory, which a user flash erase does not touch}{\textbf{(C)} The debugger keeps a backup copy of the flash contents}{\textbf{(D)} The 0x7F byte restores the erased flash from the \texttt{.data} section}
 
-\item FreeRTOS is configured with \texttt{configUSE\_PREEMPTION = 1} and \texttt{configUSE\_TIME\_SLICING = 0}. Threads A and B have equal priority and are both ready. A is running and never blocks. What happens to B?
+\item While a thread waits for a requested 500~ms delay to expire, which state is it in?
 
-\mcfour{\textbf{(A)} B preempts A at the next SysTick}{\textbf{(B)} The kernel raises B's priority so that it can preempt A}{\textbf{(C)} B receives the processor after one tick, regardless of what A is doing}{\textbf{(D)} B does not run until A blocks or yields}
+\mcfour{\textbf{(A)} Suspended}{\textbf{(B)} Running}{\textbf{(C)} Ready}{\textbf{(D)} Blocked}
 
 \item Thread L holds a mutex. Thread H, the highest-priority thread, then blocks waiting for that mutex, and thread M, a medium-priority thread, becomes ready. With priority inheritance, which thread runs?
 
