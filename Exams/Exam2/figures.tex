@@ -6,6 +6,23 @@
 % before inputting this file, so the \providecommand defaults here only apply
 % to the standard copies and the solutions guide.
 
+% Monospace code listings (used by the mutex/RTOS code question).
+\usepackage{listings}
+\providecommand{\codefont}{\small}      % font used for code listings
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\codefont,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2,
+  xleftmargin=0pt,
+  frame=none,
+  aboveskip=4pt,
+  belowskip=4pt,
+}
+
 \providecommand{\diagfont}{\small}      % font inside the USB/CAN frame diagrams
 \providecommand{\diagscale}{0.94}     % overall scale of the USB/CAN frame diagrams
 \providecommand{\pidfont}{\normalsize}  % font of the USB PID reference table

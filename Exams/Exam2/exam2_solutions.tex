@@ -84,31 +84,38 @@
 \item \textbf{(18 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{Bit times \textbf{20 and 46}. Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field. Award 1 point per stuff bit; subtract 1 point for each extra bit time listed.}
+\item \textbf{(2 points)} \sol{\textbf{(A) Bit times 20 and 46.} Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field.}
 
-\item \textbf{(2 points)} \sol{\textbf{2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
+\item \textbf{(2 points)} \sol{\textbf{(C) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
 
-\item \textbf{(3 points)} \sol{The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ \textbf{0x2B6}. Award 2 points for correctly isolating the 11 ID bits and 1 point for the hex value.}
+\item \textbf{(3 points)} \sol{\textbf{(B) 0x2B6.} The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ 0x2B6. Option (A), 0x36A, is the bit-reversal of the correct value; option (C), 0x549, is what you get if you swap every dominant (0) and recessive (1) bit; option (D), 0x15B, is what you get if you shift the field one bit early and include the SOF bit.}
 
-\item \textbf{(4 points)} \sol{The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ \textbf{0x4C, 0xE1} (first byte sent first, most significant bit first). Award 2 points per byte.}
+\item \textbf{(4 points)} \sol{\textbf{(D) 0x4C, 0xE1.} The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ 0x4C, 0xE1 (first byte sent first, most significant bit first). Option (B) swaps the order the bytes were sent; option (A) swaps the nibbles of each byte; option (C) bit-reverses each byte.}
 
 \item \textbf{(7 points)}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|}
 \hline
-\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\textbf{Node} & \textbf{Identifier (hex)} \\
 \hline
-Node 1 & 0x3A6 & \sol{011 1010 0110} \\
+Node 1 & 0x3A6 \\
 \hline
-Node 2 & 0x3A2 & \sol{011 1010 0010} \\
+Node 2 & 0x3A2 \\
 \hline
-Node 3 & 0x3B1 & \sol{011 1011 0001} \\
+Node 3 & 0x3B1 \\
 \hline
 \end{tabular}
 \end{center}
-\sol{(i) 2 points: 0.67 per correct row. (ii) \textbf{Node 2} (2 points): its identifier is numerically lowest, so it holds a dominant 0 longer than the others. (iii) \textbf{Node 3 stops at ID bit 7} (it sends 1 while Node 1 and Node 2 send 0), and \textbf{Node 1 stops at ID bit 9} (it sends 1 while Node 2 sends 0). Award 1.5 points per node.}
+
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{(C) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{011 1010 0110}, Node 2 $=$ \texttt{011 1010 0010}, Node 3 $=$ \texttt{011 1011 0001}. All three send identical bits until ID bit 7, where Node 2 and Node 1 send 0 but Node 3 sends 1, dropping Node 3; Node 1 and Node 2 then match through bit 8, where Node 2 sends 0 but Node 1 sends 1 at bit 9, dropping Node 1 and leaving Node 2 to transmit alone.}
+
+\item \textbf{(2 points)} \sol{\textbf{(B)}. Node 2's identifier is numerically the lowest of the three, so during arbitration it drives a dominant (0) bit at the first position where the others send a recessive (1), winning the bus without backing off.}
+
+\item \textbf{(3 points)} \sol{\textbf{(C) Node 1 stops at bit 9; Node 3 stops at bit 7.} Node 3 diverges first (it sends 1 while Nodes 1 and 2 send 0 at bit 7); Node 1 diverges next (it sends 1 while Node 2 sends 0 at bit 9).}
+\end{enumerate}
 \end{enumerate}
 
 \end{enumerate}
@@ -118,36 +125,30 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(6 points)} \sol{From top to bottom: \texttt{main()} begins executing = \textbf{6}; \texttt{.bss} zeroed = \textbf{5}; stack pointer loaded = \textbf{1}; \texttt{.data} copied = \textbf{4}; early core and device setup = \textbf{3}; reset vector loaded = \textbf{2}. Award 1 point per correct blank. Hardware performs the first two steps automatically; the reset handler performs everything after that.}
+\item \textbf{(12 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{B}. 3 points each.}
 
-\item \textbf{(6 points)}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(4 points)} \sol{\texttt{int sensorGain = 5;} $\rightarrow$ \texttt{.data}; \texttt{static int sampleCount;} $\rightarrow$ \texttt{.bss}; \texttt{int calOffset = 7;} $\rightarrow$ \texttt{.data}; \texttt{static uint8\_t rxBuffer[32];} $\rightarrow$ \texttt{.bss}. Award 1 point each. Variables with a nonzero initializer live in \texttt{.data}; uninitialized variables live in \texttt{.bss}.}
-
-\item \textbf{(2 points)} \sol{\texttt{sensorGain} and \texttt{calOffset}. Their initial values (5 and 7) only exist in flash; without the copy, SRAM holds whatever was there at power-up. \texttt{sampleCount} and \texttt{rxBuffer} are still zeroed by the \texttt{.bss} step. Award 1 point per correct variable; subtract 1 point per incorrect variable circled (minimum 0).}
-\end{enumerate}
+\sol{\textit{Explanations.} (a) Hardware's very first action at reset is to fetch the initial value of the main stack pointer (MSP) from address 0x0000\_0000 (or the start of the vector table), before any code runs. (b) Immediately after that, hardware fetches the reset vector from the next vector table entry and begins executing the reset handler; everything else (early core setup, \texttt{.data} copy, \texttt{.bss} zero, the call to \texttt{main()}) happens later, under the reset handler's own control. (c) Skipping the \texttt{.bss} zero step leaves SRAM holding whatever was there at power-up, so variables that are supposed to start at zero may instead hold garbage. (d) Skipping the \texttt{.data} copy leaves variables with nonzero initializers holding whatever was in SRAM at power-up instead of their intended values, since their initial values exist only in flash until this step runs.}
 
 \end{enumerate}
 
 \newpage
 
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(14 points)} Flash 0x0800\_0000--0x080F\_FFFF; bootloader occupies the first 64 KB.
 
 \flashMapDiagram{0x0800\_0000 -- 0x0800\_FFFF}{0x0801\_0000 -- 0x080F\_FFFF}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{The \textbf{bootloader}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application. 1 point for the bootloader, 1 point for the reason.}
+\item \textbf{(2 points)} \sol{\textbf{(B)}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application.}
 
-\item \textbf{(4 points)} \sol{\texttt{ORIGIN = 0x08010000} (2 points): the bootloader ends at 0x0800\_FFFF, so the application starts at the next address. \texttt{LENGTH = 0xF0000} (2 points): $\texttt{0x080FFFFF} - \texttt{0x08010000} + 1 = \texttt{0xF0000}$ bytes (960 KB). Accept equivalent forms such as \texttt{960K}.}
+\item \textbf{(4 points)} \sol{\textbf{(A) ORIGIN = 0x08010000, LENGTH = 0xF0000.} The bootloader ends at 0x0800\_FFFF, so the application starts at the next address, 0x0801\_0000. Length $= \texttt{0x080FFFFF} - \texttt{0x08010000} + 1 = \texttt{0xF0000}$ bytes (960 KB). Option (B) ignores the bootloader entirely and spans the whole flash chip; option (C) forgets to add 1 when computing the length; option (D) starts one byte early, inside the bootloader's last byte.}
 
-\item \textbf{(2 points)} \sol{The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader. Any equivalent explanation of overlapping regions earns full credit.}
+\item \textbf{(2 points)} \sol{\textbf{(A)}. The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader.}
 
-\item \textbf{(3 points)} \sol{The \textbf{bootloader's} handler (1 point). The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running (2 points).}
+\item \textbf{(3 points)} \sol{\textbf{(B)}. The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running.}
 
-\item \textbf{(3 points)} \sol{The application's startup code must \textbf{update the vector table pointer} (offset register) to the base address of the application's own vector table (1 point). It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs (2 points).}
+\item \textbf{(3 points)} \sol{\textbf{(A)}. The application's startup code must update the vector table pointer (offset register) to the base address of the application's own vector table. It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs.}
 \end{enumerate}
 
 \end{enumerate}
@@ -155,7 +156,7 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 \newpage
 \noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
 
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{A}; (b) \textbf{B}; (c) \textbf{C}; (d) \textbf{B}; (e) \textbf{C}; (f) \textbf{D}. 2 points each.}
 
@@ -165,7 +166,7 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} TaskH events at 55 and 125 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
 
@@ -195,7 +196,7 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 45 us total); TaskB ready at 5 us (needs 35 us total).
 
@@ -218,18 +219,11 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 
 \newpage
 
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(10 points)} \texttt{AdcTask}/\texttt{UartTask} share an 8-element \texttt{buffer}; blanks 1--4 are unprotected.
+\item \textbf{(10 points)} \texttt{uartTask}/\texttt{processTask} share a circular queue (\texttt{queue}, \texttt{head}, \texttt{tail}, \texttt{count}); the code is unprotected.
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(3 points)} \sol{Any correctly described interleaving is acceptable, e.g.: \texttt{AdcTask} is partway through its \texttt{for} loop -- it has already overwritten \texttt{buffer[0]} through \texttt{buffer[3]} with fresh samples but has not yet reached \texttt{buffer[4]} through \texttt{buffer[7]} -- when the RTOS switches to \texttt{UartTask}. \texttt{UartTask} then runs its own \texttt{for} loop over the entire array and transmits a message built from a mix of newly updated samples (indices 0--3) and stale samples left over from the previous pass (indices 4--7), a reading that never actually existed in the sensor data at any single instant.}
-
-\item \textbf{(4 points)} \sol{Blank 1: \texttt{lock(bufferLock)}. Blank 2: \texttt{unlock(bufferLock)}. Blank 3: \texttt{lock(bufferLock)}. Blank 4: \texttt{unlock(bufferLock)}. (1 point each.) The lock must surround each task's entire \texttt{for} loop, not just a single array access, so that neither task can ever observe the buffer partway through being overwritten.}
-
-\item \textbf{(3 points)} \sol{Checking whether \texttt{busy} equals 0 and then setting it to 1 are two separate steps, and the RTOS can switch threads in between them. If both threads happen to check \texttt{busy} while it is still 0 before either one gets a chance to set it to 1, both will conclude the array is free and proceed to use it at the same time -- exactly the situation the flag was meant to prevent. A mutex's lock operation performs this check-and-set as a single, uninterruptible step, which a plain variable cannot guarantee on its own.}
-
-\end{enumerate}
+\sol{In \texttt{uartTask}: \texttt{lock(queueLock)} goes in the first blank (immediately before \texttt{if (count < QUEUE\_SIZE)}), and \texttt{unlock(queueLock)} goes in the second blank (immediately after that \texttt{if} block). In \texttt{processTask}: \texttt{lock(queueLock)} goes in the first blank (immediately before \texttt{if (count > 0)}), and \texttt{unlock(queueLock)} goes in the second blank (immediately after that \texttt{if} block, before \texttt{if (gotMsg)}). Award 2.5 points per correct call (lock/unlock $\times$ two tasks), placed in the correct task and the correct location. The lock must cover the whole check-and-update sequence (the test of \texttt{count} together with the changes to the array, index, and \texttt{count}), not just one statement, so that a task switch can never leave the queue half-updated, e.g.\ \texttt{count} incremented before the message is stored. The blocking \texttt{readUART()} call and the \texttt{handleMessage()} call should \emph{not} be inside the lock: holding the mutex while waiting for a message would block \texttt{processTask} from ever draining the queue, and holding it during handling needlessly delays \texttt{uartTask}. Accept a solution that includes \texttt{handleMessage()} inside the lock only for partial credit (deduct 2 points).}
 
 \end{enumerate}
 
@@ -260,31 +254,38 @@ Node 3 & 0x3B1 & \sol{011 1011 0001} \\
 \item \textbf{(18 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{Bit times \textbf{21, 38, and 49}. Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field. Award 0.67 points per stuff bit; subtract 0.67 points for each extra bit time listed.}
+\item \textbf{(2 points)} \sol{\textbf{(D) Bit times 21, 38, and 49.} Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field.}
 
-\item \textbf{(2 points)} \sol{\textbf{2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
+\item \textbf{(2 points)} \sol{\textbf{(A) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
 
-\item \textbf{(3 points)} \sol{The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ \textbf{0x0C9}. Award 2 points for correctly isolating the 11 ID bits and 1 point for the hex value.}
+\item \textbf{(3 points)} \sol{\textbf{(A) 0x0C9.} The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ 0x0C9. Option (D), 0x498, is the bit-reversal of the correct value; option (B), 0x736, is what you get if you swap every dominant (0) and recessive (1) bit; option (C), 0x064, is what you get if you shift the field one bit early and include the SOF bit.}
 
-\item \textbf{(4 points)} \sol{The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ \textbf{0x6E, 0x81} (first byte sent first, most significant bit first). Award 2 points per byte.}
+\item \textbf{(4 points)} \sol{\textbf{(B) 0x6E, 0x81.} The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ 0x6E, 0x81 (first byte sent first, most significant bit first). Option (A) swaps the order the bytes were sent; option (C) swaps the nibbles of each byte; option (D) bit-reverses each byte (0x81 is a palindrome, so its reversal is unchanged).}
 
 \item \textbf{(7 points)}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|}
 \hline
-\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\textbf{Node} & \textbf{Identifier (hex)} \\
 \hline
-Node 1 & 0x5D0 & \sol{101 1101 0000} \\
+Node 1 & 0x5D0 \\
 \hline
-Node 2 & 0x5C4 & \sol{101 1100 0100} \\
+Node 2 & 0x5C4 \\
 \hline
-Node 3 & 0x5CC & \sol{101 1100 1100} \\
+Node 3 & 0x5CC \\
 \hline
 \end{tabular}
 \end{center}
-\sol{(i) 2 points: 0.67 per correct row. (ii) \textbf{Node 2} (2 points): its identifier is numerically lowest, so it holds a dominant 0 longer than the others. (iii) \textbf{Node 1 stops at ID bit 7} (it sends 1 while Node 2 and Node 3 send 0), and \textbf{Node 3 stops at ID bit 8} (it sends 1 while Node 2 sends 0). Award 1.5 points per node.}
+
+\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{(A) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{101 1101 0000}, Node 2 $=$ \texttt{101 1100 0100}, Node 3 $=$ \texttt{101 1100 1100}. All three send identical bits until ID bit 7, where Node 2 and Node 3 send 0 but Node 1 sends 1, dropping Node 1; Node 2 and Node 3 then match through bit 7, where Node 2 sends 0 but Node 3 sends 1 at bit 8, dropping Node 3 and leaving Node 2 to transmit alone.}
+
+\item \textbf{(2 points)} \sol{\textbf{(C)}. Node 2's identifier is numerically the lowest of the three, so during arbitration it drives a dominant (0) bit at the first position where the others send a recessive (1), winning the bus without backing off.}
+
+\item \textbf{(3 points)} \sol{\textbf{(A) Node 1 stops at bit 7; Node 3 stops at bit 8.} Node 1 diverges first (it sends 1 while Nodes 2 and 3 send 0 at bit 7); Node 3 diverges next (it sends 1 while Node 2 sends 0 at bit 8).}
+\end{enumerate}
 \end{enumerate}
 
 \end{enumerate}
@@ -294,36 +295,30 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 
 \begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(6 points)} \sol{From top to bottom: early core and device setup = \textbf{3}; \texttt{.data} copied = \textbf{4}; reset vector loaded = \textbf{2}; \texttt{main()} begins executing = \textbf{6}; stack pointer loaded = \textbf{1}; \texttt{.bss} zeroed = \textbf{5}. Award 1 point per correct blank. Hardware performs the first two steps automatically; the reset handler performs everything after that.}
+\item \textbf{(12 points)} \sol{(a) \textbf{C}; (b) \textbf{D}; (c) \textbf{C}; (d) \textbf{D}. 3 points each.}
 
-\item \textbf{(6 points)}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(4 points)} \sol{\texttt{static int errorCount;} $\rightarrow$ \texttt{.bss}; \texttt{int motorLimit = 12;} $\rightarrow$ \texttt{.data}; \texttt{int thresholdLo = 3;} $\rightarrow$ \texttt{.data}; \texttt{static uint8\_t txBuffer[16];} $\rightarrow$ \texttt{.bss}. Award 1 point each. Variables with a nonzero initializer live in \texttt{.data}; uninitialized variables live in \texttt{.bss}.}
-
-\item \textbf{(2 points)} \sol{\texttt{motorLimit} and \texttt{thresholdLo}. Their initial values (12 and 3) only exist in flash; without the copy, SRAM holds whatever was there at power-up. \texttt{errorCount} and \texttt{txBuffer} are still zeroed by the \texttt{.bss} step. Award 1 point per correct variable; subtract 1 point per incorrect variable circled (minimum 0).}
-\end{enumerate}
+\sol{\textit{Explanations.} (a) Hardware's very first action at reset is to fetch the initial value of the main stack pointer (MSP) from address 0x0000\_0000 (or the start of the vector table), before any code runs. (b) Immediately after that, hardware fetches the reset vector from the next vector table entry and begins executing the reset handler; everything else (early core setup, \texttt{.data} copy, \texttt{.bss} zero, the call to \texttt{main()}) happens later, under the reset handler's own control. (c) Skipping the \texttt{.bss} zero step leaves SRAM holding whatever was there at power-up, so variables that are supposed to start at zero may instead hold garbage. (d) Skipping the \texttt{.data} copy leaves variables with nonzero initializers holding whatever was in SRAM at power-up instead of their intended values, since their initial values exist only in flash until this step runs.}
 
 \end{enumerate}
 
 \newpage
 
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(14 points)} Flash 0x0800\_0000--0x0807\_FFFF; bootloader occupies the first 32 KB.
 
 \flashMapDiagram{0x0800\_0000 -- 0x0800\_7FFF}{0x0800\_8000 -- 0x0807\_FFFF}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{The \textbf{bootloader}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application. 1 point for the bootloader, 1 point for the reason.}
+\item \textbf{(2 points)} \sol{\textbf{(C)}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application.}
 
-\item \textbf{(4 points)} \sol{\texttt{ORIGIN = 0x08008000} (2 points): the bootloader ends at 0x0800\_7FFF, so the application starts at the next address. \texttt{LENGTH = 0x78000} (2 points): $\texttt{0x0807FFFF} - \texttt{0x08008000} + 1 = \texttt{0x78000}$ bytes (480 KB). Accept equivalent forms such as \texttt{480K}.}
+\item \textbf{(4 points)} \sol{\textbf{(C) ORIGIN = 0x08008000, LENGTH = 0x78000.} The bootloader ends at 0x0800\_7FFF, so the application starts at the next address, 0x0800\_8000. Length $= \texttt{0x0807FFFF} - \texttt{0x08008000} + 1 = \texttt{0x78000}$ bytes (480 KB). Option (A) ignores the bootloader entirely and spans the whole flash chip; option (B) starts one byte early, inside the bootloader's last byte; option (D) forgets to add 1 when computing the length.}
 
-\item \textbf{(2 points)} \sol{The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader. Any equivalent explanation of overlapping regions earns full credit.}
+\item \textbf{(2 points)} \sol{\textbf{(D)}. The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader.}
 
-\item \textbf{(3 points)} \sol{The \textbf{bootloader's} handler (1 point). The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running (2 points).}
+\item \textbf{(3 points)} \sol{\textbf{(C)}. The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running.}
 
-\item \textbf{(3 points)} \sol{The application's startup code must \textbf{update the vector table pointer} (offset register) to the base address of the application's own vector table (1 point). It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs (2 points).}
+\item \textbf{(3 points)} \sol{\textbf{(B)}. The application's startup code must update the vector table pointer (offset register) to the base address of the application's own vector table. It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs.}
 \end{enumerate}
 
 \end{enumerate}
@@ -331,7 +326,7 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 \newpage
 \noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
 
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{A}; (e) \textbf{B}; (f) \textbf{D}. 2 points each.}
 
@@ -341,7 +336,7 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 
 \newpage
 
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} TaskH events at 45 and 105 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 15 us (30 us run).
 
@@ -372,7 +367,7 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 
 \newpage
 
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 35 us total); TaskB ready at 8 us (needs 45 us total).
 
@@ -394,20 +389,15 @@ Node 3 & 0x5CC & \sol{101 1100 1100} \\
 
 \newpage
 
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(10 points)} \texttt{AdcTask}/\texttt{UartTask} share a 6-element \texttt{buffer}; blanks 1--4 are unprotected.
+\item \textbf{(10 points)} \texttt{adcTask}/\texttt{averageTask} share an 8-element \texttt{samples} array; the code is unprotected.
 
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(3 points)} \sol{Any correctly described interleaving is acceptable, e.g.: \texttt{AdcTask} is partway through its \texttt{for} loop -- it has already overwritten \texttt{buffer[0]} through \texttt{buffer[2]} with fresh samples but has not yet reached \texttt{buffer[3]} through \texttt{buffer[5]} -- when the RTOS switches to \texttt{UartTask}. \texttt{UartTask} then runs its own \texttt{for} loop over the entire array and transmits a message built from a mix of newly updated samples (indices 0--2) and stale samples left over from the previous pass (indices 3--5), a reading that never actually existed in the sensor data at any single instant.}
-
-\item \textbf{(4 points)} \sol{Blank 1: \texttt{lock(bufferLock)}. Blank 2: \texttt{unlock(bufferLock)}. Blank 3: \texttt{lock(bufferLock)}. Blank 4: \texttt{unlock(bufferLock)}. (1 point each.) The lock must surround each task's entire \texttt{for} loop, not just a single array access, so that neither task can ever observe the buffer partway through being overwritten.}
-
-\item \textbf{(3 points)} \sol{Checking whether \texttt{busy} equals 0 and then setting it to 1 are two separate steps, and the RTOS can switch threads in between them. If both threads happen to check \texttt{busy} while it is still 0 before either one gets a chance to set it to 1, both will conclude the array is free and proceed to use it at the same time -- exactly the situation the flag was meant to prevent. A mutex's lock operation performs this check-and-set as a single, uninterruptible step, which a plain variable cannot guarantee on its own.}
+\sol{In \texttt{adcTask}: \texttt{lock(bufferLock)} goes in the first blank (immediately before the \texttt{for} loop), and \texttt{unlock(bufferLock)} goes in the second blank (immediately after the \texttt{for} loop, before the trailing \texttt{delay(10)}). In \texttt{averageTask}: \texttt{lock(bufferLock)} goes in the first blank (immediately before its \texttt{for} loop), and \texttt{unlock(bufferLock)} goes in the second blank (immediately after that \texttt{for} loop, before \texttt{printAverage(...)}). Award 2.5 points per correct call (lock/unlock $\times$ two tasks), placed in the correct task and the correct location. The lock must surround each task's entire \texttt{for} loop, not just a single iteration or array access, so that neither task can ever observe the array partway through being overwritten -- note that in \texttt{adcTask} this means the lock stays held across the inner \texttt{delay(10)} calls between samples as well, which is intentional: releasing the lock between samples would let \texttt{averageTask} read a partially updated array.}
 
 \end{enumerate}
 
-\end{enumerate}
+\end{document}
 
 \end{document}
 

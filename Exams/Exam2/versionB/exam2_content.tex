@@ -81,42 +81,53 @@
 \canFrameDiagram
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(2 points)} List each bit time that contains a stuff bit, or write ``none.'' \hfill \makebox[1.5in]{\hrulefill}
+\item \textbf{(2 points)} Which bit time(s) contain a stuff bit?
 
-\item \textbf{(2 points)} How many data bytes does this frame carry? \hfill \makebox[1.2in]{\hrulefill}
+\mcfour{\textbf{(A)} Bit times 22, 39, and 50}{\textbf{(B)} No stuff bits in this frame}{\textbf{(C)} Bit times 21 and 49 only}{\textbf{(D)} Bit times 21, 38, and 49}
 
-\item \textbf{(3 points)} Decode the 11-bit identifier carried by this frame. Give your answer in hex. Show your work.
+\item \textbf{(2 points)} How many data bytes does this frame carry?
 
-\vs{0.55in}
-\hfill Identifier: 0x\makebox[0.8in]{\hrulefill}
+\mcfour{\textbf{(A)} 2 bytes}{\textbf{(B)} 8 bytes}{\textbf{(C)} 1 byte}{\textbf{(D)} 4 bytes}
+
+\item \textbf{(3 points)} Decoding the 11-bit identifier carried by this frame, what is its value in hex?
+
+\mcfour{\textbf{(A)} 0x0C9}{\textbf{(B)} 0x736}{\textbf{(C)} 0x064}{\textbf{(D)} 0x498}
 
 \lpbreak
-\item \textbf{(4 points)} Decode the data byte(s) carried by this frame. List them in the order they were sent, in hex.
+\item \textbf{(4 points)} Decoding the data field, what are the data byte(s) carried by this frame, in the order they were sent, in hex?
 
-\vs{0.5in}
-\hfill Data byte(s): \makebox[2in]{\hrulefill}
+\mcfour{\textbf{(A)} 0x81, 0x6E}{\textbf{(B)} 0x6E, 0x81}{\textbf{(C)} 0xE6, 0x18}{\textbf{(D)} 0x76, 0x81}
 
 \item \textbf{(7 points)} Three nodes begin transmitting at the same moment, each sending a standard frame with the 11-bit identifier shown below.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.9}
-\begin{tabular}{|c|c|c|}
+\begin{tabular}{|c|c|}
 \hline
-\textbf{Node} & \textbf{Identifier (hex)} & \textbf{Identifier (11-bit binary)} \\
+\textbf{Node} & \textbf{Identifier (hex)} \\
 \hline
-Node 1 & 0x5D0 & \hspace{2.2in} \\
+Node 1 & 0x5D0 \\
 \hline
-Node 2 & 0x5C4 & \\
+Node 2 & 0x5C4 \\
 \hline
-Node 3 & 0x5CC & \\
+Node 3 & 0x5CC \\
 \hline
 \end{tabular}
 \end{center}
 
 \begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=6pt]
-\item \textbf{(2 points)} Complete the binary column of the table above.
-\item \textbf{(2 points)} Whose frame ends up on the bus? \hfill Node \makebox[0.6in]{\hrulefill}
-\item \textbf{(3 points)} For each node that does not win, give the identifier bit at which it stops transmitting (count the first identifier bit sent as bit 1). \hfill Node \makebox[0.4in]{\hrulefill}: bit \makebox[0.4in]{\hrulefill} \quad Node \makebox[0.4in]{\hrulefill}: bit \makebox[0.4in]{\hrulefill}
+\item \textbf{(2 points)} Whose frame ends up on the bus?
+
+\mcfour{\textbf{(A)} Node 2}{\textbf{(B)} All three, since CAN interleaves bits from multiple transmitters}{\textbf{(C)} Node 1}{\textbf{(D)} Node 3}
+
+\lpbreak
+\item \textbf{(2 points)} What property of the winning node's identifier lets it win arbitration over the other two?
+
+\mcfour{\textbf{(A)} It is numerically the highest of the three identifiers}{\textbf{(B)} It was the first node to start transmitting}{\textbf{(C)} It is numerically the lowest of the three identifiers, so it drives a dominant (0) bit the longest}{\textbf{(D)} Its CRC field matches the bus state}
+
+\item \textbf{(3 points)} Counting the first identifier bit sent as bit 1, at which bit does each losing node stop transmitting?
+
+\mcfour{\textbf{(A)} Node 1 stops at bit 7; Node 3 stops at bit 8}{\textbf{(B)} Node 1 stops at bit 8; Node 3 stops at bit 7}{\textbf{(C)} Neither stops early; all nodes send their entire identifier, and arbitration is decided by the CRC field}{\textbf{(D)} Node 1 stops at bit 6; Node 3 stops at bit 9}
 \end{enumerate}
 \end{enumerate}
 
@@ -131,48 +142,26 @@ Node 3 & 0x5CC & \\
 
 \begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(6 points)} The six events below all take place on a Cortex-M microcontroller between power-up and the end of the startup process. Write the numbers 1 through 6 in the blanks to put the events in the order in which they occur (1 = first, 6 = last).
-
-\vspace{0.1in}
-\begin{center}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{@{}l@{\hspace{0.15in}}p{0.75\linewidth}@{}}
-\makebox[0.45in]{\hrulefill} & Early core and device setup runs (clock tree, etc.) \\
-\makebox[0.45in]{\hrulefill} & The \texttt{.data} section is copied from flash into SRAM \\
-\makebox[0.45in]{\hrulefill} & Hardware loads the reset vector and begins running the reset handler \\
-\makebox[0.45in]{\hrulefill} & \texttt{main()} begins executing \\
-\makebox[0.45in]{\hrulefill} & Hardware loads the initial stack pointer \\
-\makebox[0.45in]{\hrulefill} & The \texttt{.bss} section is zeroed in SRAM \\
-\end{tabular}
-\end{center}
-
-\lpbreak
-\item \textbf{(6 points)} Consider the following global variable declarations in a bare-metal program.
+\item \textbf{(12 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 3 points.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(4 points)} For each declaration, circle the section of the program image that the variable is placed in.
+\item Before a single instruction of program code executes, what is the first action a Cortex-M microcontroller takes after reset?
 
-\begin{center}
-\tabfont
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{|l|c|}
-\hline
-\textbf{Declaration} & \textbf{Section (circle one)} \\
-\hline
-\texttt{static int errorCount;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
-\hline
-\texttt{int motorLimit = 12;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
-\hline
-\texttt{int thresholdLo = 3;} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
-\hline
-\texttt{static uint8\_t txBuffer[16];} & \texttt{.data} \hspace{0.25in} \texttt{.bss} \\
-\hline
-\end{tabular}
-\end{center}
+\mcfour{\textbf{(A)} It zeroes the \texttt{.bss} section}{\textbf{(B)} It copies the \texttt{.data} section from flash into SRAM}{\textbf{(C)} It loads the initial value of the main stack pointer (MSP) from the base of the vector table}{\textbf{(D)} It begins executing the reset handler}
 
-\item \textbf{(2 points)} Suppose the startup code skips the \texttt{.data} copy but performs every other step normally. Circle every variable above that would \textbf{not} hold its intended value when \texttt{main()} begins.
+\lpbreak
+\item Immediately after that first step, what does the microcontroller do next, before any startup code has run?
 
-\centerline{\texttt{errorCount} \hspace{0.3in} \texttt{motorLimit} \hspace{0.3in} \texttt{thresholdLo} \hspace{0.3in} \texttt{txBuffer}}
+\mcfour{\textbf{(A)} It copies the \texttt{.data} section from flash into SRAM}{\textbf{(B)} It zeroes the \texttt{.bss} section}{\textbf{(C)} It calls \texttt{main()}}{\textbf{(D)} It loads the reset vector from the vector table and begins executing the reset handler}
+
+\item A startup routine is modified to skip the step that zeroes \texttt{.bss}, but every other step still runs normally. What is the most likely result?
+
+\mcfour{\textbf{(A)} \texttt{main()} will never be called}{\textbf{(B)} Variables with nonzero initializers (like \texttt{int x = 5;}) will be corrupted, while zero-initialized variables are unaffected}{\textbf{(C)} Uninitialized global and static variables that are supposed to start at zero may instead contain leftover (garbage) values from power-up}{\textbf{(D)} The processor will refuse to leave reset until \texttt{.bss} is zeroed}
+
+\lpbreak
+\item A startup routine is modified to skip the step that copies \texttt{.data} from flash into SRAM, but every other step still runs normally. What is the most likely result?
+
+\mcfour{\textbf{(A)} The reset handler will never run}{\textbf{(B)} The stack pointer will be loaded from the wrong address}{\textbf{(C)} Zero-initialized global variables will not be zeroed}{\textbf{(D)} Global variables with nonzero initializers (like \texttt{int x = 5;}) will not hold their intended initial values; SRAM will contain whatever was there at power-up instead}
 \end{enumerate}
 
 \end{enumerate}
@@ -182,7 +171,7 @@ Node 3 & 0x5CC & \\
 % ======================= PAGE 4: BOOTLOADER =======================
 \examRunningHeader
 
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
 \item \textbf{(14 points)} A bootloader and the application it manages are built as two separate programs that share one flash chip. The flash chip spans addresses 0x0800\_0000 through 0x0807\_FFFF. The bootloader occupies the first 32 KB of flash, and the application's region begins immediately after the bootloader and extends to the end of flash.
 
@@ -191,28 +180,27 @@ Node 3 & 0x5CC & \\
 \vspace{-6pt}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(2 points)} Which program must be placed at the base address of flash (0x0800\_0000)? Explain why.
+\item \textbf{(2 points)} One of the two programs must be placed at the base address of flash (0x0800\_0000). Which one, and why?
 
-\vs{0.6in}
+\mcfour{\textbf{(A)} Either program works, since the linker script can place the vector table anywhere}{\textbf{(B)} The application, because it is larger and needs more space}{\textbf{(C)} The bootloader, because the processor always fetches its initial stack pointer and reset vector from the fixed base address of flash}{\textbf{(D)} Neither; the base address is reserved exclusively for the vector table, not for code}
 
 \lpbreak
-\item \textbf{(4 points)} The application's linker script describes its flash region as shown below. Fill in the two missing values, in hex.
+\item \textbf{(4 points)} Which pair of \texttt{ORIGIN} and \texttt{LENGTH} values correctly describes the application's flash region in its linker script?
 
-\begin{center}
-\texttt{FLASH (rx) : ORIGIN = 0x\makebox[1.1in]{\hrulefill}, LENGTH = 0x\makebox[1.1in]{\hrulefill}}
-\end{center}
+\mcfour{\textbf{(A)} \texttt{ORIGIN = 0x08000000}\newline\texttt{LENGTH = 0x80000}}{\textbf{(B)} \texttt{ORIGIN = 0x0800FFFF}\newline\texttt{LENGTH = 0x78001}}{\textbf{(C)} \texttt{ORIGIN = 0x08008000}\newline\texttt{LENGTH = 0x78000}}{\textbf{(D)} \texttt{ORIGIN = 0x08008000}\newline\texttt{LENGTH = 0x77FFF}}
 
 \item \textbf{(2 points)} Suppose the application's linker script mistakenly used \texttt{ORIGIN = 0x08000000}. What problem would this cause?
 
-\vs{0.6in}
+\mcfour{\textbf{(A)} The application would not fit in flash at all}{\textbf{(B)} The application would run from SRAM instead of flash}{\textbf{(C)} The linker would automatically shift \texttt{ORIGIN} to the correct value}{\textbf{(D)} The application would be linked on top of the bootloader's flash region, so its code and vector table would overlap the bootloader's}
 
-\item \textbf{(3 points)} The bootloader jumps to the application's reset handler but never changes the processor's vector table pointer. An interrupt then fires. Whose interrupt handler runs, the bootloader's or the application's? Explain why.
+\lpbreak
+\item \textbf{(3 points)} The bootloader jumps to the application's reset handler but never changes the processor's vector table pointer. When an interrupt fires next, whose interrupt handler runs, and why?
 
-\vs{0.8in}
+\mcfour{\textbf{(A)} The application's, because interrupts always use the most recently executed program's table}{\textbf{(B)} Neither; the processor halts since the vector table pointer is ambiguous}{\textbf{(C)} The bootloader's, because the vector table pointer still points to the bootloader's table and nothing has changed it}{\textbf{(D)} The application's, because jumping to the reset handler automatically updates the vector table pointer}
 
-\item \textbf{(3 points)} Name the step the application's startup code must perform to fix this, and explain why leaving it out may go unnoticed until late in development.
+\item \textbf{(3 points)} What step must the application's startup code perform to fix this, and why might leaving it out go unnoticed until late in development?
 
-\vs{0.8in}
+\mcfour{\textbf{(A)} Call the bootloader's reset handler again; skipping this causes the stack pointer to be reloaded incorrectly}{\textbf{(B)} Update the vector table pointer (VTOR) to the application's own vector table; the bug is easy to miss because the jump into the application and ordinary code execution never touch the vector table, so it only shows up the first time an interrupt fires}{\textbf{(C)} Erase the entire flash chip before running; skipping this prevents the application from compiling}{\textbf{(D)} Re-flash the bootloader every time the application is updated; skipping this causes an immediate linker error}
 \end{enumerate}
 
 \end{enumerate}
@@ -224,7 +212,7 @@ Node 3 & 0x5CC & \\
 
 \noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
 
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
 \item \textbf{(12 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
 
@@ -263,7 +251,7 @@ Node 3 & 0x5CC & \\
 % ======================= PAGE 6: SCHEDULING TIMELINE + TIME SLICING =======================
 \examRunningHeader
 
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
 \item \textbf{(10 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
 
@@ -288,7 +276,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 \end{enumerate}
 
 \lpbreak
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
 \item \textbf{(10 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 20~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
 
@@ -314,40 +302,77 @@ Complete the timeline below from \tm{0} to \tm{100}, showing which thread (or th
 % ======================= PAGE 7: MUTEXES =======================
 \examRunningHeader
 
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(10 points)} Two threads share an array of six ADC samples, \texttt{buffer}. \texttt{AdcTask} continually overwrites every element of the array with a freshly read sample, and \texttt{UartTask} continually reads through the array to format and transmit its contents. The RTOS may switch between the two threads at any moment. The pseudocode below does not yet protect the shared array; \texttt{bufferLock} is a mutex that is available to both threads.
+\item \textbf{(10 points)} Two threads share an array of eight ADC samples, \texttt{samples}. \texttt{adcTask} continually overwrites every element of the array with a freshly read sample, and \texttt{averageTask} continually reads through the array to compute and print its average. The RTOS may switch between the two threads at any moment. The code below does not yet protect the shared array; \texttt{bufferLock} is a mutex that is available to both threads. \textbf{Your task:} using the blank space left in the code, add the correct \texttt{lock} and \texttt{unlock} calls on \texttt{bufferLock} so that the program is correct.
 
-\vspace{0.05in}
-\codepair{%
-\textbf{AdcTask:}\\
-loop forever:\\
-\hspace*{1.2em}1. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}for i = 0 to 5:\\
-\hspace*{2.4em}buffer[i] = read\_adc(i)\\
-\hspace*{1.2em}2. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}delay(20 ms)}{%
-\textbf{UartTask:}\\
-loop forever:\\
-\hspace*{1.2em}3. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}msg = empty string\\
-\hspace*{1.2em}for i = 0 to 5:\\
-\hspace*{2.4em}append(msg, buffer[i])\\
-\hspace*{1.2em}4. \makebox[1.9in]{\hrulefill}\\
-\hspace*{1.2em}transmit(msg)\\
-\hspace*{1.2em}delay(150 ms)}
+\noindent
+\begin{minipage}[t]{0.58\linewidth}
+\begin{lstlisting}
+Mutex bufferLock;
+bufferLock = createMutex();
 
-\lpbreak
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(3 points)} Ignoring the blanks for now, describe one specific sequence of events (which thread is running, and when the RTOS switches threads) that causes \texttt{UartTask} to transmit an inconsistent mixture of old and new samples.
+#define BUFFER_SIZE 8
+uint16_t samples[BUFFER_SIZE];
 
-\vs{1.0in}
+void adcTask(void) {
+  while (1) {
 
-\item \textbf{(4 points)} Fill in blanks 1--4 above using \texttt{lock} and \texttt{unlock} on \texttt{bufferLock} so that the program is correct.
 
-\item \textbf{(3 points)} A student proposes using a plain global variable \texttt{busy} instead of a mutex: each thread waits until \texttt{busy} is 0, sets it to 1, uses the array, and then sets it back to 0. Explain why this does not reliably protect the array.
+    for (int i = 0; i < BUFFER_SIZE; i++) {
+      samples[i] = readADC();
+      if (i + 1 < BUFFER_SIZE)
+        delay(10);
+    }
 
-\vs{0.9in}
-\end{enumerate}
+
+    delay(10);
+  }
+}
+
+void averageTask(void) {
+  while (1) {
+    uint32_t sum = 0;
+
+
+    for (int i = 0; i < BUFFER_SIZE; i++)
+      sum += samples[i];
+
+
+    printAverage((float)sum / BUFFER_SIZE);
+    delay(50);
+  }
+}
+
+int main(void) {
+  createThread(adcTask);
+  createThread(averageTask);
+  startScheduler();
+}
+\end{lstlisting}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.39\linewidth}
+\fbox{\parbox[t]{0.92\linewidth}{\footnotesize
+\textbf{Mutex Locking and Unlocking}\\[4pt]
+A mutex provides two operations:
+\begin{itemize}[leftmargin=1em, itemsep=2pt, topsep=2pt]
+\item \texttt{lock(mutex)} --- Attempts to lock the mutex.
+  \begin{itemize}[leftmargin=1em, itemsep=1pt, topsep=1pt]
+  \item If the mutex is free, the calling thread takes ownership and continues.
+  \item If the mutex is already locked, the calling thread is placed into the \textit{Blocked} state until the mutex becomes available.
+  \end{itemize}
+\item \texttt{unlock(mutex)} --- Unlocks the mutex.
+  \begin{itemize}[leftmargin=1em, itemsep=1pt, topsep=1pt]
+  \item This returns ownership so another waiting thread can acquire it.
+  \item A mutex must only be unlocked by the thread that locked it---doing otherwise causes undefined behavior.
+  \end{itemize}
+\end{itemize}
+To protect a shared resource:\\[4pt]
+\texttt{lock(myMutex);}\\
+\texttt{// critical section}\\
+\texttt{unlock(myMutex);}
+}}
+\end{minipage}
 
 \end{enumerate}
