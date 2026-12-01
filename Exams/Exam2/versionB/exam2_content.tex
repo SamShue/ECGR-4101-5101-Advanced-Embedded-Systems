@@ -474,9 +474,9 @@ To protect a shared resource:\\[4pt]
 
 \mcfour{\textbf{(A)} The UART bootloader is stored in SRAM2, which is retained}{\textbf{(B)} The factory bootloader lives in system memory, which a user flash erase does not touch}{\textbf{(C)} The debugger keeps a backup copy of the flash contents}{\textbf{(D)} The 0x7F byte restores the erased flash from the \texttt{.data} section}
 
-\item While a thread waits for a requested 500~ms delay to expire, which state is it in?
+\item Which of the following describes a thread's thread control block (TCB)?
 
-\mcfour{\textbf{(A)} Suspended}{\textbf{(B)} Running}{\textbf{(C)} Ready}{\textbf{(D)} Blocked}
+\mcfour{\textbf{(A)} A region of flash that holds the thread's compiled code}{\textbf{(B)} A hardware register that selects which thread is running}{\textbf{(C)} A table of interrupt handler addresses for the thread}{\textbf{(D)} A block of the thread's memory where its CPU registers are saved during a context switch}
 
 \item Thread L holds a mutex. Thread H, the highest-priority thread, then blocks waiting for that mutex, and thread M, a medium-priority thread, becomes ready. With priority inheritance, which thread runs?
 
