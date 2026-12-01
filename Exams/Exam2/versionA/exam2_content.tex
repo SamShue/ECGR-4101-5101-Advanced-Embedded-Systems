@@ -477,9 +477,9 @@ To protect a shared resource:\\[4pt]
 
 \mcfour{\textbf{(A)} Set VTOR, load the application's MSP, then branch to the application's reset handler}{\textbf{(B)} Branch to the application's reset handler, then set VTOR, then load the MSP}{\textbf{(C)} Load the MSP, branch to the reset handler, then set VTOR}{\textbf{(D)} Trigger a hardware reset so the processor boots straight into the application}
 
-\item A developer erases all of the user flash on an STM32L496, yet the device can still be reprogrammed over UART after sending the 0x7F byte. Why?
+\item A cooperatively scheduled \texttt{blinkTask()} keeps its timing information in a global variable. Why can it not use a local variable instead?
 
-\mcfour{\textbf{(A)} The debugger keeps a backup copy of the flash contents}{\textbf{(B)} The UART bootloader is stored in SRAM2, which is retained}{\textbf{(C)} The factory bootloader lives in system memory, which a user flash erase does not touch}{\textbf{(D)} The 0x7F byte restores the erased flash from the \texttt{.data} section}
+\mcfour{\textbf{(A)} Global variables execute faster than local variables}{\textbf{(B)} Local variables cannot hold integer values}{\textbf{(C)} A function's stack frame is destroyed each time it returns, so its local variables lose their values between calls}{\textbf{(D)} The compiler forbids local variables inside tasks}
 
 \item What is the thread control block (TCB)?
 
