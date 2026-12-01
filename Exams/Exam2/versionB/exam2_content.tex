@@ -462,9 +462,9 @@ To protect a shared resource:\\[4pt]
 
 \mcfour{\textbf{(A)} The host sends DATA0, and the device discards the duplicate data but returns an ACK}{\textbf{(B)} The host sends DATA1, and the device discards the data as a duplicate}{\textbf{(C)} The host sends DATA0, and the device stores the data a second time}{\textbf{(D)} The host sends DATA1, and the device stores the data a second time}
 
-\item A bootloader reads the value 0x0800\_4B21 from offset 4 of an application's vector table. At which address does the application's first instruction execute after the jump?
+\item Before it copies \texttt{.data} and zeroes \texttt{.bss}, the reset handler calls \texttt{SystemInit()}. What constraint does this ordering place on \texttt{SystemInit()}?
 
-\mcfour{\textbf{(A)} 0x0800\_4B21}{\textbf{(B)} 0x0800\_4B22}{\textbf{(C)} 0x0800\_4000}{\textbf{(D)} 0x0800\_4B20}
+\mcfour{\textbf{(A)} It must call \texttt{main()} when it finishes}{\textbf{(B)} It must execute from SRAM, because flash cannot be read yet}{\textbf{(C)} It must not depend on initialized global variables, because SRAM has not been initialized yet}{\textbf{(D)} It must be written in assembly, because the C runtime is not yet available}
 
 \item In what order must a bootloader perform these operations to hand control to an application correctly?
 
