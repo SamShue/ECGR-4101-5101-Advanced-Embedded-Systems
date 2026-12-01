@@ -469,9 +469,9 @@ To protect a shared resource:\\[4pt]
 
 \mcfour{\textbf{(A)} The host sends DATA1, and the device stores the data a second time}{\textbf{(B)} The host sends DATA0, and the device stores the data a second time}{\textbf{(C)} The host sends DATA1, and the device discards the data as a duplicate}{\textbf{(D)} The host sends DATA0, and the device discards the duplicate data but returns an ACK}
 
-\item The reset handler calls \texttt{SystemInit()} before it copies \texttt{.data} and zeroes \texttt{.bss}. What constraint does this ordering place on \texttt{SystemInit()}?
+\item Why is the code that updates an embedded system's firmware placed in a bootloader, a separate program, instead of having the application simply overwrite itself?
 
-\mcfour{\textbf{(A)} It must be written in assembly, because the C runtime is not yet available}{\textbf{(B)} It must execute from SRAM, because flash cannot be read yet}{\textbf{(C)} It must call \texttt{main()} when it finishes}{\textbf{(D)} It must not depend on initialized global variables, because SRAM has not been initialized yet}
+\mcfour{\textbf{(A)} Flash memory can only be written by an external debugger}{\textbf{(B)} The bootloader is required to zero the \texttt{.bss} section for the application}{\textbf{(C)} An application is not permitted to use communication peripherals such as UART or USB}{\textbf{(D)} A program cannot replace the flash instructions it is actively executing from}
 
 \item In what order must a bootloader perform these operations to hand control to an application correctly?
 
