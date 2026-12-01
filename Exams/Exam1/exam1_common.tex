@@ -1,0 +1,87 @@
+% Macros shared by the standard and large-print copies of Exam 1 (and the
+% solutions guide). Input after the layout defines \codefont, \rowrule, and
+% \gradeCircleRadius.
+
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstset{
+  language=C,
+  basicstyle=\ttfamily\codefont,
+  showstringspaces=false,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  xleftmargin=0pt,
+  frame=none,
+  aboveskip=4pt,
+  belowskip=4pt,
+}
+
+% Grade circles for the first page: one score circle per point total.
+\newcommand{\gradeCircle}[1]{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\gradeCircleFont\textbf{#1}};
+    \end{tikzpicture}
+\end{minipage}}
+\newcommand{\gradeCircles}{%
+\noindent
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\Large\textbf{ECGR 4101:}}\\[4pt]\gradeCircle{80}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+{\Large\textbf{ECGR 5101:}}\\[4pt]\gradeCircle{100}
+\end{minipage}\par}
+
+% Question heading, kept together with the first lines of the question.
+\newcommand{\qhead}[3]{%
+\par\Needspace{1.4in}\vspace{9pt}\noindent\textbf{Question #1 (#2 point#3)}\par\vspace{3pt}}
+
+% Code shown inside a multiple-choice option: lines separated with \\.
+\newcommand{\scode}[1]{\begin{tabular}[t]{@{}l@{}}\ttfamily\codefont #1\end{tabular}}
+
+% Four multiple-choice answers: a compact 2x2 grid in the standard copy and a
+% left-aligned list in the large-print copy.
+\ifdefined\largePrintExam
+\newcommand{\mcfour}[4]{%
+\begin{itemize}[leftmargin=1.6em, itemsep=4pt, topsep=3pt, label={}]
+\item #1
+\item #2
+\item #3
+\item #4
+\end{itemize}}
+\else
+\newcommand{\mcfour}[4]{%
+\par\vspace{3pt}\noindent
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+#1 & #2 \\[3pt]
+#3 & #4 \\
+\end{tabular}\par\vspace{2pt}}
+\fi
+
+% Four multiple-choice answers listed vertically (long options).
+\newcommand{\mclist}[4]{%
+\begin{itemize}[leftmargin=1.6em, itemsep=3pt, topsep=3pt, label={}]
+\item #1
+\item #2
+\item #3
+\item #4
+\end{itemize}}
+
+% One row of the Question 20 memory map: address #1 (hex digits after 0x2000)
+% and contents #2.
+\newcommand{\mrow}[2]{\hline\rule{0pt}{\rowrule} #2 & 0x2000#1 \\}
+\newcommand{\memmaprows}[1]{%
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{1.2in}|>{\centering\arraybackslash}p{1.3in}|}
+\hline
+\rule{0pt}{\rowrule}\textbf{Memory} & \textbf{Address} \\
+#1
+\hline
+\end{tabular}}

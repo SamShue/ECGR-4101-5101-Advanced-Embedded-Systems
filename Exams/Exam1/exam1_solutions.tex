@@ -1,0 +1,206 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circles on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.4in}
+\newcommand{\gradeCircleFont}{\fontsize{17}{17}\selectfont}
+
+% Settings the shared macros expect from the exam layouts.
+\newcommand{\codefont}{\footnotesize}
+\newcommand{\rowrule}{0.17in}
+\input{exam1_common}
+
+% Solution text (answers, derivation steps) is shown in red throughout this guide.
+\newcommand{\sol}[1]{\textcolor{red}{#1}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\textwidth}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Exam 1 (Solutions Guide)} \quad \textbf{Answer Key}
+\end{minipage}
+
+\vspace{0.1in}
+\gradeCircles
+
+\vspace{0.05in}
+\textit{Answers and derivation steps are shown in \sol{red}. Questions 1--23 total 80 points; Questions 24--25 (ECGR 5101 only) add 20 points. Notes for the instructor about questions whose printed options or wording do not match the waveform or are open to interpretation are marked \textbf{Note}.}
+
+\vspace{0.1in}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=5pt, topsep=0pt]
+
+\item \textbf{(3 points)} \sol{\textbf{A. 0x4000 3FFF.} 16 KB $= 0x4000$ bytes, so the last valid address is $\texttt{0x4000 0000} + \texttt{0x4000} - 1 = \texttt{0x4000 3FFF}$.}
+
+\item \textbf{(3 points)} \sol{For \texttt{LDR R4, [R1, \#4]}: \textbf{highlight} the PC and instruction memory; the PC${}+4$ adder and its multiplexer; the control unit and ALU control; the register file (read R1, write R4); the sign-extend unit (the \#4 offset); the ALU (computes R1${}+4$); the multiplexer that selects the immediate as the ALU's second input; data memory (read); and the write-back multiplexer that selects the memory data to write to R4. \textbf{Leave unhighlighted:} the shift-left-2 unit, the branch-target adder, and the branch AND gate (no branch).}
+
+\item \textbf{(3 points)} \sol{R6 $= 12 - 5 = \mathbf{7}$; R7 $= 7 + 6 = \mathbf{13}$; R8 $= 13 - 4 = \mathbf{9}$ (1 point each).}
+
+\item \textbf{(2 points)} \sol{\textbf{B.} \texttt{<stdint.h>} provides fixed-size integer types such as \texttt{uint8\_t} and \texttt{int32\_t}.}
+
+\item \textbf{(2 points)} \sol{\textbf{B.} \texttt{sizeof()} returns the number of bytes used by a type, array, or struct.}
+
+\item \textbf{(3 points)} \sol{\textbf{C.} Writing \texttt{1 << n} makes it obvious which bit is being targeted, which is more readable than a raw hex constant.}
+
+\item \textbf{(2 points)} \sol{\textbf{C. Text.} Program instructions are stored in the text (code) section.}
+
+\item \textbf{(3 points)} \sol{\textbf{C.} Ordering members from largest to smallest (4, 2, 1, 1 bytes) gives an 8-byte struct with no padding. The others need padding (A: 12 bytes, B: 12 bytes, D: 12 bytes).}
+
+\item \textbf{(2 points)} \sol{\textbf{B.} The EXTI pending register flags the interrupt lines that have triggered but have not yet been serviced.}
+
+\item \textbf{(2 points)} \sol{\textbf{C. \texttt{const int limit = 10;}}. A local \texttt{const} variable is still an object, so it occupies stack space in SRAM. A \texttt{\#define}, an enum constant, and a literal are compile-time values that need no storage.}
+
+\item \textbf{(3 points)} \sol{\textbf{A.} \texttt{(1 << 6)} sets only bit 6 (0x40).}
+
+\item \textbf{(3 points)} \sol{\textbf{B. 2047.} $1.65 / 3.3 \times 4095 = 2047.5$, which the ADC reports as 2047 (the 12-bit full scale is 4095).}
+
+\item \textbf{(3 points)} \sol{\textbf{C. Stack.} \texttt{buffer} is a local pointer variable, so the pointer itself lives on the stack (the 50 bytes it points to are allocated on the heap). \textbf{Note:} if the intent was ``where is the malloc'd memory,'' the answer would be D.}
+
+\item \textbf{(3 points)} \sol{\textbf{A. Data.} \texttt{global\_counter} is a global initialized to a non-zero value.}
+
+\item \textbf{(3 points)} \sol{\textbf{A. Data.} \texttt{static\_flag} is a file-scope static initialized to a non-zero value.}
+
+\item \textbf{(3 points)} \sol{\textbf{B. 0x48000014.} \texttt{ODR} is the sixth \texttt{uint32\_t} member, at offset $5 \times 4 = \texttt{0x14}$.}
+
+\item \textbf{(3 points)} \sol{\textbf{C. 2.475 V.} $3072 / 4095 \times 3.3\text{ V} \approx 2.475\text{ V}$.}
+
+\item \textbf{(3 points)} \sol{\textbf{B. 2,999.} Timer clock $= 16\text{ MHz} / 80 = 200\text{ kHz}$. $15\text{ ms} \times 200\text{ kHz} = 3000$ ticks $= \text{ARR} + 1$, so ARR $= 2999$.}
+
+\item \textbf{(3 points)} \sol{\textbf{A.} A single write to BSRR sets or resets exactly the selected pins and cannot overwrite changes made elsewhere (for example by an interrupt) the way a read-modify-write of ODR can.}
+
+\end{enumerate}
+
+\Needspace{3in}
+\noindent\textbf{20. (10 points)} \sol{One acceptable layout (stack grows downward from 0x20007FFF; each frame holds, from high to low addresses: locals, parameters, previous stack pointer, return address). Award partial credit for any consistent layout that follows the exam's stated rules.}
+
+\vspace{4pt}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=0pt]
+\item \sol{\textbf{main frame} (0x20007FF4--0x20007FFF): \texttt{a} at 0x20007FFE--0x20007FFF holds 0x000F, because \texttt{replace\_if\_greater} has already replaced 8 with 15 (little endian: 0x0F at the lower address); 2 bytes of padding; main's previous SP and return address are unknown (X).}
+\item \sol{\textbf{replace\_if\_greater frame} (0x20007FE4--0x20007FF3): parameter \texttt{x} $=$ 0x20007FFE (the address of \texttt{a}, stored little endian as FE 7F 00 20); parameter \texttt{val} $=$ 0x000F; the previous SP $=$ 0x20007FF4 (main's stack pointer, stored as F4 7F 00 20); the return address (an address inside \texttt{main}, unknown here, X).}
+\item \sol{0x20007FE0--0x20007FE3 are below the current frame: X.}
+\end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\renewcommand{\rowrule}{0.15in}
+\scriptsize
+\memmaprows{%
+\mrow{7FE0}{\sol{X}}\mrow{7FE1}{\sol{X}}\mrow{7FE2}{\sol{X}}\mrow{7FE3}{\sol{X}}
+\mrow{7FE4}{\sol{X (return addr.)}}\mrow{7FE5}{\sol{X (return addr.)}}\mrow{7FE6}{\sol{X (return addr.)}}\mrow{7FE7}{\sol{X (return addr.)}}
+\mrow{7FE8}{\sol{0xF4 (prev SP)}}\mrow{7FE9}{\sol{0x7F (prev SP)}}\mrow{7FEA}{\sol{0x00 (prev SP)}}\mrow{7FEB}{\sol{0x20 (prev SP)}}
+\mrow{7FEC}{\sol{X (pad)}}\mrow{7FED}{\sol{X (pad)}}\mrow{7FEE}{\sol{0x0F (val)}}\mrow{7FEF}{\sol{0x00 (val)}}
+\mrow{7FF0}{\sol{0xFE (x)}}\mrow{7FF1}{\sol{0x7F (x)}}\mrow{7FF2}{\sol{0x00 (x)}}\mrow{7FF3}{\sol{0x20 (x)}}
+\mrow{7FF4}{\sol{X (return addr.)}}\mrow{7FF5}{\sol{X (return addr.)}}\mrow{7FF6}{\sol{X (return addr.)}}\mrow{7FF7}{\sol{X (return addr.)}}
+\mrow{7FF8}{\sol{X (prev SP)}}\mrow{7FF9}{\sol{X (prev SP)}}\mrow{7FFA}{\sol{X (prev SP)}}\mrow{7FFB}{\sol{X (prev SP)}}
+\mrow{7FFC}{\sol{X (pad)}}\mrow{7FFD}{\sol{X (pad)}}\mrow{7FFE}{\sol{0x0F (a)}}\mrow{7FFF}{\sol{0x00 (a)}}}
+\end{minipage}
+
+\vspace{4pt}
+\Needspace{2in}
+\begin{enumerate}[label=\textbf{\arabic*.}, start=21, leftmargin=*, itemsep=5pt, topsep=4pt]
+
+\item \textbf{(7 points)} \sol{The bit period is 4 time units, the line idles high, and the first frame's start bit begins at t $=$ 16. Frames are 11 bits long (start, 8 data bits least significant bit first, parity, stop): the second frame's start bit begins at t $=$ 60, which is $44 = 11 \times 4$ units later.}
+
+\begin{center}
+\sol{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+ & Start & D0 & D1 & D2 & D3 & D4 & D5 & D6 & D7 & Parity & Stop \\ \hline
+Frame 1 (t = 16--60) & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 1 \\ \hline
+Frame 2 (t = 60--104) & 0 & 0 & 1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\ \hline
+\end{tabular}}
+\end{center}
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+\item \sol{\textbf{Stop bits (2 points): A. 1.} Each frame ends with a single high stop bit before the next start bit (or idle).}
+\item \sol{\textbf{Parity (2 points): C. Odd parity.} Each frame's data byte contains four 1s and its parity bit is 1, making the total number of 1s (data plus parity) odd.}
+\item \sol{\textbf{Payload (3 points):} decoded least significant bit first, the two frames carry \textbf{0xF0} and \textbf{0x3A}. \textbf{Note:} none of the four printed answer pairs (0x44/0xAA, 0x22/0x55, 0x44/0x55, 0xAA/0x44) match the waveform as drawn, so the options or the waveform should be revisited before this question is used again.}
+\end{itemize}
+
+\item \textbf{(4 points)} \sol{\textbf{A.} The code configures \texttt{ADC\_CHANNEL\_7}, but the microphone is on PA3, which is ADC1\_IN8. The pin mode (analog), the buffer size ($16000 \times 5 = 80000$ samples of 2 bytes $=$ 160 KB), and the 12-bit resolution are all fine.}
+
+\item \textbf{(7 points)} \sol{\textbf{E. GPIOB pin 9.} The marked branch tests bit 9 of the pending register, so EXTI line 9 fired. EXTI9 is controlled by bits [7:4] of SYSCFG\_EXTICR3 (\texttt{EXTICR[2]}), and the code writes \texttt{1u << 4}, i.e.\ \texttt{0001} = port B. Line 9 is therefore PB9. (For reference, EXTICR2 $=$ \texttt{(2u << 4) | (1u << 8)} maps EXTI5 to PC5 and EXTI6 to PB6, and EXTICR4 $=$ \texttt{2u << 4} maps EXTI13 to PC13.)}
+
+\end{enumerate}
+
+\Needspace{3in}
+\noindent\textbf{24. (12 points, 5101 only)} \sol{\textbf{State diagram (3 points):} initial state READY; transitions as shown. \textbf{Switch statement (6 points):} see the code below. The prompt itemizes 9 of the 12 points; the remaining 3 points are for the overall correctness of the solution (instructor discretion).}
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}, state/.style={circle, draw=red, text=red, thick, minimum size=1.5cm, font=\small\bfseries}, every edge/.style={draw=red, thick, ->}, lab/.style={red, font=\scriptsize, align=center}]
+  \node[state] (r) at (0,0) {READY};
+  \node[state] (w) at (5,0) {WATERING};
+  \node[state] (s) at (10,0) {SOAKING};
+  \draw[red, thick, ->] (-1.9,0) -- (r.west) node[pos=0.4, above, lab] {start};
+  \draw[red, thick, ->] (r.north east) to[bend left=25] node[above, lab] {soilDry /\\ startPump()} (w.north west);
+  \draw[red, thick, ->] (w.north east) to[bend left=25] node[above, lab] {moistureReached /\\ stopPump()} (s.north west);
+  \draw[red, thick, ->] (s.south) to[out=-110, in=-70, looseness=0.9] node[below, lab] {soakComplete} (r.south);
+  \draw[red, thick, ->] (r.140) to[out=140, in=220, looseness=8] node[left, lab] {!soilDry} (r.220);
+  \draw[red, thick, ->] (w.south west) to[out=-120, in=-60, looseness=6] node[below, lab] {!moistureReached} (w.south east);
+  \draw[red, thick, ->] (s.40) to[out=40, in=-40, looseness=8] node[right, lab] {!soakComplete} (s.-40);
+\end{tikzpicture}
+\end{center}
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize\color{red}]
+switch (currentState)
+{
+    case STATE_READY:
+        currentState = runReadyState(soilDry);
+        break;
+    case STATE_WATERING:
+        currentState = runWateringState(moistureReached);
+        break;
+    case STATE_SOAKING:
+        currentState = runSoakingState(soakComplete);
+        break;
+    default:
+        stopPump();
+        currentState = STATE_READY;
+        break;
+}
+\end{lstlisting}
+
+\Needspace{2.5in}
+\noindent\textbf{25. (8 points, 5101 only)} \sol{Reading SDA at each rising edge of SCL (each bit is clocked by one 2-unit-wide SCL pulse every 4 time units, beginning at t $=$ 16):}
+
+\begin{center}
+\sol{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Phase} & \textbf{Bits (MSB first)} & \textbf{Meaning} \\ \hline
+START (SDA falls while SCL high, t = 10) & & Start condition \\ \hline
+Byte 1 & \texttt{1001 000 0} + ACK \texttt{0} & Address 0x48, R/W $=$ 0 (write), slave ACKs \\ \hline
+Byte 2 & \texttt{0010 1100} + ACK \texttt{0} & Register 0x2C, slave ACKs \\ \hline
+Repeated START (t = 88) & & SDA falls while SCL high \\ \hline
+Byte 3 & \texttt{1001 000 1} + ACK \texttt{0} & Address 0x48, R/W $=$ 1 (read), slave ACKs \\ \hline
+Byte 4 & \texttt{1111 1111} + NACK \texttt{1} & Slave data 0xFF, master NACKs the last byte \\ \hline
+STOP (SDA rises while SCL high, t = 168) & & Stop condition \\ \hline
+\end{tabular}}
+\end{center}
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+\item \sol{\textbf{(4 points) A. 0x48.} The first seven bits \texttt{1001000} are the slave address. 0x2C is the register that is addressed, not the device address.}
+\item \sol{\textbf{(4 points) B. The master device reading from a slave device's register.} The master writes the register pointer (0x2C), issues a repeated START, and re-addresses the slave with R/W $=$ 1 to read the register's contents. (In the printed exam, this option was lettered \textbf{D}, and the option lettered \textbf{B} twice; the intended answer is ``reading from a slave device's register.'')}
+\end{itemize}
+
+\end{document}

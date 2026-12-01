@@ -1,0 +1,66 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Solution text (answers, derivation steps) is shown in red throughout this guide.
+\newcommand{\sol}[1]{\textcolor{red}{#1}}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 1: Architecture (Solutions Guide)}\\[8pt]
+    \textbf{Answer Key}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.1in}
+\textit{Answers and derivation steps are shown in \sol{red}.}
+
+\vspace{0.1in}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(2 points)} \sol{\textbf{Instruction set, CPU registers, and NVIC and exception behavior.} These are defined by ARM as part of the Cortex-M core. Flash/SRAM sizes, GPIO peripherals, and the device pinout/package are chosen by the chip manufacturer (ST) and vary from one STM32 part to the next.}
+
+\item \textbf{(1 point)} \sol{\textbf{TRUE.} ARM licenses its architectures and cores; manufacturers such as ST build the actual STM32 microcontrollers around them.}
+
+\item \textbf{(3 points)} \sol{For the register-register instruction \texttt{ADD R2, R0, R1}:}
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \sol{\textbf{Highlight:} the PC and instruction memory (fetch); the PC${}+4$ adder and its multiplexer; the control unit and ALU control; the register file (read R0 and R1, write R2); the ALU; the multiplexer that selects the second register as the ALU input; and the write-back multiplexer that routes the ALU result back to the register file.}
+  \item \sol{\textbf{Do not highlight:} data memory (no load or store), the sign-extend unit (no immediate), and the shift-left-2 and branch adders (no branch).}
+\end{itemize}
+
+\item \textbf{(2 points)} \sol{R2 $= 7 + 3 = \mathbf{10}$; \quad R3 $= 10 - 4 = \mathbf{6}$; \quad R4 $= 6 + 2 = \mathbf{8}$.}
+
+\item \textbf{(2 points)} \sol{\textbf{0x2000 7FFF.} 32 KB $= 0x8000$ bytes, so the last valid address is $\texttt{0x2000 0000} + \texttt{0x8000} - 1 = \texttt{0x2000 7FFF}$.}
+
+\end{enumerate}
+
+\end{document}

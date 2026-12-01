@@ -1,0 +1,96 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Solution text (answers, derivation steps) is shown in red throughout this guide.
+\newcommand{\sol}[1]{\textcolor{red}{#1}}
+
+% One row of the memory map: address #1 (hex digits after 0x2000) and contents #2.
+\newcommand{\mrow}[2]{\hline\rule{0pt}{0.19in} #2 & 0x2000#1 \\}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 2: Programming Embedded Systems (Solutions Guide)}\\[8pt]
+    \textbf{Answer Key}
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.1in}
+\textit{Answers and derivation steps are shown in \sol{red}.}
+
+\vspace{0.1in}
+
+\noindent
+\begin{minipage}[t]{0.56\textwidth}
+\textbf{1. (8 points)}
+
+\vspace{4pt}
+\sol{The struct is 4-byte aligned and is 12 bytes long. Its members sit at offsets 0 (\texttt{a}), 1 (\texttt{b}), 2--3 (2 bytes of padding), 4--7 (\texttt{c}), 8--9 (\texttt{d}), and 10--11 (2 bytes of trailing padding). Locals are placed from the top of the frame downward in declaration order: \texttt{x} at 0x20007FFE--0x20007FFF, \texttt{y} at 0x20007FFC--0x20007FFD, and \texttt{s} at 0x20007FF0--0x20007FFB (0x20007FF0 is a multiple of 4). Everything below is unknown (X), as are \texttt{x}, \texttt{y}, and the padding bytes. \texttt{c} and \texttt{d} are stored little endian, but their bytes are all the same, so the byte order is not visible.}
+
+\vspace{4pt}
+\sol{\textit{Accept any consistent ordering of \texttt{x}, \texttt{y}, and \texttt{s}, as long as \texttt{s} is 4-byte aligned and the padding is shown as X.}}
+
+\vspace{10pt}
+\textbf{2. (2 points)}
+
+\vspace{4pt}
+\sol{Order the members from largest to smallest so every member is naturally aligned and no padding is needed (8 bytes in total, so the struct can be read with aligned accesses):}
+
+\vspace{4pt}
+\begin{minipage}{\linewidth}\ttfamily\small\color{red}
+typedef struct \{\\
+\hspace*{1.5em}uint32\_t c;\\
+\hspace*{1.5em}uint16\_t d;\\
+\hspace*{1.5em}uint8\_t a;\\
+\hspace*{1.5em}uint8\_t b;\\
+\} myStruct\_t;
+\end{minipage}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1}
+\noindent\begin{tabular}{|>{\centering\arraybackslash}p{1.1in}|>{\centering\arraybackslash}p{1.25in}|}
+\hline
+\rule{0pt}{0.19in}\textbf{Memory} & \textbf{Address} \\
+\mrow{7FE0}{\sol{X}}\mrow{7FE1}{\sol{X}}\mrow{7FE2}{\sol{X}}\mrow{7FE3}{\sol{X}}
+\mrow{7FE4}{\sol{X}}\mrow{7FE5}{\sol{X}}\mrow{7FE6}{\sol{X}}\mrow{7FE7}{\sol{X}}
+\mrow{7FE8}{\sol{X}}\mrow{7FE9}{\sol{X}}\mrow{7FEA}{\sol{X}}\mrow{7FEB}{\sol{X}}
+\mrow{7FEC}{\sol{X}}\mrow{7FED}{\sol{X}}\mrow{7FEE}{\sol{X}}\mrow{7FEF}{\sol{X}}
+\mrow{7FF0}{\sol{0xAA (s.a)}}\mrow{7FF1}{\sol{0xBB (s.b)}}\mrow{7FF2}{\sol{X (pad)}}\mrow{7FF3}{\sol{X (pad)}}
+\mrow{7FF4}{\sol{0xCC (s.c)}}\mrow{7FF5}{\sol{0xCC (s.c)}}\mrow{7FF6}{\sol{0xCC (s.c)}}\mrow{7FF7}{\sol{0xCC (s.c)}}
+\mrow{7FF8}{\sol{0xDD (s.d)}}\mrow{7FF9}{\sol{0xDD (s.d)}}\mrow{7FFA}{\sol{X (pad)}}\mrow{7FFB}{\sol{X (pad)}}
+\mrow{7FFC}{\sol{X (y)}}\mrow{7FFD}{\sol{X (y)}}\mrow{7FFE}{\sol{X (x)}}\mrow{7FFF}{\sol{X (x)}}
+\hline
+\end{tabular}
+\end{minipage}
+
+\end{document}

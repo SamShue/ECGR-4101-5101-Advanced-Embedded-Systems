@@ -1,0 +1,90 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.4in, bottom=0.4in, left=0.6in, right=0.6in]{geometry}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 1: Architecture}\\[8pt]
+    Name: \makebox[2in]{\hrulefill} \quad Date: \makebox[1.1in]{\hrulefill} \quad Class (circle): 4101 / 5101
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.15in}
+
+\noindent
+\begin{minipage}[t]{0.485\textwidth}
+\textbf{Question 1 (2 points)}\\[2pt]
+Which items are standardized or supplied by ARM as part of the Cortex-M architecture/core? Select all that apply.
+
+\vspace{3pt}
+$\square$ Instruction set\\
+$\square$ CPU registers\\
+$\square$ Flash/SRAM sizes\\
+$\square$ NVIC and exception behavior\\
+$\square$ GPIO peripherals\\
+$\square$ Device pinout/package
+
+\vspace{12pt}
+\textbf{Question 2 (1 point)}\\[2pt]
+True / False: ARM generally licenses processor architectures/cores to chip manufacturers rather than manufacturing STM32 microcontrollers itself.\\[3pt]
+Circle one: \quad TRUE \quad FALSE
+
+\vspace{12pt}
+\textbf{Question 3 (3 points)}\\[2pt]
+For \texttt{ADD R2, R0, R1}, highlight the processor components and paths used to fetch and execute the instruction. Do not highlight components that are unused.
+
+\vspace{6pt}
+\includegraphics[width=\linewidth]{datapath.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\textbf{Question 4 (2 points)}\\[2pt]
+Given R0 = 7 and R1 = 3, determine the register value produced after each instruction.
+
+\vspace{8pt}
+\noindent\texttt{ADD R2, R0, R1}\hfill R2 = \makebox[1in]{\hrulefill}\\[10pt]
+\texttt{SUB R3, R2, \#4}\hfill R3 = \makebox[1in]{\hrulefill}\\[10pt]
+\texttt{ADD R4, R3, \#2}\hfill R4 = \makebox[1in]{\hrulefill}
+
+\vspace{18pt}
+\textbf{Question 5 (2 points)}\\[2pt]
+A 32 KB SRAM region begins at address 0x2000 0000. What is the last valid address in the region?
+
+\vspace{8pt}
+Upper boundary: 0x\makebox[1.3in]{\hrulefill}
+
+\vspace{8pt}
+\begin{center}
+\includegraphics[height=5.2in]{memmap.png}
+\end{center}
+\end{minipage}
+
+\end{document}

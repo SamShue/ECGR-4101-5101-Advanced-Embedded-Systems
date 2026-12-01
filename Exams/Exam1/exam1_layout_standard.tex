@@ -1,0 +1,64 @@
+% Standard-print layout for Exam 1. Included by exam1.tex, which sets
+% \documentclass first. The question text itself lives in exam1_content.tex.
+
+\usepackage[top=0.6in, bottom=0.6in, left=0.7in, right=0.7in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.35in}
+\setlength{\columnseprule}{0pt}
+
+% Change this value to resize the grade circles on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.7in}
+\newcommand{\gradeCircleFont}{\fontsize{30}{30}\selectfont}
+
+% Layout hooks that only the large-print copy uses.
+\newcommand{\coverfont}{}
+\newcommand{\cv}[1]{\vspace{#1}}
+\newcommand{\lpbreak}{}
+\newcommand{\cbreak}{\columnbreak}
+\newenvironment{qcols}{\begin{multicols}{2}}{\end{multicols}}
+
+% Figure sizes and code font.
+\newcommand{\codefont}{\footnotesize}
+\newcommand{\memmapheight}{3.35in}
+\newcommand{\datapathwidth}{\linewidth}
+\newcommand{\waveformwidth}{\linewidth}
+\newcommand{\rowrule}{0.19in}
+
+% Question 20 puts the text/code and the memory map side by side.
+\newcommand{\qtwentyStart}{\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}}
+\newcommand{\qtwentyCode}{}
+\newcommand{\qtwentyMid}{\end{minipage}\hfill\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}}
+\newcommand{\qtwentyEnd}{\end{minipage}}
+
+\input{exam1_common}
+
+\newcommand{\examRunningHeader}{%
+\noindent
+{\small ECGR 4101/5101 --- Advanced Embedded Systems \quad Exam 1 \quad Name: \makebox[1.6in]{\hrulefill}}\par
+\vspace{8pt}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\input{exam1_content}
+
+% Keep the exam on whole sheets when printed double-sided.
+\clearpage
+\ifodd\value{page}\else
+\thispagestyle{empty}\mbox{}\clearpage
+\fi
+
+\end{document}

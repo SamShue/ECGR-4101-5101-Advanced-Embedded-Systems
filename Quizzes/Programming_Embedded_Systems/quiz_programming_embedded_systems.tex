@@ -1,0 +1,100 @@
+\documentclass[10pt]{article}
+
+\usepackage[top=0.4in, bottom=0.4in, left=0.6in, right=0.6in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{tgheros}
+\usepackage{xcolor}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circle on the quiz header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% One row of the memory map: address #1 (hex digits after 0x2000) and contents #2.
+\newcommand{\mrow}[2]{\hline\rule{0pt}{0.2in} #2 & 0x2000#1 \\}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-2\gradeCircleRadius-0.5in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Quiz 2: Programming Embedded Systems}\\[8pt]
+    Name: \makebox[2in]{\hrulefill} \quad Date: \makebox[1.1in]{\hrulefill} \quad Class (circle): 4101 / 5101
+\end{minipage}%
+\hfill
+\raisebox{0.15in}{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\Large\textbf{10}};
+    \end{tikzpicture}
+\end{minipage}}
+
+\vspace{0.15in}
+
+\noindent
+\begin{minipage}[t]{0.5\textwidth}
+\textbf{Question 1 (8 points)}\\[2pt]
+Assume the following code is ran on an STM32 microcontroller. Assuming the stack frame for the main function starts at 0x20007FFF, populate the memory with the contents just before the while(1) loop is entered. Assume standard 32-bit alignment rules are applied for the struct.
+
+\vspace{4pt}
+Assume little endian byte alignment.
+
+\vspace{4pt}
+Any undefined, uninitialized, or unknown from the context of the code provided memory contents may be represented with X's.
+
+\vspace{8pt}
+\begin{minipage}{\linewidth}\ttfamily\small
+typedef struct \{\\
+\hspace*{1.5em}uint8\_t a;\\
+\hspace*{1.5em}uint8\_t b;\\
+\hspace*{1.5em}uint32\_t c;\\
+\hspace*{1.5em}uint16\_t d;\\
+\} myStruct\_t;\\[8pt]
+int main(void) \{\\
+\hspace*{1.5em}uint16\_t x;\\
+\hspace*{1.5em}uint16\_t y;\\
+\hspace*{1.5em}myStruct\_t s = \{0xAA, 0xBB,\\
+\hspace*{9.5em}0xCCCCCCCC,\\
+\hspace*{9.5em}0xDDDD\};\\[4pt]
+\hspace*{1.5em}while(1) \{\\
+\hspace*{3em}\ldots\\
+\hspace*{1.5em}\}\\[4pt]
+\hspace*{1.5em}return 0;\\
+\}
+\end{minipage}
+
+\vspace{18pt}
+\textbf{Question 2 (2 points)}\\[2pt]
+Re-write the struct in the code above, but in such a way that no memory is wasted due to padding and that no cycles are wasted reading a single member.
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1}
+\noindent\begin{tabular}{|>{\centering\arraybackslash}p{1.45in}|>{\centering\arraybackslash}p{1.2in}|}
+\hline
+\rule{0pt}{0.2in}\textbf{Memory} & \textbf{Address} \\
+\mrow{7FE0}{}\mrow{7FE1}{}\mrow{7FE2}{}\mrow{7FE3}{}
+\mrow{7FE4}{}\mrow{7FE5}{}\mrow{7FE6}{}\mrow{7FE7}{}
+\mrow{7FE8}{}\mrow{7FE9}{}\mrow{7FEA}{}\mrow{7FEB}{}
+\mrow{7FEC}{}\mrow{7FED}{}\mrow{7FEE}{}\mrow{7FEF}{}
+\mrow{7FF0}{}\mrow{7FF1}{}\mrow{7FF2}{}\mrow{7FF3}{}
+\mrow{7FF4}{}\mrow{7FF5}{}\mrow{7FF6}{}\mrow{7FF7}{}
+\mrow{7FF8}{}\mrow{7FF9}{}\mrow{7FFA}{}\mrow{7FFB}{}
+\mrow{7FFC}{}\mrow{7FFD}{}\mrow{7FFE}{}\mrow{7FFF}{}
+\hline
+\end{tabular}
+\end{minipage}
+
+\end{document}

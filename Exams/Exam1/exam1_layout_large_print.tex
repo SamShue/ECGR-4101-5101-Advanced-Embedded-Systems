@@ -1,0 +1,75 @@
+% Large-print accommodation layout for Exam 1. Included by
+% exam1_large_print.tex, which sets \documentclass first. Bigger base font,
+% single column, and generous answer space; content is allowed to spill onto
+% extra pages rather than being compressed to match the standard copy.
+
+\usepackage[top=0.4in, bottom=0.4in, left=0.4in, right=0.4in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{ragged2e}
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+\RaggedRight
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\setlength{\parskip}{0pt}
+
+% Change this value to resize the grade circles on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.7in}
+\newcommand{\gradeCircleFont}{\fontsize{30}{30}\selectfont}
+
+% Marks this build as the large-print copy.
+\newcommand{\largePrintExam}{}
+
+% Layout hooks: a tighter cover so it fits on one sheet, and extra page breaks
+% that keep each question's figure with its text.
+\newcommand{\coverfont}{\footnotesize}
+\newcommand{\cv}[1]{\vspace{0.3\dimexpr#1\relax}}
+\newcommand{\lpbreak}{\newpage\examRunningHeader}
+\newcommand{\cbreak}{}
+\newenvironment{qcols}{}{}
+
+% Figure sizes and code font, enlarged for the large-print layout.
+\newcommand{\codefont}{\scriptsize}
+\newcommand{\memmapheight}{6.8in}
+\newcommand{\datapathwidth}{\linewidth}
+\newcommand{\waveformwidth}{\linewidth}
+\newcommand{\rowrule}{0.2in}
+
+% Question 20 puts the text, the code, and the memory map on separate pages.
+\newcommand{\qtwentyStart}{}
+\newcommand{\qtwentyCode}{\newpage\examRunningHeader}
+\newcommand{\qtwentyMid}{\newpage\examRunningHeader}
+\newcommand{\qtwentyEnd}{}
+
+\input{exam1_common}
+
+% The negative skip keeps the header flush left when it is printed inside a list.
+\makeatletter
+\newcommand{\examRunningHeader}{%
+\par\noindent\hspace*{-\@totalleftmargin}%
+{\small Exam 1 (Large Print) \quad Name: \makebox[2in]{\hrulefill}}\par
+\vspace{10pt}
+}
+\makeatother
+
+\pagestyle{empty}
+
+\begin{document}
+
+\input{exam1_content}
+
+% Keep the exam on whole sheets when printed double-sided.
+\clearpage
+\ifodd\value{page}\else
+\thispagestyle{empty}\mbox{}\clearpage
+\fi
+
+\end{document}
