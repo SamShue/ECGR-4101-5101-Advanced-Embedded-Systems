@@ -45,7 +45,7 @@
         \coordinate (circtop) at (0,\gradeCircleRadius);
         \draw[very thick] (0,0) circle (\gradeCircleRadius);
         \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
-        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{104}};
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{115}};
     \end{tikzpicture}
 \end{minipage}}
 
@@ -69,6 +69,41 @@
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
+\item \textbf{(11 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{(A) Bit times 20 and 46.} Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field.}
+
+\item \textbf{(2 points)} \sol{\textbf{(C) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
+
+\item \textbf{(3 points)} \sol{\textbf{(B) 0x2B6.} The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ 0x2B6. Option (A), 0x36A, is the bit-reversal of the correct value; option (C), 0x549, is what you get if you swap every dominant (0) and recessive (1) bit; option (D), 0x15B, is what you get if you shift the field one bit early and include the SOF bit.}
+
+\item \textbf{(4 points)} \sol{\textbf{(D) 0x4C, 0xE1.} The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ 0x4C, 0xE1 (first byte sent first, most significant bit first). Option (B) swaps the order the bytes were sent; option (A) swaps the nibbles of each byte; option (C) bit-reverses each byte.}
+
+\end{enumerate}
+
+\item \textbf{(18 points)} CAN bus concepts. 2 points each.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \sol{\textbf{(B) Differential.} The receiver looks at the voltage difference between CAN\_H and CAN\_L, so noise that couples onto both wires equally cancels out.}
+
+\item \sol{\textbf{(C) 120~$\Omega$.} A 120~$\Omega$ resistor at each end of the bus prevents signal reflections.}
+
+\item \sol{\textbf{(B) Logic 0.} A dominant bit (0) overrides a recessive bit (1) when nodes drive the bus at the same time.}
+
+\item \sol{\textbf{(C)} The identifier labels the type of message (content) rather than a device address, and it also sets the message's priority during arbitration.}
+
+\item \sol{\textbf{(C) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{011 1010 0110}, Node 2 $=$ \texttt{011 1010 0010}, Node 3 $=$ \texttt{011 1011 0001}. All three send identical bits until ID bit 7, where Node 3 sends a recessive 1 while Nodes 1 and 2 send a dominant 0, dropping Node 3; at bit 9 Node 1 sends a 1 while Node 2 sends a 0, dropping Node 1 and leaving Node 2 to transmit alone. Node 2 has the numerically lowest identifier.}
+
+\item \sol{\textbf{(C) 5.} After five consecutive identical bits, the transmitter inserts a bit of the opposite value.}
+
+\item \sol{\textbf{(A) 8.} A Classical CAN frame carries 0 to 8 data bytes (CAN FD allows up to 64).}
+
+\item \sol{\textbf{(A) Physical and Data Link.} Higher-layer protocols such as J1939, CANopen, and OBD-II build on top of these two layers.}
+
+\item \sol{\textbf{(A) SAE J1939.} I2C and SPI are board-level serial buses, and USB HID is a USB device class.}
+\end{enumerate}
+
 \item \textbf{(18 points)} USB packet: full-speed, DATA1, data byte 0xFC.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
@@ -81,49 +116,12 @@
 \item \textbf{(6 points)} \sol{\textbf{(A) 0xFC.} Bit times 20--27 decode to \texttt{0\,0\,1\,1\,1\,1\,1\,1} in the order sent (least significant bit first), so the byte is \texttt{1111 1100} $=$ 0xFC. Option (B), 0x3F, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
 \end{enumerate}
 
-\item \textbf{(18 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(A) Bit times 20 and 46.} Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field.}
-
-\item \textbf{(2 points)} \sol{\textbf{(C) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
-
-\item \textbf{(3 points)} \sol{\textbf{(B) 0x2B6.} The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ 0x2B6. Option (A), 0x36A, is the bit-reversal of the correct value; option (C), 0x549, is what you get if you swap every dominant (0) and recessive (1) bit; option (D), 0x15B, is what you get if you shift the field one bit early and include the SOF bit.}
-
-\item \textbf{(4 points)} \sol{\textbf{(D) 0x4C, 0xE1.} The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ 0x4C, 0xE1 (first byte sent first, most significant bit first). Option (B) swaps the order the bytes were sent; option (A) swaps the nibbles of each byte; option (C) bit-reverses each byte.}
-
-\item \textbf{(7 points)}
-
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|}
-\hline
-\textbf{Node} & \textbf{Identifier (hex)} \\
-\hline
-Node 1 & 0x3A6 \\
-\hline
-Node 2 & 0x3A2 \\
-\hline
-Node 3 & 0x3B1 \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(C) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{011 1010 0110}, Node 2 $=$ \texttt{011 1010 0010}, Node 3 $=$ \texttt{011 1011 0001}. All three send identical bits until ID bit 7, where Node 2 and Node 1 send 0 but Node 3 sends 1, dropping Node 3; Node 1 and Node 2 then match through bit 8, where Node 2 sends 0 but Node 1 sends 1 at bit 9, dropping Node 1 and leaving Node 2 to transmit alone.}
-
-\item \textbf{(2 points)} \sol{\textbf{(B)}. Node 2's identifier is numerically the lowest of the three, so during arbitration it drives a dominant (0) bit at the first position where the others send a recessive (1), winning the bus without backing off.}
-
-\item \textbf{(3 points)} \sol{\textbf{(C) Node 1 stops at bit 9; Node 3 stops at bit 7.} Node 3 diverges first (it sends 1 while Nodes 1 and 2 send 0 at bit 7); Node 1 diverges next (it sends 1 while Node 2 sends 0 at bit 9).}
-\end{enumerate}
-\end{enumerate}
-
 \end{enumerate}
 
 \newpage
 \noindent\textbf{Part 2: Startup Process and Bootloaders}
 
-\begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{B}. 3 points each.}
 
@@ -133,7 +131,7 @@ Node 3 & 0x3B1 \\
 
 \newpage
 
-\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(14 points)} Flash 0x0800\_0000--0x080F\_FFFF; bootloader occupies the first 64 KB.
 
@@ -156,7 +154,7 @@ Node 3 & 0x3B1 \\
 \newpage
 \noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
 
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{A}; (b) \textbf{B}; (c) \textbf{C}; (d) \textbf{B}; (e) \textbf{C}; (f) \textbf{D}. 2 points each.}
 
@@ -166,60 +164,60 @@ Node 3 & 0x3B1 \\
 
 \newpage
 
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(10 points)} TaskH events at 55 and 125 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
+\item \textbf{(10 points)} TaskH events at 50 and 120 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
 
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
   \schedAxis{160}
   \taskbar{0}{2.5}{2}{taskblue}      % TaskM 0-25
   \taskbar{2.5}{4.5}{1}{taskgreen}   % TaskL 25-45 (20 of 35)
-  \taskbar{4.5}{5.5}{2}{taskblue}    % TaskM 45-55 (release 2 at 45; 10 of 25)
-  \taskbar{5.5}{7}{3}{taskorange}    % TaskH 55-70
-  \taskbar{7}{8.5}{2}{taskblue}      % TaskM 70-85 (final 15)
+  \taskbar{4.5}{5}{2}{taskblue}      % TaskM 45-50 (release 2 at 45; 5 of 25)
+  \taskbar{5}{6.5}{3}{taskorange}    % TaskH 50-65
+  \taskbar{6.5}{8.5}{2}{taskblue}    % TaskM 65-85 (final 20)
   \taskbar{8.5}{10}{1}{taskgreen}    % TaskL 85-100 (final 15)
   \taskbar{10}{10.5}{0}{idlegray}    % Idle 100-105
-  \taskbar{10.5}{12.5}{2}{taskblue}  % TaskM 105-125 (release 3; 20 of 25)
-  \taskbar{12.5}{14}{3}{taskorange}  % TaskH 125-140
-  \taskbar{14}{14.5}{2}{taskblue}    % TaskM 140-145 (final 5)
+  \taskbar{10.5}{12}{2}{taskblue}    % TaskM 105-120 (release 3; 15 of 25)
+  \taskbar{12}{13.5}{3}{taskorange}  % TaskH 120-135
+  \taskbar{13.5}{14.5}{2}{taskblue}  % TaskM 135-145 (final 10)
   \taskbar{14.5}{16}{0}{idlegray}    % Idle 145-160
-  \evstar{5.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{12.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{12}{hev}{TaskH\\Event!}{3.4}{taskorange}
   \evstar{1}{lev}{TaskL\\Event!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
 
-\sol{Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--55; TaskH 55--70; TaskM 70--85; TaskL 85--100; idle 100--105; TaskM 105--125; TaskH 125--140; TaskM 140--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 55 and again at 125; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award roughly 1 point per correctly drawn segment (11 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 45 us total); TaskB ready at 5 us (needs 35 us total).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \tsAxis{100}
-  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
-  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 5, waits for tick at 20)
-  \taskbar{4}{6}{2}{taskblue}    % TaskA 40-60 (second slice; remaining 25 -> 5)
-  \taskbar{6}{7.5}{1}{taskgreen} % TaskB 60-75 (finishes early, final 15 of its remaining 15)
-  \taskbar{7.5}{8}{2}{taskblue}  % TaskA 75-80 (final 5, finishes; no rotation needed since TaskB is done)
-  \taskbar{8}{10}{0}{idlegray}   % Idle 80-100
-  \evstar{0.5}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--60; TaskB 60--75; TaskA 75--80; idle 80--100. TaskB becomes ready at 5 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40, TaskA 40--60) until a thread's \emph{remaining} work is less than a full slice: TaskB only needs 15 more us at t = 60, so it finishes early at 75 instead of using the whole slice, and TaskA (needing only 5 more us) finishes at 80 without any further rotation, since TaskB is already done. Nothing is ready from 80--100, so the processor sits idle. Award roughly 1.5 points per correctly drawn segment (6 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+\sol{Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--50; TaskH 50--65; TaskM 65--85; TaskL 85--100; idle 100--105; TaskM 105--120; TaskH 120--135; TaskM 135--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 50 and again at 120; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award roughly 1 point per correctly drawn segment (11 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
 \end{enumerate}
 
 \newpage
 
 \begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 45 us total); TaskB ready at 10 us (needs 35 us total).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \tsAxis{160}
+  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
+  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 5, waits for tick at 20)
+  \taskbar{4}{6}{2}{taskblue}    % TaskA 40-60 (second slice; remaining 25 -> 5)
+  \taskbar{6}{7.5}{1}{taskgreen} % TaskB 60-75 (finishes early, final 15 of its remaining 15)
+  \taskbar{7.5}{8}{2}{taskblue}  % TaskA 75-80 (final 5, finishes; no rotation needed since TaskB is done)
+  \taskbar{8}{16}{0}{idlegray}   % Idle 80-160
+  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--60; TaskB 60--75; TaskA 75--80; idle 80--160. TaskB becomes ready at 10 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40, TaskA 40--60) until a thread's \emph{remaining} work is less than a full slice: TaskB only needs 15 more us at t = 60, so it finishes early at 75 instead of using the whole slice, and TaskA (needing only 5 more us) finishes at 80 without any further rotation, since TaskB is already done. Nothing is ready from 80--160, so the processor sits idle. Award roughly 1.5 points per correctly drawn segment (6 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} \texttt{uartTask}/\texttt{processTask} share a circular queue (\texttt{queue}, \texttt{head}, \texttt{tail}, \texttt{count}); the code is unprotected.
 
@@ -239,6 +237,41 @@ Node 3 & 0x3B1 \\
 
 \begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
+\item \textbf{(11 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \textbf{(2 points)} \sol{\textbf{(D) Bit times 21, 38, and 49.} Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field.}
+
+\item \textbf{(2 points)} \sol{\textbf{(A) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
+
+\item \textbf{(3 points)} \sol{\textbf{(A) 0x0C9.} The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ 0x0C9. Option (D), 0x498, is the bit-reversal of the correct value; option (B), 0x736, is what you get if you swap every dominant (0) and recessive (1) bit; option (C), 0x064, is what you get if you shift the field one bit early and include the SOF bit.}
+
+\item \textbf{(4 points)} \sol{\textbf{(B) 0x6E, 0x81.} The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ 0x6E, 0x81 (first byte sent first, most significant bit first). Option (A) swaps the order the bytes were sent; option (C) swaps the nibbles of each byte; option (D) bit-reverses each byte (0x81 is a palindrome, so its reversal is unchanged).}
+
+\end{enumerate}
+
+\item \textbf{(18 points)} CAN bus concepts. 2 points each.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
+\item \sol{\textbf{(D) Differential.} The receiver looks at the voltage difference between CAN\_H and CAN\_L, so noise that couples onto both wires equally cancels out.}
+
+\item \sol{\textbf{(B) 120~$\Omega$.} A 120~$\Omega$ resistor at each end of the bus prevents signal reflections.}
+
+\item \sol{\textbf{(C) Logic 0.} A dominant bit (0) overrides a recessive bit (1) when nodes drive the bus at the same time.}
+
+\item \sol{\textbf{(A)} The identifier labels the type of message (content) rather than a device address, and it also sets the message's priority during arbitration.}
+
+\item \sol{\textbf{(A) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{101 1101 0000}, Node 2 $=$ \texttt{101 1100 0100}, Node 3 $=$ \texttt{101 1100 1100}. At ID bit 7 Node 1 sends a recessive 1 while Nodes 2 and 3 send a dominant 0, dropping Node 1; at bit 8 Node 3 sends a 1 while Node 2 sends a 0, dropping Node 3 and leaving Node 2 to transmit alone. Node 2 has the numerically lowest identifier.}
+
+\item \sol{\textbf{(B) 5.} After five consecutive identical bits, the transmitter inserts a bit of the opposite value.}
+
+\item \sol{\textbf{(C) 8.} A Classical CAN frame carries 0 to 8 data bytes (CAN FD allows up to 64).}
+
+\item \sol{\textbf{(D) Physical and Data Link.} Higher-layer protocols such as J1939, CANopen, and OBD-II build on top of these two layers.}
+
+\item \sol{\textbf{(C) SAE J1939.} I2C and SPI are board-level serial buses, and USB HID is a USB device class.}
+\end{enumerate}
+
 \item \textbf{(18 points)} USB packet: low-speed, DATA0, data byte 0x3F.
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
@@ -251,49 +284,12 @@ Node 3 & 0x3B1 \\
 \item \textbf{(6 points)} \sol{\textbf{(D) 0x3F.} Bit times 20--28 decode to \texttt{1\,1\,1\,1\,[0]\,1\,1\,0\,0}, where the bracketed 0 at bit time 24 is the stuff bit and is discarded. The data bits in the order sent are \texttt{1\,1\,1\,1\,1\,1\,0\,0} (least significant bit first), so the byte is \texttt{0011 1111} $=$ 0x3F. Option (B), 0xFC, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
 \end{enumerate}
 
-\item \textbf{(18 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(D) Bit times 21, 38, and 49.} Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field.}
-
-\item \textbf{(2 points)} \sol{\textbf{(A) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
-
-\item \textbf{(3 points)} \sol{\textbf{(A) 0x0C9.} The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ 0x0C9. Option (D), 0x498, is the bit-reversal of the correct value; option (B), 0x736, is what you get if you swap every dominant (0) and recessive (1) bit; option (C), 0x064, is what you get if you shift the field one bit early and include the SOF bit.}
-
-\item \textbf{(4 points)} \sol{\textbf{(B) 0x6E, 0x81.} The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ 0x6E, 0x81 (first byte sent first, most significant bit first). Option (A) swaps the order the bytes were sent; option (C) swaps the nibbles of each byte; option (D) bit-reverses each byte (0x81 is a palindrome, so its reversal is unchanged).}
-
-\item \textbf{(7 points)}
-
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{|c|c|}
-\hline
-\textbf{Node} & \textbf{Identifier (hex)} \\
-\hline
-Node 1 & 0x5D0 \\
-\hline
-Node 2 & 0x5C4 \\
-\hline
-Node 3 & 0x5CC \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{enumerate}[label=(\roman*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(A) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{101 1101 0000}, Node 2 $=$ \texttt{101 1100 0100}, Node 3 $=$ \texttt{101 1100 1100}. All three send identical bits until ID bit 7, where Node 2 and Node 3 send 0 but Node 1 sends 1, dropping Node 1; Node 2 and Node 3 then match through bit 7, where Node 2 sends 0 but Node 3 sends 1 at bit 8, dropping Node 3 and leaving Node 2 to transmit alone.}
-
-\item \textbf{(2 points)} \sol{\textbf{(C)}. Node 2's identifier is numerically the lowest of the three, so during arbitration it drives a dominant (0) bit at the first position where the others send a recessive (1), winning the bus without backing off.}
-
-\item \textbf{(3 points)} \sol{\textbf{(A) Node 1 stops at bit 7; Node 3 stops at bit 8.} Node 1 diverges first (it sends 1 while Nodes 2 and 3 send 0 at bit 7); Node 3 diverges next (it sends 1 while Node 2 sends 0 at bit 8).}
-\end{enumerate}
-\end{enumerate}
-
 \end{enumerate}
 
 \newpage
 \noindent\textbf{Part 2: Startup Process and Bootloaders}
 
-\begin{enumerate}[start=3, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{C}; (b) \textbf{D}; (c) \textbf{C}; (d) \textbf{D}. 3 points each.}
 
@@ -303,7 +299,7 @@ Node 3 & 0x5CC \\
 
 \newpage
 
-\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(14 points)} Flash 0x0800\_0000--0x0807\_FFFF; bootloader occupies the first 32 KB.
 
@@ -326,7 +322,7 @@ Node 3 & 0x5CC \\
 \newpage
 \noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
 
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(12 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{A}; (e) \textbf{B}; (f) \textbf{D}. 2 points each.}
 
@@ -336,60 +332,60 @@ Node 3 & 0x5CC \\
 
 \newpage
 
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
-\item \textbf{(10 points)} TaskH events at 45 and 105 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 15 us (30 us run).
+\item \textbf{(10 points)} TaskH events at 50 and 100 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 20 us (30 us run).
 
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
   \schedAxis{160}
   \taskbar{0}{2}{2}{taskblue}        % TaskM 0-20
   \taskbar{2}{4}{1}{taskgreen}       % TaskL 20-40 (20 of 30)
-  \taskbar{4}{4.5}{2}{taskblue}      % TaskM 40-45 (release 2 at 40; 5 of 20)
-  \taskbar{4.5}{5.5}{3}{taskorange}  % TaskH 45-55
-  \taskbar{5.5}{7}{2}{taskblue}      % TaskM 55-70 (final 15)
+  \taskbar{4}{5}{2}{taskblue}        % TaskM 40-50 (release 2 at 40; 10 of 20)
+  \taskbar{5}{6}{3}{taskorange}      % TaskH 50-60
+  \taskbar{6}{7}{2}{taskblue}        % TaskM 60-70 (final 10)
   \taskbar{7}{8}{1}{taskgreen}       % TaskL 70-80 (final 10)
   \taskbar{8}{9}{0}{idlegray}        % Idle 80-90
-  \taskbar{9}{10.5}{2}{taskblue}     % TaskM 90-105 (release 3 at 90; 15 of 20)
-  \taskbar{10.5}{11.5}{3}{taskorange}% TaskH 105-115
-  \taskbar{11.5}{12}{2}{taskblue}    % TaskM 115-120 (final 5)
+  \taskbar{9}{10}{2}{taskblue}       % TaskM 90-100 (release 3 at 90; 10 of 20)
+  \taskbar{10}{11}{3}{taskorange}    % TaskH 100-110
+  \taskbar{11}{12}{2}{taskblue}      % TaskM 110-120 (final 10)
   \taskbar{12}{14}{0}{idlegray}      % Idle 120-140
   \taskbar{14}{16}{2}{taskblue}      % TaskM 140-160 (release 4 at 140)
-  \evstar{4.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{10.5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{1.5}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{10}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{2}{lev}{TaskL\\Event!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
 
-\sol{Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--45; TaskH 45--55; TaskM 55--70; TaskL 70--80; idle 80--90; TaskM 90--105; TaskH 105--115; TaskM 115--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 15 but waits for TaskM; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 45 and again at 105; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 35 us total); TaskB ready at 8 us (needs 45 us total).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \tsAxis{100}
-  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
-  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 8, waits for tick at 20)
-  \taskbar{4}{5.5}{2}{taskblue}  % TaskA 40-55 (finishes early, final 15 of its remaining 15)
-  \taskbar{5.5}{8}{1}{taskgreen} % TaskB 55-80 (second slice; remaining 25 -> finishes exactly at 80, no rotation needed since TaskA is done)
-  \taskbar{8}{10}{0}{idlegray}   % Idle 80-100
-  \evstar{0.8}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--55; TaskB 55--80; idle 80--100. TaskB becomes ready at 8 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40) until a thread's \emph{remaining} work is less than a full slice: TaskA only needs 15 more us at t = 40, so it finishes early at 55 instead of using the whole slice, and TaskB (needing 25 more us) then runs straight through to completion at 80 without any further rotation, since TaskA is already done. Nothing is ready from 80--100, so the processor sits idle. Award roughly 2 points per correctly drawn segment (5 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+\sol{Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--50; TaskH 50--60; TaskM 60--70; TaskL 70--80; idle 80--90; TaskM 90--100; TaskH 100--110; TaskM 110--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 20, just as TaskM finishes, so it runs immediately; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 50 and again at 100; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award roughly 1 point per correctly drawn segment (12 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
 
 \end{enumerate}
 
 \newpage
 
 \begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
+
+\item \textbf{(10 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 35 us total); TaskB ready at 10 us (needs 45 us total).
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
+  \tsAxis{160}
+  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
+  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 8, waits for tick at 20)
+  \taskbar{4}{5.5}{2}{taskblue}  % TaskA 40-55 (finishes early, final 15 of its remaining 15)
+  \taskbar{5.5}{8}{1}{taskgreen} % TaskB 55-80 (second slice; remaining 25 -> finishes exactly at 80, no rotation needed since TaskA is done)
+  \taskbar{8}{16}{0}{idlegray}   % Idle 80-160
+  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--55; TaskB 55--80; idle 80--160. TaskB becomes ready at 10 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40) until a thread's \emph{remaining} work is less than a full slice: TaskA only needs 15 more us at t = 40, so it finishes early at 55 instead of using the whole slice, and TaskB (needing 25 more us) then runs straight through to completion at 80 without any further rotation, since TaskA is already done. Nothing is ready from 80--160, so the processor sits idle. Award roughly 2 points per correctly drawn segment (5 segments; round to 10), with no credit for a segment that starts or ends at the wrong time.}
+
+\end{enumerate}
+
+\newpage
+
+\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
 
 \item \textbf{(10 points)} \texttt{adcTask}/\texttt{averageTask} share an 8-element \texttt{samples} array; the code is unprotected.
 
