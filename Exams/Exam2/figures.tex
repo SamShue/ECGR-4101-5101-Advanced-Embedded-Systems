@@ -6,6 +6,22 @@
 % before inputting this file, so the \providecommand defaults here only apply
 % to the standard copies and the solutions guide.
 
+% Grade circles for the first page: one score circle per point total (4101 and
+% 5101), each with a small label underneath.
+\newcommand{\gradeCircle}[2]{%
+\begin{minipage}[t]{\dimexpr 2\gradeCircleRadius+0.2in\relax}
+    \centering
+    \begin{tikzpicture}[baseline=(circtop.base)]
+        \coordinate (circtop) at (0,\gradeCircleRadius);
+        \draw[very thick] (0,0) circle (\gradeCircleRadius);
+        \draw[very thick] ({\gradeCircleRadius*cos(225)},{\gradeCircleRadius*sin(225)}) -- ({\gradeCircleRadius*cos(45)},{\gradeCircleRadius*sin(45)});
+        \node at ({0.36*\gradeCircleRadius},{-0.4*\gradeCircleRadius}) {\small\textbf{#1}};
+    \end{tikzpicture}\\[3pt]
+    {\footnotesize\textbf{\makebox[0pt][c]{#2}}}
+\end{minipage}}
+\newcommand{\gradeCircles}{%
+\raisebox{0.15in}{\gradeCircle{80}{ECGR 4101}\hspace{0.3in}\gradeCircle{100}{ECGR 5101}}}
+
 % Monospace code listings (used by the mutex/RTOS code question).
 \usepackage{listings}
 \providecommand{\codefont}{\small}      % font used for code listings
