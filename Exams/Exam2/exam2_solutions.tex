@@ -1,445 +1,112 @@
-\documentclass[10pt]{article}
+\documentclass[11pt]{article}
 
-\usepackage[top=0.5in, bottom=0.5in, left=0.6in, right=0.6in]{geometry}
+% Solved copy of Exam 2. Each version's exam pages (versionX/exam2_content.tex)
+% are reused unchanged and filled in: the correct multiple-choice answers are
+% highlighted in red, blanks and timelines are completed, and the lock/unlock
+% calls are written into the code. The answer key for each version lives in
+% versionX/exam2_answers.tex (the n-th \mcfour/\mctwo in the exam takes the n-th
+% letter of \setAnswers). Explanations and grading notes are collected on
+% extra pages after each version so the exam pages keep their layout.
+\newcommand{\solutionsMode}{}
+
+\usepackage[top=0.6in, bottom=0.6in, left=0.75in, right=0.75in]{geometry}
 \usepackage{array}
 \usepackage{tikz}
 \usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{tgheros}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \renewcommand*{\familydefault}{\sfdefault}
 
 \setlength{\parskip}{0pt}
 
-% Change this value to resize the grade circle on the exam header.
 \newlength{\gradeCircleRadius}
 \setlength{\gradeCircleRadius}{0.35in}
 
-% Set this to the letter identifying this exam version (e.g. A, B).
 \newcommand{\examVersion}{A}
 
-% Solution text (answers, derivation steps) is shown in red throughout this guide.
+% Solution text (answers, derivation steps) is shown in red throughout.
 \newcommand{\sol}[1]{\textcolor{red}{#1}}
 
-% Layout hooks that only the large-print exam copy uses; unused here, but
-% figures.tex and the shared macros expect them to exist.
-\newcommand{\diagfont}{\small}
+% Layout hooks that only the exam copies use.
+\newcommand{\vs}[1]{\vspace{#1}}
+\newcommand{\coverfont}{}
+\newcommand{\cv}[1]{\vspace{#1}}
+\newcommand{\lpbreak}{}
+\newcommand{\tabfont}{}
+
+% --- Solved-exam versions of the hooks declared in figures.tex ---------------
+\newcommand{\examNameDate}{\sol{\textbf{SOLUTIONS --- ANSWER KEY}}}
+\newcommand{\blankanswer}[1]{\sol{#1}}
+\newcommand{\codeAns}[1]{\textcolor{red}{#1}}
+\newcommand{\timelineAnswer}[1]{\csname solTimeline#1\endcsname}
+
+% Answer key: \setAnswers{B,C,...} lists one letter per multiple-choice question.
+\newcounter{solq}
+\newcommand{\setAnswers}[1]{%
+  \setcounter{solq}{0}%
+  \foreach \a in {#1}{\stepcounter{solq}\expandafter\xdef\csname solans\arabic{solq}\endcsname{\a}}%
+  \setcounter{solq}{0}}
+
+% Highlights option #1 (A--D) when it is the correct one: a shaded cell in the
+% answer grid, or a shaded box for the two-choice question.
+\newcommand{\solopt}[2]{\if\solletter#1\cellcolor{red!15}\leavevmode\color{red}#2\else #2\fi}
+\newcommand{\soloptinline}[2]{\if\solletter#1%
+  {\setlength{\fboxsep}{2pt}\colorbox{red!15}{\color{red}#2}}\else #2\fi}
+
+\newcommand{\mcfour}[4]{%
+\stepcounter{solq}%
+\edef\solletter{\csname solans\arabic{solq}\endcsname}%
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+\solopt{A}{#1} & \solopt{B}{#2} \\[3pt]
+\solopt{C}{#3} & \solopt{D}{#4} \\
+\end{tabular}
+\end{center}}
+
+\newcommand{\mctwo}[2]{%
+\stepcounter{solq}%
+\edef\solletter{\csname solans\arabic{solq}\endcsname}%
+\centerline{\soloptinline{A}{#1} \hspace{0.6in} \soloptinline{B}{#2}}}
 
 % Shared figures (frame diagrams, flash map, scheduling timelines).
 \input{figures}
 
-% Header matching the exam layout, with an "Answer Key" label in place of the Name/Date fields.
-\newcommand{\solutionsHeader}{%
+% Small running header printed at the top of every interior page.
+\newcommand{\examRunningHeader}{%
 \noindent
-\begin{minipage}[t]{\dimexpr\textwidth-4\gradeCircleRadius-0.9in\relax}
-    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
-    \textbf{Exam 2 --- Version \examVersion\ (Solutions Guide)}\\[8pt]
-    \textbf{Answer Key}
-\end{minipage}%
-\hfill
-\gradeCircles
-
-\vspace{0.1in}
-\textit{Answers and derivation steps are shown in \sol{red}. Point values are given in parentheses; award partial credit as described.}
-
-\vspace{0.1in}
+{\small ECGR 4101/5101 --- Advanced Embedded Systems \quad Exam 2 --- Version \examVersion \quad \sol{\textbf{SOLUTIONS}}}\par
+\vspace{8pt}
 }
+
+% Page of explanations and grading notes printed after each version.
+\newcommand{\solAppendixPage}{%
+\newpage
+\examRunningHeader
+\noindent{\large\textbf{Explanations and Grading Notes --- Version \examVersion}}\par
+\vspace{6pt}
+\small
+\sol{\solAppendix}
+\normalsize}
 
 \pagestyle{empty}
 
 \begin{document}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION A %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ============================== VERSION A ==============================
 \renewcommand{\examVersion}{A}
-\solutionsHeader
+\graphicspath{{versionA/}}
+\input{versionA/exam2_answers}
+\input{versionA/exam2_content}
+\solAppendixPage
 
-\noindent\textbf{Part 1: USB and CAN Bus}
-
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(6 points)} CAN frame: ID 0x2B6, two data bytes 0x4C and 0xE1.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(1 point)} \sol{\textbf{(A) Bit times 20 and 46.} Bit 20 follows five consecutive 0s (bit times 15--19, the end of the ID and the RTR/IDE/r0/first DLC bits); bit 46 follows five consecutive 0s in the CRC field.}
-
-\item \textbf{(1 point)} \sol{\textbf{(C) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 20) decodes to \texttt{0010}.}
-
-\item \textbf{(2 points)} \sol{\textbf{(B) 0x2B6.} The ID field (bit times 5--15) decodes to \texttt{010 1011 0110} $=$ 0x2B6. Option (A), 0x36A, is the bit-reversal of the correct value; option (C), 0x549, is what you get if you swap every dominant (0) and recessive (1) bit; option (D), 0x15B, is what you get if you shift the field one bit early and include the SOF bit.}
-
-\item \textbf{(2 points)} \sol{\textbf{(D) 0x4C, 0xE1.} The DATA field (bit times 24--39) decodes to \texttt{0100 1100} \texttt{1110 0001} $=$ 0x4C, 0xE1 (first byte sent first, most significant bit first). Option (B) swaps the order the bytes were sent; option (A) swaps the nibbles of each byte; option (C) bit-reverses each byte.}
-
-\end{enumerate}
-
-\item \textbf{(9 points)} CAN bus concepts. 1 point each.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \sol{\textbf{(B) Differential.} The receiver looks at the voltage difference between CAN\_H and CAN\_L, so noise that couples onto both wires equally cancels out.}
-
-\item \sol{\textbf{(C) 120~$\Omega$.} A 120~$\Omega$ resistor at each end of the bus prevents signal reflections.}
-
-\item \sol{\textbf{(B) Logic 0.} A dominant bit (0) overrides a recessive bit (1) when nodes drive the bus at the same time.}
-
-\item \sol{\textbf{(C)} The identifier labels the type of message (content) rather than a device address, and it also sets the message's priority during arbitration.}
-
-\item \sol{\textbf{(C) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{011 1010 0110}, Node 2 $=$ \texttt{011 1010 0010}, Node 3 $=$ \texttt{011 1011 0001}. All three send identical bits until ID bit 7, where Node 3 sends a recessive 1 while Nodes 1 and 2 send a dominant 0, dropping Node 3; at bit 9 Node 1 sends a 1 while Node 2 sends a 0, dropping Node 1 and leaving Node 2 to transmit alone. Node 2 has the numerically lowest identifier.}
-
-\item \sol{\textbf{(D) Every receiver that received the frame without error.} They drive the ACK slot dominant.}
-
-\item \sol{\textbf{(A) 8.} A Classical CAN frame carries 0 to 8 data bytes (CAN FD allows up to 64).}
-
-\item \sol{\textbf{(A) Physical and Data Link.} Higher-layer protocols such as J1939, CANopen, and OBD-II build on top of these two layers.}
-
-\item \sol{\textbf{(A) SAE J1939.} I2C and SPI are board-level serial buses, and USB HID is a USB device class.}
-\end{enumerate}
-
-\item \textbf{(10 points)} USB packet: full-speed, DATA1, data byte 0xFC.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(B) Full-speed (12 Mbit/s).} The 51 bit times span about 4.25~\textmu s, so one bit time is about 83~ns, which is $1/12$~Mbit/s. (A low-speed bit time would be about 667~ns.)}
-
-\item \textbf{(2 points)} \sol{\textbf{(A) Bit times 28 and 44.} Bit 28 follows six consecutive 1s (the data bits in bit times 22--27); bit 44 follows six consecutive 1s in the CRC16 field.}
-
-\item \textbf{(3 points)} \sol{\textbf{(B) DATA1.} Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \texttt{1\,1\,0\,1\,0\,0\,1\,0} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,1 \rightarrow$ \texttt{1011}, which is DATA1 in the reference table. The last four bits (\texttt{0010}) are the bitwise complement of the PID, used as a check.}
-
-\item \textbf{(3 points)} \sol{\textbf{(A) 0xFC.} Bit times 20--27 decode to \texttt{0\,0\,1\,1\,1\,1\,1\,1} in the order sent (least significant bit first), so the byte is \texttt{1111 1100} $=$ 0xFC. Option (B), 0x3F, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
-\end{enumerate}
-
-\end{enumerate}
-
+% ============================== VERSION B ==============================
 \newpage
-
-\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(9 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{A}; (d) \textbf{D}; (e) \textbf{B}; (f) \textbf{C}; (g) \textbf{D}; (h) \textbf{A}; (i) \textbf{B}. 1 point each.}
-
-\sol{\textit{Explanations.} (a) A standard USB 2.0 cable carries VBUS (+5~V), the D+/D- differential data pair, and ground. (b) Full-Speed signals at 12~Mbit/s (Low-Speed is 1.5~Mbit/s and High-Speed is 480~Mbit/s). (c) A 1.5~k$\Omega$ pull-up on D+ identifies a Full-Speed device; a pull-up on D- would identify a Low-Speed device. (d) NRZI encoding as used by USB represents a 0 as a transition and a 1 as no transition. (e) After six consecutive 1s the transmitter inserts a 0 so the receiver sees a transition and can stay synchronized (CAN uses five). (f) USB is host-initiated; devices only respond, and they never start transactions themselves. (g) A new device answers at the default address 0 until the host assigns it an address from 1--127 during enumeration. (h) In an OUT transaction the host sends the token and data, and the device answers with an ACK handshake. (i) A lost ACK makes the host retransmit the same data; the DATA0/DATA1 toggle lets the receiver recognize that retransmission as a duplicate.}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Part 2: Startup Process and Bootloaders}
-
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(10 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{B}; (e) \textbf{C}. 2 points each.}
-
-\sol{\textit{Explanations.} (a) Hardware's very first action at reset is to fetch the initial value of the main stack pointer (MSP) from address 0x0000\_0000 (or the start of the vector table), before any code runs. (b) Immediately after that, hardware fetches the reset vector from the next vector table entry and begins executing the reset handler; everything else (early core setup, \texttt{.data} copy, \texttt{.bss} zero, the call to \texttt{main()}) happens later, under the reset handler's own control. (c) Skipping the \texttt{.bss} zero step leaves SRAM holding whatever was there at power-up, so variables that are supposed to start at zero may instead hold garbage. (d) Skipping the \texttt{.data} copy leaves variables with nonzero initializers holding whatever was in SRAM at power-up instead of their intended values, since their initial values exist only in flash until this step runs. (e) A Cortex-M microcontroller runs its program directly from on-chip flash; there is no operating system or hard disk that loads the program into RAM, whereas the other steps listed are real startup steps.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(8 points)} Flash 0x0800\_0000--0x080F\_FFFF; bootloader occupies the first 64 KB.
-
-\flashMapDiagram{0x0800\_0000 -- 0x0800\_FFFF}{0x0801\_0000 -- 0x080F\_FFFF}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(1 point)} \sol{\textbf{(B)}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application.}
-
-\item \textbf{(2 points)} \sol{\textbf{(A) ORIGIN = 0x08010000, LENGTH = 0xF0000.} The bootloader ends at 0x0800\_FFFF, so the application starts at the next address, 0x0801\_0000. Length $= \texttt{0x080FFFFF} - \texttt{0x08010000} + 1 = \texttt{0xF0000}$ bytes (960 KB). Option (B) ignores the bootloader entirely and spans the whole flash chip; option (C) forgets to add 1 when computing the length; option (D) starts one byte early, inside the bootloader's last byte.}
-
-\item \textbf{(1 point)} \sol{\textbf{(A)}. The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader.}
-
-\item \textbf{(2 points)} \sol{\textbf{(B)}. The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running.}
-
-\item \textbf{(2 points)} \sol{\textbf{(A)}. The application's startup code must update the vector table pointer (offset register) to the base address of the application's own vector table. It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs.}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
-
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(6 points)} \sol{(a) \textbf{A}; (b) \textbf{B}; (c) \textbf{C}; (d) \textbf{B}; (e) \textbf{C}; (f) \textbf{D}. 1 point each.}
-
-\sol{\textit{Explanations.} (a) A paused thread needs its registers (including program counter and stack pointer) saved so it can resume mid-instruction. (b) With time slicing enabled, equal-priority ready threads take turns when the time slice expires. (c) A periodic timer interrupt interrupts the looping thread and gives the scheduler a chance to switch. (d) Page-fault service time is unpredictable, so deadlines cannot be guaranteed. (e) A thread that reads from an empty queue is blocked until another thread adds an item. (f) A mutex is acquired and released by the same thread; semaphores can be released by a different thread or an interrupt handler.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(16 points)} Scheduling timelines (two parts, 8 points each).
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(8 points)} TaskH events at 50 and 120 us (15 us runs); TaskM periodic (25 us runs, 20 us gap); TaskL event at 10 us (35 us run).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \schedAxis{160}
-  \taskbar{0}{2.5}{2}{taskblue}      % TaskM 0-25
-  \taskbar{2.5}{4.5}{1}{taskgreen}   % TaskL 25-45 (20 of 35)
-  \taskbar{4.5}{5}{2}{taskblue}      % TaskM 45-50 (release 2 at 45; 5 of 25)
-  \taskbar{5}{6.5}{3}{taskorange}    % TaskH 50-65
-  \taskbar{6.5}{8.5}{2}{taskblue}    % TaskM 65-85 (final 20)
-  \taskbar{8.5}{10}{1}{taskgreen}    % TaskL 85-100 (final 15)
-  \taskbar{10}{10.5}{0}{idlegray}    % Idle 100-105
-  \taskbar{10.5}{12}{2}{taskblue}    % TaskM 105-120 (release 3; 15 of 25)
-  \taskbar{12}{13.5}{3}{taskorange}  % TaskH 120-135
-  \taskbar{13.5}{14.5}{2}{taskblue}  % TaskM 135-145 (final 10)
-  \taskbar{14.5}{16}{0}{idlegray}    % Idle 145-160
-  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{12}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{1}{lev}{TaskL\\Event!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskM 0--25; TaskL 25--45; TaskM 45--50; TaskH 50--65; TaskM 65--85; TaskL 85--100; idle 100--105; TaskM 105--120; TaskH 120--135; TaskM 135--145; idle 145--160. TaskL becomes ready at 10 but waits for TaskM; TaskM's second release (25 + 20 = 45) preempts TaskL; TaskH preempts TaskM at 50 and again at 120; TaskM's third release (85 + 20 = 105) arrives after TaskL has finished. Award 8 points in total, prorated by the number of correctly drawn segments (11 segments), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-\noindent\textbf{8.} \textit{(continued)}
-
-\begin{enumerate}[label=(\alph*), start=2, leftmargin=*, itemsep=6pt]
-\item \textbf{(8 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 45 us total); TaskB ready at 10 us (needs 35 us total).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \tsAxis{160}
-  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
-  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 5, waits for tick at 20)
-  \taskbar{4}{6}{2}{taskblue}    % TaskA 40-60 (second slice; remaining 25 -> 5)
-  \taskbar{6}{7.5}{1}{taskgreen} % TaskB 60-75 (finishes early, final 15 of its remaining 15)
-  \taskbar{7.5}{8}{2}{taskblue}  % TaskA 75-80 (final 5, finishes; no rotation needed since TaskB is done)
-  \taskbar{8}{16}{0}{idlegray}   % Idle 80-160
-  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--60; TaskB 60--75; TaskA 75--80; idle 80--160. TaskB becomes ready at 10 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40, TaskA 40--60) until a thread's \emph{remaining} work is less than a full slice: TaskB only needs 15 more us at t = 60, so it finishes early at 75 instead of using the whole slice, and TaskA (needing only 5 more us) finishes at 80 without any further rotation, since TaskB is already done. Nothing is ready from 80--160, so the processor sits idle. Award 8 points in total, prorated by the number of correctly drawn segments (6 segments), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(8 points)} \texttt{uartTask}/\texttt{processTask} share a circular queue (\texttt{queue}, \texttt{head}, \texttt{tail}, \texttt{count}); the code is unprotected.
-
-\sol{In \texttt{uartTask}: \texttt{lock(queueLock)} goes in the first blank (immediately before \texttt{if (count < QUEUE\_SIZE)}), and \texttt{unlock(queueLock)} goes in the second blank (immediately after that \texttt{if} block). In \texttt{processTask}: \texttt{lock(queueLock)} goes in the first blank (immediately before \texttt{if (count > 0)}), and \texttt{unlock(queueLock)} goes in the second blank (immediately after that \texttt{if} block, before \texttt{if (gotMsg)}). Award 2 points per correct call (lock/unlock $\times$ two tasks), placed in the correct task and the correct location. The lock must cover the whole check-and-update sequence (the test of \texttt{count} together with the changes to the array, index, and \texttt{count}), not just one statement, so that a task switch can never leave the queue half-updated, e.g.\ \texttt{count} incremented before the message is stored. The blocking \texttt{readUART()} call and the \texttt{handleMessage()} call should \emph{not} be inside the lock: holding the mutex while waiting for a message would block \texttt{processTask} from ever draining the queue, and holding it during handling needlessly delays \texttt{uartTask}. Accept a solution that includes \texttt{handleMessage()} inside the lock only for partial credit (deduct 1 point).}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Graduate Students Only (ECGR 5101)}
-
-\begin{enumerate}[start=10, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(20 points)} \sol{(a) \textbf{B}; (b) \textbf{D}; (c) \textbf{D}; (d) \textbf{A}; (e) \textbf{C}; (f) \textbf{C}; (g) \textbf{A}; (h) \textbf{B}. 2.5 points each. This page is worth 20 additional points for ECGR 5101 students only (102 total).}
-
-\sol{\textit{Explanations.} (a) Eight consecutive 1s: a 0 is stuffed after the sixth 1, so the byte takes 9 bit times (the preceding 0 means the run of 1s starts fresh). (b) The retransmission reuses the DATA0 toggle; the device sees the repeated toggle, recognizes a duplicate, discards the data, and still returns an ACK so the host can move on. (c) A program cannot replace the flash instructions it is actively executing from, so the update code lives in a separate bootloader that can rewrite the application's flash region. (d) The vector table pointer is set to the application's table, the MSP is loaded from entry 0, and then the reset handler from entry 1 is called; a hardware reset would start the bootloader again, and the jump never returns so VTOR cannot be set afterward. (e) When a function returns, its stack frame is popped and destroyed, so local variables do not keep their values between calls; a cooperative task that must remember its timing between calls keeps that state in a global variable. (f) The TCB lives in the thread's own block of SRAM and holds the saved CPU registers (PC, SP, R0--R15, etc.) while the thread is switched out, so the OS can restore them when the thread runs again. (g) The mutex holder L temporarily inherits H's priority, so it outranks M and runs until it releases the mutex. (h) A counting semaphore keeps a count of pending events, so no press is lost; a binary semaphore saturates at 1.}
-
-\end{enumerate}
-
-\newpage
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERSION B %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \renewcommand{\examVersion}{B}
-\solutionsHeader
-
-\noindent\textbf{Part 1: USB and CAN Bus}
-
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(6 points)} CAN frame: ID 0x0C9, two data bytes 0x6E and 0x81.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(1 point)} \sol{\textbf{(D) Bit times 21, 38, and 49.} Each follows five consecutive identical bits: bit 21 follows five 0s (bit times 16--20, RTR, IDE, r0, and the first DLC bit), bit 38 follows five 0s inside the DATA field, and bit 49 follows five 1s inside the CRC field.}
-
-\item \textbf{(1 point)} \sol{\textbf{(A) 2 bytes}. The DLC field (bit times 19--23, skipping the stuff bit at 21) decodes to \texttt{0010}.}
-
-\item \textbf{(2 points)} \sol{\textbf{(A) 0x0C9.} The ID field (bit times 5--15) decodes to \texttt{000 1100 1001} $=$ 0x0C9. Option (D), 0x498, is the bit-reversal of the correct value; option (B), 0x736, is what you get if you swap every dominant (0) and recessive (1) bit; option (C), 0x064, is what you get if you shift the field one bit early and include the SOF bit.}
-
-\item \textbf{(2 points)} \sol{\textbf{(B) 0x6E, 0x81.} The DATA field (bit times 24--40, which includes the stuff bit at 38) decodes to \texttt{0110 1110} \texttt{1000 0001} $=$ 0x6E, 0x81 (first byte sent first, most significant bit first). Option (A) swaps the order the bytes were sent; option (C) swaps the nibbles of each byte; option (D) bit-reverses each byte (0x81 is a palindrome, so its reversal is unchanged).}
-
-\end{enumerate}
-
-\item \textbf{(9 points)} CAN bus concepts. 1 point each.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \sol{\textbf{(D) Differential.} The receiver looks at the voltage difference between CAN\_H and CAN\_L, so noise that couples onto both wires equally cancels out.}
-
-\item \sol{\textbf{(B) 120~$\Omega$.} A 120~$\Omega$ resistor at each end of the bus prevents signal reflections.}
-
-\item \sol{\textbf{(C) Logic 0.} A dominant bit (0) overrides a recessive bit (1) when nodes drive the bus at the same time.}
-
-\item \sol{\textbf{(A)} The identifier labels the type of message (content) rather than a device address, and it also sets the message's priority during arbitration.}
-
-\item \sol{\textbf{(A) Node 2.} Converted to 11-bit binary, Node 1 $=$ \texttt{101 1101 0000}, Node 2 $=$ \texttt{101 1100 0100}, Node 3 $=$ \texttt{101 1100 1100}. At ID bit 7 Node 1 sends a recessive 1 while Nodes 2 and 3 send a dominant 0, dropping Node 1; at bit 8 Node 3 sends a 1 while Node 2 sends a 0, dropping Node 3 and leaving Node 2 to transmit alone. Node 2 has the numerically lowest identifier.}
-
-\item \sol{\textbf{(A) Every receiver that received the frame without error.} They drive the ACK slot dominant.}
-
-\item \sol{\textbf{(C) 8.} A Classical CAN frame carries 0 to 8 data bytes (CAN FD allows up to 64).}
-
-\item \sol{\textbf{(D) Physical and Data Link.} Higher-layer protocols such as J1939, CANopen, and OBD-II build on top of these two layers.}
-
-\item \sol{\textbf{(C) SAE J1939.} I2C and SPI are board-level serial buses, and USB HID is a USB device class.}
-\end{enumerate}
-
-\item \textbf{(10 points)} USB packet: low-speed, DATA0, data byte 0x3F.
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(2 points)} \sol{\textbf{(A) Low-speed (1.5 Mbit/s).} The 50 bit times span about 33~\textmu s, so one bit time is about 667~ns, which is $1/1.5$~Mbit/s. (A full-speed bit time would be about 83~ns.)}
-
-\item \textbf{(2 points)} \sol{\textbf{(C) Bit time 24 only.} It follows six consecutive 1s: the last two PID bits (bit times 18--19) and the first four data bits (bit times 20--23).}
-
-\item \textbf{(3 points)} \sol{\textbf{(C) DATA0.} Reading NRZI (no transition $=$ 1, transition $=$ 0), bit times 12--19 decode to \texttt{1\,1\,0\,0\,0\,0\,1\,1} in the order sent. The first four bits sent are the PID value, least significant bit first: $1,1,0,0 \rightarrow$ \texttt{0011}, which is DATA0 in the reference table. The last four bits (\texttt{0011}) are the bitwise complement check nibble \texttt{1100} sent least significant bit first.}
-
-\item \textbf{(3 points)} \sol{\textbf{(D) 0x3F.} Bit times 20--28 decode to \texttt{1\,1\,1\,1\,[0]\,1\,1\,0\,0}, where the bracketed 0 at bit time 24 is the stuff bit and is discarded. The data bits in the order sent are \texttt{1\,1\,1\,1\,1\,1\,0\,0} (least significant bit first), so the byte is \texttt{0011 1111} $=$ 0x3F. Option (B), 0xFC, is what you get if you read the transmitted bits most-significant-bit-first instead of least-significant-bit-first -- it is the bit-reversal of the correct byte.}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=4, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(9 points)} \sol{(a) \textbf{D}; (b) \textbf{A}; (c) \textbf{C}; (d) \textbf{A}; (e) \textbf{C}; (f) \textbf{B}; (g) \textbf{B}; (h) \textbf{D}; (i) \textbf{C}. 1 point each.}
-
-\sol{\textit{Explanations.} (a) A standard USB 2.0 cable carries VBUS (+5~V), the D+/D- differential data pair, and ground. (b) Low-Speed signals at 1.5~Mbit/s (Full-Speed is 12~Mbit/s and High-Speed is 480~Mbit/s). (c) A 1.5~k$\Omega$ pull-up on D- identifies a Low-Speed device; a pull-up on D+ would identify a Full-Speed device. (d) NRZI encoding as used by USB represents a 0 as a transition and a 1 as no transition. (e) After six consecutive 1s the transmitter inserts a 0 so the receiver sees a transition and can stay synchronized (CAN uses five). (f) The host requests data from a device by sending an IN token; OUT is used when the host sends data, ACK is a handshake, and SOF marks the start of a frame. (g) A new device answers at the default address 0 until the host assigns it an address from 1--127 during enumeration. (h) In an IN transaction the device sends the data and the host answers with an ACK handshake. (i) A lost ACK makes the sender retransmit the same data; the DATA0/DATA1 toggle lets the receiver recognize that retransmission as a duplicate.}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Part 2: Startup Process and Bootloaders}
-
-\begin{enumerate}[start=5, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(10 points)} \sol{(a) \textbf{C}; (b) \textbf{D}; (c) \textbf{C}; (d) \textbf{D}; (e) \textbf{A}. 2 points each.}
-
-\sol{\textit{Explanations.} (a) Hardware's very first action at reset is to fetch the initial value of the main stack pointer (MSP) from address 0x0000\_0000 (or the start of the vector table), before any code runs. (b) Immediately after that, hardware fetches the reset vector from the next vector table entry and begins executing the reset handler; everything else (early core setup, \texttt{.data} copy, \texttt{.bss} zero, the call to \texttt{main()}) happens later, under the reset handler's own control. (c) Skipping the \texttt{.bss} zero step leaves SRAM holding whatever was there at power-up, so variables that are supposed to start at zero may instead hold garbage. (d) Skipping the \texttt{.data} copy leaves variables with nonzero initializers holding whatever was in SRAM at power-up instead of their intended values, since their initial values exist only in flash until this step runs. (e) A Cortex-M microcontroller runs its program directly from on-chip flash; there is no operating system or hard disk that loads the program into RAM, whereas the other steps listed are real startup steps.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=6, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(8 points)} Flash 0x0800\_0000--0x0807\_FFFF; bootloader occupies the first 32 KB.
-
-\flashMapDiagram{0x0800\_0000 -- 0x0800\_7FFF}{0x0800\_8000 -- 0x0807\_FFFF}
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=4pt]
-\item \textbf{(1 point)} \sol{\textbf{(C)}. Hardware always fetches the initial stack pointer and reset vector from the fixed base address of flash, so whichever program's vector table is there runs first; that has to be the program that decides whether and when to start the application.}
-
-\item \textbf{(2 points)} \sol{\textbf{(C) ORIGIN = 0x08008000, LENGTH = 0x78000.} The bootloader ends at 0x0800\_7FFF, so the application starts at the next address, 0x0800\_8000. Length $= \texttt{0x0807FFFF} - \texttt{0x08008000} + 1 = \texttt{0x78000}$ bytes (480 KB). Option (A) ignores the bootloader entirely and spans the whole flash chip; option (B) starts one byte early, inside the bootloader's last byte; option (D) forgets to add 1 when computing the length.}
-
-\item \textbf{(1 point)} \sol{\textbf{(D)}. The application would be linked on top of the bootloader's region, so the application's code and vector table would overlap the bootloader's. Flashing the application would overwrite (or conflict with) the bootloader.}
-
-\item \textbf{(2 points)} \sol{\textbf{(C)}. The processor's vector table pointer was set at reset to the bootloader's table and nothing has changed it, so interrupts still look up their handlers in the bootloader's table even though the application's code is running.}
-
-\item \textbf{(2 points)} \sol{\textbf{(B)}. The application's startup code must update the vector table pointer (offset register) to the base address of the application's own vector table. It goes unnoticed because the jump into the application and normal code execution never use the vector table; the problem only appears the first time an interrupt fires, when the wrong handler runs.}
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Part 3: Real-Time Operating Systems and Schedulers}
-
-\begin{enumerate}[start=7, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(6 points)} \sol{(a) \textbf{B}; (b) \textbf{C}; (c) \textbf{D}; (d) \textbf{A}; (e) \textbf{B}; (f) \textbf{D}. 1 point each.}
-
-\sol{\textit{Explanations.} (a) The OS saves the CPU registers (including program counter and stack pointer) in memory dedicated to that thread so it can resume exactly where it stopped. (b) With time slicing disabled, equal-priority threads only switch when the running thread blocks, yields, or finishes. (c) The periodic timer interrupt lets the scheduler regain the processor and run a higher-priority thread even if the running thread never blocks or yields. (d) A real-time OS guarantees that operations complete within a specific time limit (a deadline). (e) A thread that adds an item to a full queue is blocked until another thread removes an item. (f) A mutex is acquired and released by the same thread; semaphores can be released by a different thread or an interrupt handler.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=8, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(16 points)} Scheduling timelines (two parts, 8 points each).
-
-\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item \textbf{(8 points)} TaskH events at 50 and 100 us (10 us runs); TaskM periodic (20 us runs, 20 us gap); TaskL event at 20 us (30 us run).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \schedAxis{160}
-  \taskbar{0}{2}{2}{taskblue}        % TaskM 0-20
-  \taskbar{2}{4}{1}{taskgreen}       % TaskL 20-40 (20 of 30)
-  \taskbar{4}{5}{2}{taskblue}        % TaskM 40-50 (release 2 at 40; 10 of 20)
-  \taskbar{5}{6}{3}{taskorange}      % TaskH 50-60
-  \taskbar{6}{7}{2}{taskblue}        % TaskM 60-70 (final 10)
-  \taskbar{7}{8}{1}{taskgreen}       % TaskL 70-80 (final 10)
-  \taskbar{8}{9}{0}{idlegray}        % Idle 80-90
-  \taskbar{9}{10}{2}{taskblue}       % TaskM 90-100 (release 3 at 90; 10 of 20)
-  \taskbar{10}{11}{3}{taskorange}    % TaskH 100-110
-  \taskbar{11}{12}{2}{taskblue}      % TaskM 110-120 (final 10)
-  \taskbar{12}{14}{0}{idlegray}      % Idle 120-140
-  \taskbar{14}{16}{2}{taskblue}      % TaskM 140-160 (release 4 at 140)
-  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{10}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{2}{lev}{TaskL\\Event!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskM 0--20; TaskL 20--40; TaskM 40--50; TaskH 50--60; TaskM 60--70; TaskL 70--80; idle 80--90; TaskM 90--100; TaskH 100--110; TaskM 110--120; idle 120--140; TaskM 140--160. TaskL becomes ready at 20, just as TaskM finishes, so it runs immediately; TaskM's second release (20 + 20 = 40) preempts TaskL; TaskH preempts TaskM at 50 and again at 100; TaskM's third release (70 + 20 = 90) and fourth release (120 + 20 = 140) each follow an idle interval. Award 8 points in total, prorated by the number of correctly drawn segments (12 segments), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\end{enumerate}
-
-\newpage
-
-\noindent\textbf{8.} \textit{(continued)}
-
-\begin{enumerate}[label=(\alph*), start=2, leftmargin=*, itemsep=6pt]
-\item \textbf{(8 points)} TaskA and TaskB, same priority, time slicing enabled (20 us slices), no preemption. TaskA ready at 0 us (needs 35 us total); TaskB ready at 10 us (needs 45 us total).
-
-\begin{center}
-\begin{tikzpicture}[x=\schedx, y=\schedy, >={Stealth[length=3mm]}]
-  \tsAxis{160}
-  \taskbar{0}{2}{2}{taskblue}    % TaskA 0-20 (first slice)
-  \taskbar{2}{4}{1}{taskgreen}   % TaskB 20-40 (first slice; joined mid-slice at 8, waits for tick at 20)
-  \taskbar{4}{5.5}{2}{taskblue}  % TaskA 40-55 (finishes early, final 15 of its remaining 15)
-  \taskbar{5.5}{8}{1}{taskgreen} % TaskB 55-80 (second slice; remaining 25 -> finishes exactly at 80, no rotation needed since TaskA is done)
-  \taskbar{8}{16}{0}{idlegray}   % Idle 80-160
-  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
-\end{tikzpicture}
-\end{center}
-
-\sol{Schedule: TaskA 0--20; TaskB 20--40; TaskA 40--55; TaskB 55--80; idle 80--160. TaskB becomes ready at 10 us but, since TaskA is already mid-slice, it has to wait for the next 20 us tick boundary (t = 20) before it gets a turn. Each full 20 us slice alternates between the two threads (TaskA 0--20, TaskB 20--40) until a thread's \emph{remaining} work is less than a full slice: TaskA only needs 15 more us at t = 40, so it finishes early at 55 instead of using the whole slice, and TaskB (needing 25 more us) then runs straight through to completion at 80 without any further rotation, since TaskA is already done. Nothing is ready from 80--160, so the processor sits idle. Award 8 points in total, prorated by the number of correctly drawn segments (5 segments), with no credit for a segment that starts or ends at the wrong time.}
-
-\end{enumerate}
-
-\newpage
-
-\begin{enumerate}[start=9, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(8 points)} \texttt{adcTask}/\texttt{averageTask} share an 8-element \texttt{samples} array; the code is unprotected.
-
-\sol{In \texttt{adcTask}: \texttt{lock(bufferLock)} goes in the first blank (immediately before the \texttt{for} loop), and \texttt{unlock(bufferLock)} goes in the second blank (immediately after the \texttt{for} loop, before the trailing \texttt{delay(10)}). In \texttt{averageTask}: \texttt{lock(bufferLock)} goes in the first blank (immediately before its \texttt{for} loop), and \texttt{unlock(bufferLock)} goes in the second blank (immediately after that \texttt{for} loop, before \texttt{printAverage(...)}). Award 2 points per correct call (lock/unlock $\times$ two tasks), placed in the correct task and the correct location. The lock must surround each task's entire \texttt{for} loop, not just a single iteration or array access, so that neither task can ever observe the array partway through being overwritten -- note that in \texttt{adcTask} this means the lock stays held across the inner \texttt{delay(10)} calls between samples as well, which is intentional: releasing the lock between samples would let \texttt{averageTask} read a partially updated array.}
-
-\end{enumerate}
-
-\newpage
-\noindent\textbf{Graduate Students Only (ECGR 5101)}
-
-\begin{enumerate}[start=10, label=\textbf{\arabic*.}, leftmargin=*, itemsep=6pt]
-
-\item \textbf{(20 points)} \sol{(a) \textbf{C}; (b) \textbf{A}; (c) \textbf{C}; (d) \textbf{C}; (e) \textbf{B}; (f) \textbf{D}; (g) \textbf{B}; (h) \textbf{A}. 2.5 points each. This page is worth 20 additional points for ECGR 5101 students only (102 total).}
-
-\sol{\textit{Explanations.} (a) Eight consecutive 1s: a 0 is stuffed after the sixth 1, so the byte takes 9 bit times (the preceding 0 means the run of 1s starts fresh). (b) The retransmission reuses the DATA0 toggle; the device sees the repeated toggle, recognizes a duplicate, discards the data, and still returns an ACK so the host can move on. (c) A program cannot replace the flash instructions it is actively executing from, so the update code lives in a separate bootloader that can rewrite the application's flash region. (d) The vector table pointer is set to the application's table, the MSP is loaded from entry 0, and then the reset handler from entry 1 is called; a hardware reset would start the bootloader again, and the jump never returns so VTOR cannot be set afterward. (e) When a function returns, its stack frame is popped and destroyed, so local variables do not keep their values between calls; a cooperative task that must remember its timing between calls keeps that state in a global variable. (f) The TCB lives in the thread's own block of SRAM and holds the saved CPU registers (PC, SP, R0--R15, etc.) while the thread is switched out, so the OS can restore them when the thread runs again. (g) The mutex holder L temporarily inherits H's priority, so it outranks M and runs until it releases the mutex. (h) A counting semaphore keeps a count of pending events, so no press is lost; a binary semaphore saturates at 1.}
-
-\end{enumerate}
-
-\end{document}
-
-\end{document}
+\graphicspath{{versionB/}}
+\input{versionB/exam2_answers}
+\input{versionB/exam2_content}
+\solAppendixPage
 
 \end{document}

@@ -2,6 +2,7 @@
 % both exam2.tex and exam2_large_print.tex so the two copies stay identical in
 % content; the wrappers only differ in page layout and figure scale.
 
+\ifdefined\solutionsMode\else
 % ======================= COVER PAGE =======================
 \input{../exam2_cover}
 
@@ -9,13 +10,14 @@
 \thispagestyle{empty}
 \mbox{}
 \newpage
+\fi
 
 % ======================= PAGE 1: HEADER + GRADE CIRCLE + CAN =======================
 \noindent
 \begin{minipage}[t]{\dimexpr\textwidth-4\gradeCircleRadius-0.9in\relax}
     {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
     \textbf{Exam 2 --- Version \examVersion}\\[8pt]
-    Name: \makebox[1.8in]{\hrulefill} \quad Date: \makebox[0.9in]{\hrulefill}
+    \examNameDate
 \end{minipage}%
 \hfill
 \gradeCircles
@@ -125,7 +127,7 @@
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
 \item \textbf{(2 points)} Based on the bit time shown in the waveform above, is this a low-speed or full-speed USB packet?
 
-\centerline{\textbf{(A) Low-speed (1.5 Mbit/s)} \hspace{0.6in} \textbf{(B) Full-speed (12 Mbit/s)}}
+\mctwo{\textbf{(A) Low-speed (1.5 Mbit/s)}}{\textbf{(B) Full-speed (12 Mbit/s)}}
 
 \item \textbf{(2 points)} Which bit time(s) contain a stuff bit?
 
@@ -238,7 +240,7 @@
 \item \textbf{(8 points)} A bootloader and the application it manages are built as two separate programs that share one flash chip. The flash chip spans addresses 0x0800\_0000 through 0x080F\_FFFF. The bootloader occupies the first 64 KB of flash, and the application's region begins immediately after the bootloader and extends to the end of flash.
 
 \vspace{-4pt}
-\flashMapDiagram{0x0800\_0000 -- 0x0800\_FFFF}{??? -- 0x080F\_FFFF}
+\flashMapDiagram{0x0800\_0000 -- 0x0800\_FFFF}{\blankanswer{0x0801\_0000} -- 0x080F\_FFFF}
 \vspace{-6pt}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
@@ -332,6 +334,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \schedAxis{160}
+  \timelineAnswer{P}
   \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
   \evstar{12}{hev}{TaskH\\Event!}{3.4}{taskorange}
   \evstar{1}{lev}{TaskL\\Event!}{1.4}{taskgreen}
@@ -352,6 +355,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 \begin{center}
 \begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \tsAxis{160}
+  \timelineAnswer{T}
   \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
@@ -382,14 +386,14 @@ int head = 0, tail = 0, count = 0;
 void uartTask(void) {
   while (1) {
     Message msg = readUART();
-
+    (*@\codeAns{lock(queueLock);}@*)
 
     if (count < QUEUE_SIZE) {
       queue[tail] = msg;
       tail = (tail + 1) % QUEUE_SIZE;
       count++;
     }
-
+    (*@\codeAns{unlock(queueLock);}@*)
 
   }
 }
@@ -398,7 +402,7 @@ void processTask(void) {
   while (1) {
     Message msg;
     int gotMsg = 0;
-
+    (*@\codeAns{lock(queueLock);}@*)
 
     if (count > 0) {
       msg = queue[head];
@@ -406,7 +410,7 @@ void processTask(void) {
       count--;
       gotMsg = 1;
     }
-
+    (*@\codeAns{unlock(queueLock);}@*)
 
     if (gotMsg)
       handleMessage(msg);
