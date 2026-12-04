@@ -1,0 +1,127 @@
+% Standard-print layout for the Final Exam. Included by versionA/final.tex and
+% versionB/final.tex, which set \documentclass and \examVersion first. The
+% question text lives in final_exam1_part.tex / final_exam1_grad.tex (Exam 1
+% material, shared by both versions) and in each version's final_content.tex
+% (Exam 2 material).
+
+\usepackage[top=0.6in, bottom=0.6in, left=0.7in, right=0.7in]{geometry}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,shapes.geometric,arrows.meta}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{needspace}
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+
+\graphicspath{{../}{./}}
+
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{0.35in}
+\setlength{\columnseprule}{0pt}
+
+% Change this value to resize the grade circles on the exam header.
+\newlength{\gradeCircleRadius}
+\setlength{\gradeCircleRadius}{0.35in}
+
+% Answer space: vertical blank space left for student work.
+\newcommand{\vs}[1]{\vspace{#1}}
+
+% Layout hooks that only the large-print copy uses: cover font/spacing, extra
+% page breaks, column breaks, and a smaller table font.
+\newcommand{\coverfont}{}
+\newcommand{\cv}[1]{\vspace{#1}}
+\newcommand{\lpbreak}{}
+\newcommand{\tabfont}{}
+\newcommand{\cbreak}{\columnbreak}
+\newenvironment{qcols}{\begin{multicols}{2}}{\end{multicols}}
+
+% Figure sizes and code font for the Exam 1 questions.
+\newcommand{\codefont}{\footnotesize}
+\newcommand{\memmapheight}{3.35in}
+\newcommand{\datapathwidth}{\linewidth}
+\newcommand{\waveformwidth}{\linewidth}
+\newcommand{\rowrule}{0.19in}
+
+% Question 20 puts the text/code and the memory map side by side.
+\newcommand{\qtwentyStart}{\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}}
+\newcommand{\qtwentyCode}{}
+\newcommand{\qtwentyMid}{\end{minipage}\hfill\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}}
+\newcommand{\qtwentyEnd}{\end{minipage}}
+
+% Question heading (Exam 1 style), kept together with the first lines of the question.
+\newcommand{\qhead}[3]{%
+\par\Needspace{1.4in}\vspace{9pt}\noindent\textbf{Question #1 (#2 point#3)}\par\vspace{3pt}}
+
+% Code shown inside a multiple-choice option: lines separated with \\.
+\newcommand{\scode}[1]{\begin{tabular}[t]{@{}l@{}}\ttfamily\codefont #1\end{tabular}}
+
+% Lays out four multiple-choice answers in a compact 2x2 grid.
+\newcommand{\mcfour}[4]{%
+\begin{center}
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+#1 & #2 \\[3pt]
+#3 & #4 \\
+\end{tabular}
+\end{center}}
+
+% The same grid with tighter spacing, used by the Exam 1 questions.
+\newcommand{\mcfourtight}[4]{%
+\par\vspace{3pt}\noindent
+\begin{tabular}{@{}p{0.47\linewidth}@{\hspace{0.04\linewidth}}p{0.47\linewidth}@{}}
+#1 & #2 \\[3pt]
+#3 & #4 \\
+\end{tabular}\par\vspace{2pt}}
+
+% Four multiple-choice answers listed vertically (long options).
+\newcommand{\mclist}[4]{%
+\begin{itemize}[leftmargin=1.6em, itemsep=3pt, topsep=3pt, label={}]
+\item #1
+\item #2
+\item #3
+\item #4
+\end{itemize}}
+
+% One row of the Question 20 memory map: address #1 (hex digits after 0x2000)
+% and contents #2.
+\newcommand{\mrow}[2]{\hline\rule{0pt}{\rowrule} #2 & 0x2000#1 \\}
+\newcommand{\memmaprows}[1]{%
+\footnotesize
+\begin{tabular}{|>{\centering\arraybackslash}p{1.2in}|>{\centering\arraybackslash}p{1.3in}|}
+\hline
+\rule{0pt}{\rowrule}\textbf{Memory} & \textbf{Address} \\
+#1
+\hline
+\end{tabular}}
+
+% Lays out two pseudocode listings side by side.
+\newcommand{\codepair}[2]{%
+\begin{center}
+\begin{minipage}[t]{0.47\linewidth}\ttfamily\small #1\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\ttfamily\small #2\end{minipage}
+\end{center}}
+
+% Shared figures (frame diagrams, flash map, scheduling timelines).
+\input{../figures}
+
+% Small running header printed at the top of every interior (post-cover) page.
+\newcommand{\examRunningHeader}{%
+\noindent
+{\small ECGR 4101/5101 --- Advanced Embedded Systems \quad Final Exam --- Version \examVersion \quad Name: \makebox[1.6in]{\hrulefill}}\par
+\vspace{8pt}
+}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\input{final_content}
+
+% Keep each version on whole sheets when printed double-sided.
+\clearpage
+\ifodd\value{page}\else
+\thispagestyle{empty}\mbox{}\clearpage
+\fi
+
+\end{document}

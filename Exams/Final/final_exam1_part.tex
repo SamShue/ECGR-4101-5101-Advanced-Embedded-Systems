@@ -1,0 +1,464 @@
+% Questions 1--23 of the Final Exam (the Exam 1 material). Shared by Versions A
+% and B; included from each version's final_content.tex.
+
+\begin{qcols}
+
+\qhead{1}{3}{s}
+A 16 KB peripheral region begins at address 0x4000 0000. What is the last valid address in the region?
+
+\mcfour{\textbf{A.} 0x4000 3FFF}{\textbf{B.} 0x4000 4000}{\textbf{C.} 0x4000 0FFF}{\textbf{D.} 0x4000 FFFF}
+
+\begin{center}
+\includegraphics[height=\memmapheight]{images/memmap.png}
+\end{center}
+
+\cbreak
+\qhead{2}{3}{s}
+For \texttt{LDR R4, [R1, \#4]}, highlight the processor components and paths used to fetch and execute the instruction. Do not highlight components that are unused.
+
+\vspace{4pt}
+\includegraphics[width=\datapathwidth]{images/datapath.png}
+
+\qhead{3}{3}{s}
+Given R4 = 12 and R5 = 5, determine the register value produced after each instruction.
+
+\vspace{6pt}
+\noindent\texttt{SUB R6, R4, R5}\hfill R6 = \makebox[0.9in]{\hrulefill}\\[10pt]
+\texttt{ADD R7, R6, \#6}\hfill R7 = \makebox[0.9in]{\hrulefill}\\[10pt]
+\texttt{SUB R8, R7, \#4}\hfill R8 = \makebox[0.9in]{\hrulefill}
+
+\end{qcols}
+
+\newpage
+\examRunningHeader
+
+\begin{qcols}
+
+\qhead{4}{2}{s}
+What is the main purpose of the \texttt{<stdint.h>} library?
+
+\mclist{\textbf{A.} To improve floating-point performance}{\textbf{B.} To provide fixed-size integer types}{\textbf{C.} To declare volatile variables}{\textbf{D.} To manage heap memory}
+
+\qhead{5}{2}{s}
+In C, what does the \texttt{sizeof()} operator return?
+
+\mclist{\textbf{A.} The current value of a variable}{\textbf{B.} The number of bytes used by a type, array, or struct}{\textbf{C.} The address of a variable in memory}{\textbf{D.} The maximum stack size}
+
+\qhead{6}{3}{s}
+Why do programmers use bit masks with shift operators (e.g., \texttt{1 << n})?
+
+\mclist{\textbf{A.} To make register access faster}{\textbf{B.} To increase RAM efficiency}{\textbf{C.} To improve readability when targeting specific bits}{\textbf{D.} To allow floating-point operations}
+
+\qhead{7}{2}{s}
+Which memory region stores program instructions?
+
+\mcfour{\textbf{A.} Heap}{\textbf{B.} Stack}{\textbf{C.} Text}{\textbf{D.} BSS}
+
+\cbreak
+\qhead{8}{3}{s}
+Which of the following struct implementations will minimize the amount of padding on a 32-bit machine?
+
+\mcfour{\textbf{A.}\ \scode{typedef struct \{\\\hspace*{1em}uint16\_t a;\\\hspace*{1em}uint32\_t b;\\\hspace*{1em}uint8\_t c;\\\hspace*{1em}uint8\_t d;\\\} myStruct\_t;}}{\textbf{B.}\ \scode{typedef struct \{\\\hspace*{1em}uint16\_t a;\\\hspace*{1em}uint8\_t b;\\\hspace*{1em}uint32\_t c;\\\hspace*{1em}uint8\_t d;\\\} myStruct\_t;}}{\textbf{C.}\ \scode{typedef struct \{\\\hspace*{1em}uint32\_t a;\\\hspace*{1em}uint16\_t b;\\\hspace*{1em}uint8\_t c;\\\hspace*{1em}uint8\_t d;\\\} myStruct\_t;}}{\textbf{D.}\ \scode{typedef struct \{\\\hspace*{1em}uint8\_t a;\\\hspace*{1em}uint32\_t b;\\\hspace*{1em}uint16\_t c;\\\hspace*{1em}uint8\_t d;\\\} myStruct\_t;}}
+
+\qhead{9}{2}{s}
+On STM32 microcontrollers, the pending register in the EXTI peripheral indicates:
+
+\mclist{\textbf{A.} Whether a peripheral clock is enabled or disabled.}{\textbf{B.} Which interrupt lines have triggered but are not yet serviced.}{\textbf{C.} Whether a GPIO pin is configured as input, output, or alternate function.}{\textbf{D.} The current priority level of active interrupts.}
+
+\end{qcols}
+
+\newpage
+\examRunningHeader
+
+\begin{qcols}
+
+\qhead{10}{2}{s}
+Inside a function, which declaration creates a variable that occupies SRAM while the function runs?
+
+\mclist{\textbf{A.} \texttt{\#define LIMIT 10}}{\textbf{B.} \texttt{enum \{ LIMIT = 10 \};}}{\textbf{C.} \texttt{const int limit = 10;}}{\textbf{D.} \texttt{10} (literal)}
+
+\qhead{11}{3}{s}
+In embedded C, the bit shift operator is often used to generate bit masks for register operations. Which of the following correctly creates a mask for bit 6 of a 32-bit register?
+
+\mclist{\textbf{A.} \texttt{uint32\_t mask = (1 << 6);}}{\textbf{B.} \texttt{uint32\_t mask = (6 << 1);}}{\textbf{C.} \texttt{uint32\_t mask = (1 >> 6);}}{\textbf{D.} \texttt{uint32\_t mask = (0x6);}}
+
+\qhead{12}{3}{s}
+An STM32 microcontroller is using a 12-bit ADC with a reference voltage of 3.3 V. If the input analog voltage is 1.65 V, what digital value will the ADC output?
+
+\mcfour{\textbf{A.} 1023}{\textbf{B.} 2047}{\textbf{C.} 2482}{\textbf{D.} 4095}
+
+\cbreak
+\noindent\textit{Use the following code segment to answer the subsequent questions:}
+
+\begin{lstlisting}
+#include <stdio.h>
+
+int global_counter = 10;
+static int static_flag = 1;
+
+int main(void) {
+    int local_value = 5;
+    static int local_static = 20;
+    char* buffer = malloc(50);
+    return 0;
+}
+\end{lstlisting}
+
+\qhead{13}{3}{s}
+Which memory location does \texttt{buffer} belong to?
+
+\mcfour{\textbf{A.} Data}{\textbf{B.} BSS}{\textbf{C.} Stack}{\textbf{D.} Heap}
+
+\qhead{14}{3}{s}
+Which memory location does \texttt{global\_counter} belong to?
+
+\mcfour{\textbf{A.} Data}{\textbf{B.} BSS}{\textbf{C.} Stack}{\textbf{D.} Heap}
+
+\qhead{15}{3}{s}
+Which memory location does \texttt{static\_flag} belong to?
+
+\mcfour{\textbf{A.} Data}{\textbf{B.} BSS}{\textbf{C.} Stack}{\textbf{D.} Heap}
+
+\end{qcols}
+
+\newpage
+\examRunningHeader
+
+\begin{qcols}
+
+\noindent\textit{Use the simplified peripheral model for the following questions.}
+
+\begin{lstlisting}
+typedef struct {
+    volatile uint32_t MODER;
+    volatile uint32_t OTYPER;
+    volatile uint32_t OSPEEDR;
+    volatile uint32_t PUPDR;
+    volatile uint32_t IDR;
+    volatile uint32_t ODR;
+} GPIO_TypeDef;
+
+#define GPIOA ((GPIO_TypeDef *)0x48000000u)
+\end{lstlisting}
+
+\qhead{16}{3}{s}
+What is the address of \texttt{GPIOA->ODR}?
+
+\mcfour{\textbf{A.} 0x48000005}{\textbf{B.} 0x48000014}{\textbf{C.} 0x48000018}{\textbf{D.} 0x48000020}
+
+\qhead{17}{3}{s}
+An STM32 microcontroller is using a 12-bit DAC with a reference voltage of 3.3 V. If the digital input value is 3072, what analog voltage will the DAC produce?
+
+\mcfour{\textbf{A.} 0.825 V}{\textbf{B.} 1.650 V}{\textbf{C.} 2.475 V}{\textbf{D.} 3.300 V}
+
+\cbreak
+\qhead{18}{3}{s}
+An STM32 timer is configured to generate an update interrupt after 15 ms. The timer receives a 16 MHz clock. Its prescaler divides the input clock by 80, producing the clock used by the timer counter. Assume the timer counts upward from 0 and an update event occurs when the counter reaches ARR and rolls over. The counter therefore counts ARR + 1 timer clock cycles between update events. What value should be stored in ARR?
+
+\mcfour{\textbf{A.} 299}{\textbf{B.} 2,999}{\textbf{C.} 3,000}{\textbf{D.} 239,999}
+
+\qhead{19}{3}{s}
+The GPIO ODR (Output Data Register) holds the output state of the port's pins. The BSRR (Bit Set/Reset Register) sets selected pins by writing 1s to its lower 16 bits and resets selected pins by writing 1s to its upper 16 bits. Unselected pins are unchanged. Why is BSRR often preferred over a read-modify-write operation on ODR when changing one or more output pins?
+
+\mclist{\textbf{A.} BSRR lets hardware set or reset selected pins in one write, avoiding a read-modify-write sequence that could overwrite another pin change made by an interrupt or other code.}{\textbf{B.} BSRR reads the current state of each pin before changing it, so it can preserve pins configured as inputs.}{\textbf{C.} ODR can change only one pin per write, while BSRR can change multiple pins at once.}{\textbf{D.} BSRR toggles each selected pin, while ODR sets pins to a specified high or low state.}
+
+\end{qcols}
+
+% ======================= QUESTION 20: STACK MEMORY MAP =======================
+\newpage
+\examRunningHeader
+
+\qhead{20}{10}{s}
+\qtwentyStart
+Fill out the memory map to the right with the contents of the stack as it would be if a breakpoint was set right before the return line in the increment function.
+
+\vspace{4pt}
+Assume this is for the STM32 ARM processor. Assume the stack begins at address 0x20007FFF. The processor is little-endian format. The stack frame should include space for the return address and previous stack pointer.
+
+\begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=4pt]
+\item The stack should be populated with data in the appropriate order (variables, parameters, prev sp, etc.)
+\item Each item in the stack should be labeled its associated address.
+\item The stack frame of each function should be indicated.
+\end{itemize}
+
+\vspace{4pt}
+\qtwentyCode
+\begin{lstlisting}
+#include <stdint.h>
+
+void replace_if_greater(uint16_t* x,
+                        uint16_t val) {
+    if(val > *x){
+        *x = val;
+    }
+    return;
+}
+
+int main(void) {
+    uint16_t a = 8;
+
+    replace_if_greater(&a, 15);
+
+    while(1) {
+        ...
+    }
+}
+\end{lstlisting}
+\qtwentyMid
+\memmaprows{%
+\mrow{7FE0}{}\mrow{7FE1}{}\mrow{7FE2}{}\mrow{7FE3}{}
+\mrow{7FE4}{}\mrow{7FE5}{}\mrow{7FE6}{}\mrow{7FE7}{}
+\mrow{7FE8}{}\mrow{7FE9}{}\mrow{7FEA}{}\mrow{7FEB}{}
+\mrow{7FEC}{}\mrow{7FED}{}\mrow{7FEE}{}\mrow{7FEF}{}
+\mrow{7FF0}{}\mrow{7FF1}{}\mrow{7FF2}{}\mrow{7FF3}{}
+\mrow{7FF4}{}\mrow{7FF5}{}\mrow{7FF6}{}\mrow{7FF7}{}
+\mrow{7FF8}{}\mrow{7FF9}{}\mrow{7FFA}{}\mrow{7FFB}{}
+\mrow{7FFC}{}\mrow{7FFD}{}\mrow{7FFE}{}\mrow{7FFF}{}}
+\qtwentyEnd
+
+% ======================= QUESTION 21: UART WAVEFORM =======================
+\newpage
+\examRunningHeader
+
+\qhead{21}{7}{s}
+The following UART waveform is captured on an oscilloscope. Two bytes are transmitted back to back. Select one answer for each question.
+
+\vspace{6pt}
+\includegraphics[width=\waveformwidth]{images/uart.png}
+
+\vspace{8pt}
+\noindent\textbf{1.} \textbf{(3 points)} What are the payload contents of the two frames? Select the correct pair.
+
+\mcfour{\textbf{A.} 0x44 and 0xAA}{\textbf{B.} 0x22 and 0x55}{\textbf{C.} 0x44 and 0x55}{\textbf{D.} 0xAA and 0x44}
+
+\vspace{6pt}
+\noindent\textbf{2.} \textbf{(2 points)} How many stop bits are shown in each frame?
+
+\mcfour{\textbf{A.} 1}{\textbf{B.} 2}{\textbf{C.} 1.5}{\textbf{D.} 3}
+
+\vspace{6pt}
+\noindent\textbf{3.} \textbf{(2 points)} Which parity configuration is shown?
+
+\mcfour{\textbf{A.} No parity}{\textbf{B.} Even parity}{\textbf{C.} Odd parity}{\textbf{D.} Mark parity}
+
+% ======================= QUESTION 22: ADC RECORDING =======================
+\lpbreak
+\qhead{22}{4}{s}
+A five-second recording is made using a microphone connected to the STM32L496 and transmitted to the PC. The file is the expected length, but playback contains only random noise. An oscilloscope connected to PA3 shows a valid microphone waveform.
+
+\vspace{4pt}
+\noindent\textbf{ASSUMPTIONS:}
+\begin{itemize}[leftmargin=1.2em, itemsep=0pt, topsep=2pt, parsep=0pt]
+\item Target: NUCLEO-L496ZG-P / STM32L496ZG
+\item Microphone signal is physically connected to PA3 / ADC1\_IN8
+\item UART communication with the PC is functioning correctly
+\item Microphone output is biased into the 0--3.3 V ADC range
+\item ADC resolution = 12 bits
+\item SYSCLK = 80 MHz
+\item TIM6 input clock = 80 MHz
+\end{itemize}
+
+\vspace{4pt}
+\noindent Which of the following best describes the source of the issue?
+
+\mclist{\textbf{A.} The ADC is sampling a different input channel than the one connected to the microphone.}{\textbf{B.} The microphone pin is configured for the wrong GPIO mode.}{\textbf{C.} The recording buffer is too small for the intended recording duration.}{\textbf{D.} The ADC resolution is too low to capture the microphone signal.}
+
+\vspace{4pt}
+\begingroup\renewcommand{\codefont}{\scriptsize}
+\begin{qcols}
+\begin{lstlisting}
+#include "main.h"
+
+#define SAMPLE_RATE_HZ        16000U
+#define RECORD_SECONDS        5U
+#define AUDIO_BUFFER_SAMPLES  (SAMPLE_RATE_HZ * RECORD_SECONDS)
+
+ADC_HandleTypeDef hadc1;
+TIM_HandleTypeDef htim6;
+
+static uint16_t audioBuffer[AUDIO_BUFFER_SAMPLES];
+static volatile uint32_t sampleIndex = 0U;
+static volatile uint8_t recordingComplete = 0U;
+
+int main(void) {
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    MX_ADC1_Init();
+    MX_TIM6_Init();
+    MX_USART2_UART_Init();
+
+    StartRecording();
+
+    while (1){
+        if (recordingComplete){
+            SendRecordingToPC();
+            recordingComplete = 0U;
+        }
+    }
+}
+
+static void MX_GPIO_Init(void) {
+    GPIO_InitTypeDef GPIO_InitStruct = {0};
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+
+    GPIO_InitStruct.Pin = GPIO_PIN_3;
+    GPIO_InitStruct.Mode = GPIO_MODE_ANALOG_ADC_CONTROL;
+    GPIO_InitStruct.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+}
+
+static void MX_ADC1_Init(void) {
+    ADC_ChannelConfTypeDef sConfig = {0};
+    hadc1.Instance = ADC1;
+    hadc1.Init.ClockPrescaler = ADC_CLOCK_ASYNC_DIV1;
+    hadc1.Init.Resolution = ADC_RESOLUTION_12B;
+    hadc1.Init.DataAlign = ADC_DATAALIGN_RIGHT;
+    hadc1.Init.ScanConvMode = ADC_SCAN_DISABLE;
+    hadc1.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
+    hadc1.Init.LowPowerAutoWait = DISABLE;
+    hadc1.Init.ContinuousConvMode = DISABLE;
+    hadc1.Init.NbrOfConversion = 1;
+    hadc1.Init.DiscontinuousConvMode = DISABLE;
+    hadc1.Init.ExternalTrigConv = ADC_SOFTWARE_START;
+    hadc1.Init.ExternalTrigConvEdge =
+        ADC_EXTERNALTRIGCONVEDGE_NONE;
+    hadc1.Init.Overrun = ADC_OVR_DATA_OVERWRITTEN;
+    hadc1.Init.OversamplingMode = DISABLE;
+
+    if (HAL_ADC_Init(&hadc1) != HAL_OK){
+        Error_Handler();
+    }
+
+    sConfig.Channel = ADC_CHANNEL_7;
+    sConfig.Rank = ADC_REGULAR_RANK_1;
+    sConfig.SamplingTime = ADC_SAMPLETIME_47CYCLES_5;
+    sConfig.SingleDiff = ADC_SINGLE_ENDED;
+    sConfig.OffsetNumber = ADC_OFFSET_NONE;
+    sConfig.Offset = 0;
+
+    if (HAL_ADC_ConfigChannel(&hadc1, &sConfig)
+            != HAL_OK) {
+        Error_Handler();
+    }
+}
+
+void HAL_TIM_PeriodElapsedCallback(
+        TIM_HandleTypeDef *htim){
+    if ((htim->Instance == TIM6) &&
+        (sampleIndex < AUDIO_BUFFER_SAMPLES)) {
+        HAL_ADC_Start(&hadc1);
+
+        if (HAL_ADC_PollForConversion(&hadc1, 1U)
+                == HAL_OK){
+            audioBuffer[sampleIndex] =
+                HAL_ADC_GetValue(&hadc1);
+            sampleIndex++;
+        }
+
+        HAL_ADC_Stop(&hadc1);
+
+        if (sampleIndex >= AUDIO_BUFFER_SAMPLES){
+            HAL_TIM_Base_Stop_IT(&htim6);
+            recordingComplete = 1U;
+        }
+    }
+}
+
+static void StartRecording(void){
+    sampleIndex = 0U;
+    recordingComplete = 0U;
+
+    if (HAL_ADCEx_Calibration_Start(&hadc1,
+            ADC_SINGLE_ENDED) != HAL_OK){
+        Error_Handler();
+    }
+
+    if (HAL_TIM_Base_Start_IT(&htim6) != HAL_OK){
+        Error_Handler();
+    }
+}
+\end{lstlisting}
+\end{qcols}
+\endgroup
+
+% ======================= QUESTION 23: EXTI PIN =======================
+\newpage
+\examRunningHeader
+
+\qhead{23}{7}{s}
+Assume this code runs on an STM32L496ZG-P. Eight normally open pushbuttons are connected between the configured GPIO inputs and ground. The internal pull-ups hold unpressed inputs high; pressing a button produces a falling edge. At the marked breakpoint, determine which port and pin correspond to the interrupt. Circle the correct answer.
+
+\vspace{4pt}
+\mcfour{\textbf{A.} GPIOC pin 6}{\textbf{B.} GPIOA pin 13}{\textbf{C.} GPIOB pin 6}{\textbf{D.} GPIOA pin 5}
+\vspace{-2pt}
+\mcfour{\textbf{E.} GPIOB pin 9}{\textbf{F.} GPIOC pin 13}{\textbf{G.} GPIOC pin 5}{\textbf{H.} GPIOA pin 9}
+
+\vspace{4pt}
+\begingroup\renewcommand{\codefont}{\scriptsize}
+\begin{lstlisting}
+#include "stm32l4xx.h"
+volatile uint32_t event_count = 0;
+
+static void input_pullup(GPIO_TypeDef *port, uint32_t pin) {
+    port->MODER &= ~(3u << (2u * pin));
+    port->PUPDR = (port->PUPDR & ~(3u << (2u * pin)))
+                 | (1u << (2u * pin));
+}
+
+void configure_inputs_and_interrupts(void) {
+    const uint32_t lines = (1u << 5) | (1u << 6) | (1u << 9) | (1u << 13);
+    RCC->AHB2ENR |= RCC_AHB2ENR_GPIOAEN | RCC_AHB2ENR_GPIOBEN | RCC_AHB2ENR_GPIOCEN;
+    RCC->APB2ENR |= RCC_APB2ENR_SYSCFGEN;
+    input_pullup(GPIOC, 5); input_pullup(GPIOA, 5);
+    input_pullup(GPIOB, 6); input_pullup(GPIOC, 6);
+    input_pullup(GPIOA, 9); input_pullup(GPIOB, 9);
+    input_pullup(GPIOC, 13); input_pullup(GPIOA, 13);
+
+    SYSCFG->EXTICR[1] = (2u << 4) | (1u << 8); // EXTICR[1] = EXTICR2 Register
+    SYSCFG->EXTICR[2] = (1u << 4);             // EXTICR[2] = EXTICR3 Register
+    SYSCFG->EXTICR[3] = (2u << 4);             // EXTICR[3] = EXTICR4 Register
+    EXTI->IMR1 |= lines;   // unmask
+    EXTI->RTSR1 &= ~lines;
+    EXTI->FTSR1 |= lines;  // falling edge
+    EXTI->PR1    = lines;  // write 1 to clear stale flags
+    NVIC_ClearPendingIRQ(EXTI9_5_IRQn);
+    NVIC_ClearPendingIRQ(EXTI15_10_IRQn);
+    NVIC_SetPriority(EXTI9_5_IRQn, 2);
+    NVIC_SetPriority(EXTI15_10_IRQn, 3);
+    NVIC_EnableIRQ(EXTI9_5_IRQn);
+    NVIC_EnableIRQ(EXTI15_10_IRQn);
+}
+
+void EXTI9_5_IRQHandler(void) {
+    const uint32_t pending = EXTI->PR1 & EXTI->IMR1;
+    if (pending & (1u << 5)) {
+        ++event_count; EXTI->PR1 = (1u << 5);
+    }
+    if (pending & (1u << 6)) {
+        ++event_count;
+        EXTI->PR1 = (1u << 6);
+    }
+    if (pending & (1u << 9)) {
+        ++event_count;   // BREAKPOINT
+    }
+}
+
+void EXTI15_10_IRQHandler(void) {
+    const uint32_t pending = EXTI->PR1 & EXTI->IMR1;
+    if (pending & (1u << 13)) {
+        ++event_count; EXTI->PR1 = (1u << 13);
+    }
+}
+\end{lstlisting}
+\endgroup
+
+% Reference pages: SYSCFG_EXTICR2--4 register descriptions from the STM32L4 reference manual.
+\newpage
+\examRunningHeader
+\noindent\textit{Reference for Question 23: SYSCFG external interrupt configuration registers 2--4.}
+
+\vspace{4pt}
+\begin{center}
+\includegraphics[width=\linewidth, height=8.6in, keepaspectratio]{images/exticr_reference.png}
+\end{center}

@@ -1,0 +1,517 @@
+% Version B body of the Final Exam: cover page through the last question.
+% Questions 1--23 and 33--34 come from Exam 1 (shared by both versions);
+% Questions 24--32 and 35 come from Exam 2, Version B.
+
+% ======================= COVER PAGE =======================
+\ifdefined\solutionsMode\else
+\input{../final_cover}
+
+% ======================= BLANK PAGE (keeps cover page on its own sheet when printing double-sided) =======================
+\thispagestyle{empty}
+\mbox{}
+\newpage
+\fi
+
+% ======================= PAGE 1: HEADER + GRADE CIRCLES + EXAM 1 MATERIAL =======================
+\noindent
+\begin{minipage}[t]{\dimexpr\textwidth-4\gradeCircleRadius-0.9in\relax}
+    {\large\textbf{ECGR 4101/5101 --- Advanced Embedded Systems}}\par
+    \textbf{Final Exam --- Version \examVersion}\\[8pt]
+    \examNameDate
+\end{minipage}%
+\hfill
+\gradeCircles
+
+\vspace{0.1in}
+\noindent\textbf{Part 1: Computer Architecture, Programming Embedded Systems, and Peripherals}
+\vspace{2pt}
+
+% Exam 1 questions use the tighter multiple-choice spacing of their two-column layout.
+\begingroup\let\mcfour\mcfourtight
+\input{../final_exam1_part}
+\endgroup
+
+% ======================= EXAM 2 MATERIAL (QUESTIONS 24--32) =======================
+\newpage
+\examRunningHeader
+
+\noindent\textbf{Part 2: USB and CAN Bus}
+
+\begin{enumerate}[start=24, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(6 points)} The figure below is a capture of the CAN\_H and CAN\_L lines during a single standard-frame CAN data frame.
+
+\begin{center}
+\includegraphics[width=\linewidth]{can_waveform.png}
+\end{center}
+\vspace{-6pt}
+\canFrameDiagram
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(1 point)} Which bit time(s) contain a stuff bit?
+
+\mcfour{\textbf{(A)} Bit times 22, 39, and 50}{\textbf{(B)} No stuff bits in this frame}{\textbf{(C)} Bit times 21 and 49 only}{\textbf{(D)} Bit times 21, 38, and 49}
+
+\item \textbf{(1 point)} How many data bytes does this frame carry?
+
+\mcfour{\textbf{(A)} 2 bytes}{\textbf{(B)} 8 bytes}{\textbf{(C)} 1 byte}{\textbf{(D)} 4 bytes}
+
+\item \textbf{(2 points)} Decoding the 11-bit identifier carried by this frame, what is its value in hex?
+
+\mcfour{\textbf{(A)} 0x0C9}{\textbf{(B)} 0x736}{\textbf{(C)} 0x064}{\textbf{(D)} 0x498}
+
+\lpbreak
+\item \textbf{(2 points)} Decoding the data field, what are the data byte(s) carried by this frame, in the order they were sent, in hex?
+
+\mcfour{\textbf{(A)} 0x81, 0x6E}{\textbf{(B)} 0x6E, 0x81}{\textbf{(C)} 0xE6, 0x18}{\textbf{(D)} 0x76, 0x81}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 2: CAN BUS CONCEPTS =======================
+\examRunningHeader
+
+\begin{enumerate}[start=25, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item What type of signaling does a CAN bus use on its two wires, CAN\_H and CAN\_L?
+
+\mcfour{\textbf{(A)} Clocked, with one wire carrying a clock and the other carrying data}{\textbf{(B)} Single-ended, with each wire measured against ground}{\textbf{(C)} Current-loop, using a 4--20~mA signal}{\textbf{(D)} Differential, using the voltage difference between the two wires}
+
+\item What value of termination resistor is placed at each end of a high-speed CAN bus?
+
+\mcfour{\textbf{(A)} 12~$\Omega$}{\textbf{(B)} 120~$\Omega$}{\textbf{(C)} 1~k$\Omega$}{\textbf{(D)} 10~k$\Omega$}
+
+\item Which bit value is dominant on a CAN bus?
+
+\mcfour{\textbf{(A)} Neither; both values are equal}{\textbf{(B)} Whichever value was sent last}{\textbf{(C)} Logic 0}{\textbf{(D)} Logic 1}
+
+\item What does a CAN identifier represent?
+
+\mcfour{\textbf{(A)} The type of message being sent, which also sets its priority}{\textbf{(B)} The baud rate of the bus}{\textbf{(C)} The address of the node that should receive the message}{\textbf{(D)} The serial number of the node that sent the message}
+
+\item Three nodes begin transmitting at the same moment, each sending a standard frame with a different 11-bit identifier: Node 1 sends 0x5D0, Node 2 sends 0x5C4, and Node 3 sends 0x5CC. Whose frame ends up on the bus?
+
+\mcfour{\textbf{(A)} Node 2}{\textbf{(B)} All three, since CAN interleaves bits from multiple transmitters}{\textbf{(C)} Node 1}{\textbf{(D)} Node 3}
+
+\item Which nodes drive the bus dominant in the ACK slot of a CAN data frame?
+
+\mcfour{\textbf{(A)} Every receiver that received the frame without error}{\textbf{(B)} Only the transmitter}{\textbf{(C)} No node; the slot is always recessive}{\textbf{(D)} Only the node with the lowest identifier}
+
+\item What is the maximum number of data bytes in a Classical CAN frame?
+
+\mcfour{\textbf{(A)} 2048}{\textbf{(B)} 64}{\textbf{(C)} 8}{\textbf{(D)} 16}
+
+\item Which layers of the OSI model does CAN itself define?
+
+\mcfour{\textbf{(A)} All seven layers}{\textbf{(B)} Session and Presentation}{\textbf{(C)} Network and Transport}{\textbf{(D)} Physical and Data Link}
+
+\item Which higher-layer protocol, built on top of CAN, is used in heavy-duty vehicles such as trucks?
+
+\mcfour{\textbf{(A)} SPI}{\textbf{(B)} USB HID}{\textbf{(C)} SAE J1939}{\textbf{(D)} I2C}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 3: USB =======================
+\examRunningHeader
+
+\begin{enumerate}[start=26, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(10 points)} The figure below is a capture of the D+ and D- lines during a single USB data packet. The numbers along the top count the bit times, and each dotted line marks the boundary between two bit times.
+
+\begin{center}
+\includegraphics[width=\linewidth]{usb_waveform.png}
+\end{center}
+\vspace{-6pt}
+\usbFrameDiagram
+\vspace{-8pt}
+\usbPidTable
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(2 points)} Based on the bit time shown in the waveform above, is this a low-speed or full-speed USB packet?
+
+\mctwo{\textbf{(A) Low-speed (1.5 Mbit/s)}}{\textbf{(B) Full-speed (12 Mbit/s)}}
+
+\item \textbf{(2 points)} Which bit time(s) contain a stuff bit?
+
+\mcfour{\textbf{(A)} Bit times 20 and 25}{\textbf{(B)} No stuff bits in this packet}{\textbf{(C)} Bit time 24 only}{\textbf{(D)} Bit times 12 and 19}
+
+\item \textbf{(3 points)} Reading bit times 12--19 with NRZI decoding and checking the PID reference table above, what packet type does the PID field represent?
+
+\mcfour{\textbf{(A)} ACK}{\textbf{(B)} OUT}{\textbf{(C)} DATA0}{\textbf{(D)} DATA1}
+
+\item \textbf{(3 points)} Decoding the data field with NRZI, what is the value of the data byte carried by this packet, in hex?
+
+\mcfour{\textbf{(A)} 0x0F}{\textbf{(B)} 0xFC}{\textbf{(C)} 0xF3}{\textbf{(D)} 0x3F}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 4: USB CONCEPTS =======================
+\examRunningHeader
+
+\begin{enumerate}[start=27, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
+
+\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item Which four conductors are found in a standard USB 2.0 cable?
+
+\mcfour{\textbf{(A)} 3V3, SDA, SCL, and GND}{\textbf{(B)} VCC, TX, RX, and GND}{\textbf{(C)} VBUS, CLK, DATA, and GND}{\textbf{(D)} VBUS, D+, D-, and GND}
+
+\item What is the signaling rate of a Low-Speed USB device?
+
+\mcfour{\textbf{(A)} 1.5~Mbit/s}{\textbf{(B)} 12~Mbit/s}{\textbf{(C)} 480~Mbit/s}{\textbf{(D)} 5~Gbit/s}
+
+\item A device signals that it is Low-Speed by placing a 1.5~k$\Omega$ pull-up resistor on which line?
+
+\mcfour{\textbf{(A)} D+}{\textbf{(B)} VBUS}{\textbf{(C)} D-}{\textbf{(D)} GND}
+
+\item In USB's NRZI encoding, what does a transition on the data lines represent?
+
+\mcfour{\textbf{(A)} Logic 0}{\textbf{(B)} Logic 1}{\textbf{(C)} A stuff bit}{\textbf{(D)} The end of the packet}
+
+\item After how many consecutive 1s does a USB transmitter insert a stuff bit?
+
+\mcfour{\textbf{(A)} 5}{\textbf{(B)} 7}{\textbf{(C)} 6}{\textbf{(D)} 8}
+
+\item Which packet does a USB host send to request data from a device?
+
+\mcfour{\textbf{(A)} OUT}{\textbf{(B)} IN}{\textbf{(C)} ACK}{\textbf{(D)} SOF}
+
+\item What address does a newly attached USB device respond to until the host assigns it a new one?
+
+\mcfour{\textbf{(A)} 127}{\textbf{(B)} 0}{\textbf{(C)} 1}{\textbf{(D)} 255}
+
+\item In an IN transaction, which packet does the host send back to the device after correctly receiving the data packet?
+
+\mcfour{\textbf{(A)} STALL}{\textbf{(B)} NAK}{\textbf{(C)} SETUP}{\textbf{(D)} ACK}
+
+\item What is the purpose of alternating between DATA0 and DATA1 packets?
+
+\mcfour{\textbf{(A)} Distinguishing host data from device data}{\textbf{(B)} Doubling the data rate of the bus}{\textbf{(C)} Detecting a duplicate packet when an ACK was lost}{\textbf{(D)} Selecting between two endpoints on the device}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 5: STARTUP PROCESS =======================
+\examRunningHeader
+
+\noindent\textbf{Part 3: Startup Process and Bootloaders}
+
+\begin{enumerate}[start=28, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(10 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item Before a single instruction of program code executes, what is the first action a Cortex-M microcontroller takes after reset?
+
+\mcfour{\textbf{(A)} It zeroes the \texttt{.bss} section}{\textbf{(B)} It copies the \texttt{.data} section from flash into SRAM}{\textbf{(C)} It loads the initial value of the main stack pointer (MSP) from the base of the vector table}{\textbf{(D)} It begins executing the reset handler}
+
+\lpbreak
+\item Immediately after that first step, what does the microcontroller do next, before any startup code has run?
+
+\mcfour{\textbf{(A)} It copies the \texttt{.data} section from flash into SRAM}{\textbf{(B)} It zeroes the \texttt{.bss} section}{\textbf{(C)} It calls \texttt{main()}}{\textbf{(D)} It loads the reset vector from the vector table and begins executing the reset handler}
+
+\item A startup routine is modified to skip the step that zeroes \texttt{.bss}, but every other step still runs normally. What is the most likely result?
+
+\mcfour{\textbf{(A)} \texttt{main()} will never be called}{\textbf{(B)} Variables with nonzero initializers (like \texttt{int x = 5;}) will be corrupted, while zero-initialized variables are unaffected}{\textbf{(C)} Uninitialized global and static variables that are supposed to start at zero may instead contain leftover (garbage) values from power-up}{\textbf{(D)} The processor will refuse to leave reset until \texttt{.bss} is zeroed}
+
+\lpbreak
+\item A startup routine is modified to skip the step that copies \texttt{.data} from flash into SRAM, but every other step still runs normally. What is the most likely result?
+
+\mcfour{\textbf{(A)} The reset handler will never run}{\textbf{(B)} The stack pointer will be loaded from the wrong address}{\textbf{(C)} Zero-initialized global variables will not be zeroed}{\textbf{(D)} Global variables with nonzero initializers (like \texttt{int x = 5;}) will not hold their intended initial values; SRAM will contain whatever was there at power-up instead}
+
+\item Which of the following is \textbf{NOT} part of the startup process of a Cortex-M microcontroller?
+
+\mcfour{\textbf{(A)} The operating system loads the program from a hard disk into RAM}{\textbf{(B)} The reset vector is loaded and the reset handler begins executing}{\textbf{(C)} The \texttt{.data} section is copied from flash into SRAM}{\textbf{(D)} Early core and device setup, such as configuring the clock tree, runs}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 4: BOOTLOADER =======================
+\examRunningHeader
+
+\begin{enumerate}[start=29, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(8 points)} A bootloader and the application it manages are built as two separate programs that share one flash chip. The flash chip spans addresses 0x0800\_0000 through 0x0807\_FFFF. The bootloader occupies the first 32 KB of flash, and the application's region begins immediately after the bootloader and extends to the end of flash.
+
+\vspace{-4pt}
+\flashMapDiagram{0x0800\_0000 -- 0x0800\_7FFF}{\blankanswer{0x0800\_8000} -- 0x0807\_FFFF}
+\vspace{-6pt}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item \textbf{(1 point)} One of the two programs must be placed at the base address of flash (0x0800\_0000). Which one, and why?
+
+\mcfour{\textbf{(A)} Either, since the linker script can place the vector table anywhere}{\textbf{(B)} The application, because it is larger and needs more space}{\textbf{(C)} The bootloader, because the processor fetches its initial stack pointer and reset vector from the base of flash}{\textbf{(D)} Neither; the base address is reserved for the vector table}
+
+\lpbreak
+\item \textbf{(2 points)} Which pair of \texttt{ORIGIN} and \texttt{LENGTH} values correctly describes the application's flash region in its linker script?
+
+\mcfour{\textbf{(A)} \texttt{ORIGIN = 0x08000000}\newline\texttt{LENGTH = 0x80000}}{\textbf{(B)} \texttt{ORIGIN = 0x0800FFFF}\newline\texttt{LENGTH = 0x78001}}{\textbf{(C)} \texttt{ORIGIN = 0x08008000}\newline\texttt{LENGTH = 0x78000}}{\textbf{(D)} \texttt{ORIGIN = 0x08008000}\newline\texttt{LENGTH = 0x77FFF}}
+
+\item \textbf{(1 point)} Suppose the application's linker script mistakenly used \texttt{ORIGIN = 0x08000000}. What problem would this cause?
+
+\mcfour{\textbf{(A)} The application would not fit in flash at all}{\textbf{(B)} The application would run from SRAM instead of flash}{\textbf{(C)} The linker would automatically shift \texttt{ORIGIN} to the correct value}{\textbf{(D)} The application would be linked on top of the bootloader's flash region, so the two would overlap}
+
+\lpbreak
+\item \textbf{(2 points)} The bootloader jumps to the application's reset handler but never changes the processor's vector table pointer. When an interrupt fires next, whose interrupt handler runs, and why?
+
+\mcfour{\textbf{(A)} The application's, because interrupts use the most recent program's table}{\textbf{(B)} Neither; the processor halts}{\textbf{(C)} The bootloader's, because the vector table pointer still points to the bootloader's table}{\textbf{(D)} The application's, because the jump updates the vector table pointer}
+
+\item \textbf{(2 points)} What step must the application's startup code perform to fix this, and why might leaving it out go unnoticed until late in development?
+
+\mcfour{\textbf{(A)} Call the bootloader's reset handler again; skipping this reloads the stack pointer wrongly}{\textbf{(B)} Update the vector table pointer (VTOR) to the application's own table; the bug stays hidden until the first interrupt fires}{\textbf{(C)} Erase the entire flash chip; skipping this prevents compilation}{\textbf{(D)} Re-flash the bootloader after each update; skipping this causes a linker error}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 5: RTOS CONCEPTS =======================
+\examRunningHeader
+
+\noindent\textbf{Part 4: Real-Time Operating Systems and Schedulers}
+
+\begin{enumerate}[start=30, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(6 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item When the OS stops running one thread and starts running another, what must it do with the first thread's execution state so that the thread can resume later?
+
+\mcfour{\textbf{(A)} Discard it; the thread restarts from its first instruction the next time it runs}{\textbf{(B)} Save the CPU register values, including the program counter and stack pointer, in memory dedicated to that thread}{\textbf{(C)} Copy it into the registers of the next thread}{\textbf{(D)} Nothing, because the processor keeps a separate set of registers for every thread}
+
+\item Two threads of equal priority are both ready, and time slicing is \textbf{disabled}. When can the processor switch from the running thread to the other?
+
+\mcfour{\textbf{(A)} After a fixed time slice elapses}{\textbf{(B)} Never; the thread that was created first runs forever}{\textbf{(C)} When the running thread blocks, yields, or finishes}{\textbf{(D)} Only when the microcontroller is reset}
+
+\lpbreak
+\item Why does a preemptive scheduler need a periodic timer interrupt?
+
+\mcfour{\textbf{(A)} To count how many threads exist}{\textbf{(B)} To flush the instruction cache}{\textbf{(C)} To reclaim the memory of finished threads}{\textbf{(D)} So the scheduler can regain the processor and run a higher-priority thread, even if the running thread never blocks or yields}
+
+\item What specifically distinguishes a real-time operating system from a general-purpose operating system?
+
+\mcfour{\textbf{(A)} A real-time OS guarantees that certain operations complete within a specific time limit; a general-purpose OS has no such guarantee}{\textbf{(B)} A real-time OS always executes instructions faster}{\textbf{(C)} A real-time OS can only run one task at a time}{\textbf{(D)} A real-time OS can only run on desktop processors}
+
+\lpbreak
+\item A thread tries to add an item to a message queue that is currently full. What does the RTOS do?
+
+\mcfour{\textbf{(A)} Silently overwrites the oldest item in the queue}{\textbf{(B)} Blocks the thread until another thread removes an item}{\textbf{(C)} Deletes an item from the queue to make room}{\textbf{(D)} Restarts the RTOS}
+
+\item Which statement correctly compares mutexes and semaphores?
+
+\mcfour{\textbf{(A)} A mutex may be released by any thread; a semaphore must be released by the thread that acquired it}{\textbf{(B)} Neither one involves any notion of which thread releases it}{\textbf{(C)} Mutexes can only be used inside interrupt handlers}{\textbf{(D)} A mutex is released by the same thread that acquired it; a semaphore may be released by a different thread or by an interrupt handler}
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 6: SCHEDULING TIMELINE + TIME SLICING =======================
+\examRunningHeader
+
+\begin{enumerate}[start=31, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(16 points)} \textit{Complete the scheduling timeline in each part below. Each part is worth 8 points.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=8pt]
+\item \textbf{(8 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskH}: event-driven. Each time its event occurs, it runs for 10~us. Its events occur at \tm{50} and \tm{100}.
+  \item \textbf{TaskM}: periodic. Each time it runs it takes 20~us to finish, and it becomes ready again 20~us after the completion of its \emph{previous} run. It starts at \tm{0}.
+  \item \textbf{TaskL}: event-driven. Its event occurs once, at \tm{20}, and the run it triggers takes 30~us to finish.
+\end{itemize}
+
+\lpbreak
+Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. The events for TaskH and TaskL are marked.
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
+  \schedAxis{160}
+  \timelineAnswer{P}
+  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{10}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{2}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\lpbreak
+\item \textbf{(8 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 20~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
+
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
+  \item \textbf{TaskA}: continuous task. It becomes ready at \tm{0} and needs 35~us of processor time in total to finish.
+  \item \textbf{TaskB}: continuous task, the \emph{same} priority as TaskA. It becomes ready at \tm{10} and needs 45~us of processor time in total to finish.
+\end{itemize}
+
+\lpbreak
+Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or the idle thread) has the processor at every point in time. TaskB's arrival is marked.
+
+\begin{center}
+\begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
+  \tsAxis{160}
+  \timelineAnswer{T}
+  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+\end{tikzpicture}
+\end{center}
+
+\end{enumerate}
+
+\end{enumerate}
+
+\newpage
+
+% ======================= PAGE 7: MUTEXES =======================
+\examRunningHeader
+
+\begin{enumerate}[start=32, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(8 points)} Two threads share an array of eight ADC samples, \texttt{samples}. \texttt{adcTask} continually overwrites every element of the array with a freshly read sample, and \texttt{averageTask} continually reads through the array to compute and print its average. The RTOS may switch between the two threads at any moment. The code below does not yet protect the shared array; \texttt{bufferLock} is a mutex that is available to both threads. \textbf{Your task:} using the blank space left in the code, add the correct \texttt{lock} and \texttt{unlock} calls on \texttt{bufferLock} so that the program is correct.
+
+\noindent
+\begin{minipage}[t]{0.58\linewidth}
+\renewcommand{\codefont}{\small}
+\begin{lstlisting}
+Mutex bufferLock;
+bufferLock = createMutex();
+
+#define BUFFER_SIZE 8
+uint16_t samples[BUFFER_SIZE];
+
+void adcTask(void) {
+  while (1) {
+    (*@\codeAns{lock(bufferLock);}@*)
+
+    for (int i = 0; i < BUFFER_SIZE; i++) {
+      samples[i] = readADC();
+      if (i + 1 < BUFFER_SIZE)
+        delay(10);
+    }
+    (*@\codeAns{unlock(bufferLock);}@*)
+
+    delay(10);
+  }
+}
+
+void averageTask(void) {
+  while (1) {
+    uint32_t sum = 0;
+    (*@\codeAns{lock(bufferLock);}@*)
+
+    for (int i = 0; i < BUFFER_SIZE; i++)
+      sum += samples[i];
+    (*@\codeAns{unlock(bufferLock);}@*)
+
+    printAverage((float)sum / BUFFER_SIZE);
+    delay(50);
+  }
+}
+
+int main(void) {
+  createThread(adcTask);
+  createThread(averageTask);
+  startScheduler();
+}
+\end{lstlisting}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.39\linewidth}
+\fbox{\parbox[t]{0.92\linewidth}{\footnotesize
+\textbf{Mutex Locking and Unlocking}\\[4pt]
+A mutex provides two operations:
+\begin{itemize}[leftmargin=1em, itemsep=2pt, topsep=2pt]
+\item \texttt{lock(mutex)} --- Attempts to lock the mutex.
+  \begin{itemize}[leftmargin=1em, itemsep=1pt, topsep=1pt]
+  \item If the mutex is free, the calling thread takes ownership and continues.
+  \item If the mutex is already locked, the calling thread is placed into the \textit{Blocked} state until the mutex becomes available.
+  \end{itemize}
+\item \texttt{unlock(mutex)} --- Unlocks the mutex.
+  \begin{itemize}[leftmargin=1em, itemsep=1pt, topsep=1pt]
+  \item This returns ownership so another waiting thread can acquire it.
+  \item A mutex must only be unlocked by the thread that locked it---doing otherwise causes undefined behavior.
+  \end{itemize}
+\end{itemize}
+To protect a shared resource:\\[4pt]
+\texttt{lock(myMutex);}\\
+\texttt{// critical section}\\
+\texttt{unlock(myMutex);}
+}}
+\end{minipage}
+
+\end{enumerate}
+
+% ======================= GRADUATE STUDENTS ONLY (QUESTIONS 33--35) =======================
+\newpage
+\examRunningHeader
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\textbf{Graduate Students Only (ECGR 5101)} \\ \small ECGR 4101 students do not complete this page.}}
+
+\vspace{4pt}
+\begingroup\let\mcfour\mcfourtight
+\input{../final_exam1_grad}
+\endgroup
+
+\newpage
+
+% ======================= QUESTION 35 (GRADUATE STUDENTS ONLY, FROM EXAM 2) =======================
+\examRunningHeader
+
+
+\vspace{6pt}
+\ifdefined\largePrintExam\else\small\fi
+\begin{enumerate}[start=35, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
+
+\item \textbf{(20 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2.5 points.}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
+\item A full-speed device transmits the data byte 0xFF, and the last bit sent before this byte was a 0. How many bit times does this byte occupy on the wire?
+
+\mcfour{\textbf{(A)} 8}{\textbf{(B)} 16}{\textbf{(C)} 9}{\textbf{(D)} 10}
+
+\item In an OUT transaction, the device correctly receives a DATA0 packet and returns an ACK, but the ACK is corrupted in transit. The host retransmits. What happens next?
+
+\mcfour{\textbf{(A)} The host sends DATA0, and the device discards the duplicate data but returns an ACK}{\textbf{(B)} The host sends DATA1, and the device discards the data as a duplicate}{\textbf{(C)} The host sends DATA0, and the device stores the data a second time}{\textbf{(D)} The host sends DATA1, and the device stores the data a second time}
+
+\item Why is firmware-update code placed in a bootloader, which is a separate program, rather than having the application overwrite itself?
+
+\mcfour{\textbf{(A)} The bootloader is required to zero the \texttt{.bss} section for the application}{\textbf{(B)} Flash memory can only be written by an external debugger}{\textbf{(C)} A program cannot replace the flash instructions it is actively executing from}{\textbf{(D)} An application is not permitted to use communication peripherals such as UART or USB}
+
+\item In what order must a bootloader perform these operations to hand control to an application correctly?
+
+\mcfour{\textbf{(A)} Trigger a hardware reset so the processor boots straight into the application}{\textbf{(B)} Branch to the application's reset handler, then set VTOR, then load the MSP}{\textbf{(C)} Set VTOR, load the application's MSP, then branch to the application's reset handler}{\textbf{(D)} Load the MSP, branch to the reset handler, then set VTOR}
+
+\item A cooperative task returns to the scheduler each time it runs, and it keeps its timing information in a global variable. Why not a local variable?
+
+\mcfour{\textbf{(A)} The compiler forbids local variables inside tasks}{\textbf{(B)} A function's stack frame is destroyed each time it returns, so its local variables lose their values between calls}{\textbf{(C)} Global variables execute faster than local variables}{\textbf{(D)} Local variables cannot hold integer values}
+
+\item Which of the following describes a thread's thread control block (TCB)?
+
+\mcfour{\textbf{(A)} A region of flash that holds the thread's compiled code}{\textbf{(B)} A hardware register that selects which thread is running}{\textbf{(C)} A table of interrupt handler addresses for the thread}{\textbf{(D)} A block of the thread's memory where its CPU registers are saved during a context switch}
+
+\item Thread L holds a mutex. Thread H, the highest-priority thread, then blocks waiting for that mutex, and thread M, a medium-priority thread, becomes ready. With priority inheritance, which thread runs?
+
+\mcfour{\textbf{(A)} M, because it outranks L}{\textbf{(B)} L, running at H's priority}{\textbf{(C)} None; the idle thread runs until the mutex is released}{\textbf{(D)} H, since it is the highest-priority thread}
+
+\item A button ISR signals a thread, and presses can arrive in bursts faster than the thread handles them. Every press must eventually be handled. Which primitive is best suited?
+
+\mcfour{\textbf{(A)} A counting semaphore}{\textbf{(B)} A binary semaphore}{\textbf{(C)} A mutex}{\textbf{(D)} A critical section around the handler}
+\end{enumerate}
+
+\end{enumerate}
+
