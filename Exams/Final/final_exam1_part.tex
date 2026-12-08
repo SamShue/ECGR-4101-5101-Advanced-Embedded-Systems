@@ -14,18 +14,25 @@ A 16 KB peripheral region begins at address 0x4000 0000. What is the last valid 
 
 \cbreak
 \qhead{2}{3}{s}
-For \texttt{LDR R4, [R1, \#4]}, highlight the processor components and paths used to fetch and execute the instruction. Do not highlight components that are unused.
+Which of the following datapath components is unused when fetching and executing \texttt{LDR R4, [R1, \#4]}?
+
+\mcfour{\textbf{A.} Instruction memory}{\textbf{B.} PC increment adder}{\textbf{C.} Branch target adder}{\textbf{D.} Main ALU}
 
 \vspace{4pt}
 \includegraphics[width=\datapathwidth]{images/datapath.png}
 
 \qhead{3}{3}{s}
-Given R4 = 12 and R5 = 5, determine the register value produced after each instruction.
+Given R4 = 12 and R5 = 5, what are the values of R6, R7, and R8 after these instructions execute in order?
 
 \vspace{6pt}
-\noindent\texttt{SUB R6, R4, R5}\hfill R6 = \makebox[0.9in]{\hrulefill}\\[10pt]
-\texttt{ADD R7, R6, \#6}\hfill R7 = \makebox[0.9in]{\hrulefill}\\[10pt]
-\texttt{SUB R8, R7, \#4}\hfill R8 = \makebox[0.9in]{\hrulefill}
+\noindent\texttt{SUB R6, R4, R5}\\
+\texttt{ADD R7, R6, \#6}\\
+\texttt{SUB R8, R7, \#4}
+
+\mclist{\textbf{A.} R6 = 7, R7 = 13, R8 = 17}
+       {\textbf{B.} R6 = 7, R7 = 13, R8 = 9}
+       {\textbf{C.} R6 = 7, R7 = 13, R8 = 3}
+       {\textbf{D.} R6 = 17, R7 = 23, R8 = 19}
 
 \end{qcols}
 
