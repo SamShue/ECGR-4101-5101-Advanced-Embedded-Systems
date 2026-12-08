@@ -1,92 +1,17 @@
-% Questions 33--34 (ECGR 5101 only; from Exam 1). Shared by Versions A and B.
+% Question 32 (ECGR 5101 only; from Exam 1). Shared by Versions A and B.
 
-% ======================= QUESTION 24 (5101 ONLY) =======================
-\qhead{33}{12}{s}\textbf{(5101 Only)}\par\vspace{3pt}
-A plant-watering controller has three states: READY, WATERING, and SOAKING. It begins in READY. If the soil is dry while the controller is in READY, it starts the pump and moves to WATERING. It remains in WATERING until the target moisture level is reached; it then stops the pump and moves to SOAKING. The controller waits in SOAKING until the soak timer expires, then returns to READY. If a transition condition is false, the controller remains in its current state.
-
-\vspace{6pt}
-The functions below implement the state behavior. Complete the state enumeration and the state-machine implementation in \texttt{main()}.
-
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, itemsep=3pt, topsep=6pt]
-\item Draw a state diagram with the initial state and labeled transitions, including actions. (3 points)
-\item Inside the \texttt{while (1)} loop, implement the state machine with a \texttt{switch} statement. Call the appropriate state function for the current state and store its return value in \texttt{currentState}. Include a default case that stops the pump and restores \texttt{STATE\_READY}. (6 points)
-\end{enumerate}
-
-\newpage
-\examRunningHeader
-\noindent\textit{Question 33 (continued): code for the state behavior.}
-
-\begingroup\renewcommand{\codefont}{\scriptsize}
-\begin{lstlisting}
-typedef enum { STATE_READY, STATE_WATERING, STATE_SOAKING } watering_state_t;
-
-static watering_state_t runReadyState(bool soilDry)
-{
-    if (soilDry)
-    {
-        startPump();
-        return STATE_WATERING;
-    }
-    return STATE_READY;
-}
-
-static watering_state_t runWateringState(bool moistureReached)
-{
-    if (moistureReached)
-    {
-        stopPump();
-        return STATE_SOAKING;
-    }
-    return STATE_WATERING;
-}
-
-static watering_state_t runSoakingState(bool soakComplete)
-{
-    if (soakComplete)
-        return STATE_READY;
-    return STATE_SOAKING;
-}
-
-int main(void)
-{
-    watering_state_t currentState = STATE_READY;
-    while (1)
-    {
-        bool soilDry = readSoilDry();
-        bool moistureReached = isTargetMoistureReached();
-        bool soakComplete = isSoakTimerComplete();
-        /* TODO: Implement the state machine. */
-
-
-
-
-
-
-
-
-
-    }
-    return 0;
-}
-\end{lstlisting}
-\endgroup
-
-% ======================= QUESTION 25 (5101 ONLY) =======================
-\newpage
-\examRunningHeader
-
-\qhead{34}{8}{s}\textbf{(5101 Only)}\par\vspace{3pt}
+\qhead{32}{4}{s}\textbf{(5101 Only)}\par\vspace{3pt}
 Use the following I2C transaction to answer the questions. Select one answer for each question.
 
 \vspace{6pt}
 \includegraphics[width=\waveformwidth]{images/i2c.png}
 
 \vspace{8pt}
-\noindent\textbf{1.} \textbf{(4 points)} What is the 7-bit slave address of the device?
+\noindent\textbf{1.} \textbf{(2 points)} What is the 7-bit slave address of the device?
 
 \mcfour{\textbf{A.} 0x48}{\textbf{B.} 0x24}{\textbf{C.} 0x49}{\textbf{D.} 0x2C}
 
 \vspace{6pt}
-\noindent\textbf{2.} \textbf{(4 points)} What is this waveform capturing?
+\noindent\textbf{2.} \textbf{(2 points)} What is this waveform capturing?
 
 \mclist{\textbf{A.} The master device reading from a slave device.}{\textbf{B.} The master device reading from a slave device's register.}{\textbf{C.} The master device writing to a slave device.}{\textbf{D.} The master device writing to a slave device's register.}
