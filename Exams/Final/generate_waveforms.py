@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Generate the USB and CAN waveform PNGs used by the Final Exam (versions A and B), and
+Generate the UART, I2C, USB, and CAN waveform PNGs used by the Final Exam (versions A and B), and
 print the decoded answer-key data used by the solutions guide.
 
 Reuses the frame builders from the USB/CAN quiz generator
 (../../Quizzes/USB_CAN_Bus/generate_waveforms.py), which in turn reuses the
 bit-level generators in ../../Serial_Waveform_Generation. The images are saved
-directly into versionA/ and versionB/ so they can be included by final.tex and
-the large-print copies.
+into images/ for shared questions and into versionA/ and versionB/ for
+version-specific questions.
 
 Usage:
     python generate_waveforms.py
@@ -26,16 +26,19 @@ import generate_waveforms as quiz       # noqa: E402
 import USB_Frame_Generator as usb       # noqa: E402
 import CAN_Bus_Frame_Generator as can   # noqa: E402
 
+import UART_Frame_Generator as uart      # noqa: E402
+import I2C_Frame_Generator as i2c        # noqa: E402
+
 # ================== Frame parameters for each exam version =================
 VERSION_A = {
-    "usb": {"speed": "full", "pid": "DATA1", "data": [0xFC]},
-    "can": {"can_id": 0x2B6, "data": [0x4C, 0xE1], "rtr": 0, "ide": 0, "r0": 0},
+    "usb": {"speed": "low", "pid": "DATA0", "data": [0xF7]},
+    "can": {"can_id": 0x31D, "data": [0xD2, 0x07], "rtr": 0, "ide": 0, "r0": 0},
     # Three nodes start transmitting at the same time (arbitration question).
     "arbitration": [0x3A6, 0x3A2, 0x3B1],
 }
 VERSION_B = {
-    "usb": {"speed": "low", "pid": "DATA0", "data": [0x3F]},
-    "can": {"can_id": 0x0C9, "data": [0x6E, 0x81], "rtr": 0, "ide": 0, "r0": 0},
+    "usb": {"speed": "full", "pid": "DATA1", "data": [0xBF]},
+    "can": {"can_id": 0x507, "data": [0xA3, 0xF8], "rtr": 0, "ide": 0, "r0": 0},
     "arbitration": [0x5D0, 0x5C4, 0x5CC],
 }
 # ============================================================================
@@ -57,6 +60,18 @@ def arbitration_result(ids):
 
 
 def main() -> int:
+    uart_data = [0x96, 0xD3]
+    uart_frame = uart.build_uart_frames(uart_data, data_bits=8, parity="even",
+                                       stop_bits=2, idle_bits=4, inter_frame_bits=0)
+    uart.plot_uart_waveform(uart_frame, uart_data, data_bits=8, parity="even", stop_bits=2,
+                            filename=str(HERE / "images" / "uart.png"), show_bit_labels=False)
+    uart.describe_frames(uart_data, data_bits=8, parity="even", stop_bits=2)
+
+    i2c_addr, i2c_register, i2c_data = 0x53, 0x19, [0xA6]
+    i2c_frame = i2c.build_i2c_write(i2c_addr, i2c_register, i2c_data)
+    i2c.plot_i2c_waveform(i2c_frame, filename=str(HERE / "images" / "i2c.png"))
+    i2c.describe_transaction(i2c_addr, "write", i2c_register, i2c_data, read_len=0)
+
     for label, version in (("A", VERSION_A), ("B", VERSION_B)):
         out_dir = HERE / f"version{label}"
         out_dir.mkdir(exist_ok=True)

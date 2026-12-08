@@ -50,7 +50,7 @@
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
 \item \textbf{(0.5 points)} Which bit time(s) contain a stuff bit?
 
-\mcfour{\textbf{(A)} Bit times 22, 39, and 50}{\textbf{(B)} No stuff bits in this frame}{\textbf{(C)} Bit times 21 and 49 only}{\textbf{(D)} Bit times 21, 38, and 49}
+\mcfour{\textbf{(A)} Bit times 14, 23, and 37}{\textbf{(B)} No stuff bits in this frame}{\textbf{(C)} Bit times 22 and 36 only}{\textbf{(D)} Bit times 13, 22, and 36}
 
 \item \textbf{(0.5 points)} How many data bytes does this frame carry?
 
@@ -58,12 +58,12 @@
 
 \item \textbf{(1 point)} Decoding the 11-bit identifier carried by this frame, what is its value in hex?
 
-\mcfour{\textbf{(A)} 0x0C9}{\textbf{(B)} 0x736}{\textbf{(C)} 0x064}{\textbf{(D)} 0x498}
+\mcfour{\textbf{(A)} 0x507}{\textbf{(B)} 0x2F8}{\textbf{(C)} 0x283}{\textbf{(D)} 0x705}
 
 \lpbreak
 \item \textbf{(1 point)} Decoding the data field, what are the data byte(s) carried by this frame, in the order they were sent, in hex?
 
-\mcfour{\textbf{(A)} 0x81, 0x6E}{\textbf{(B)} 0x6E, 0x81}{\textbf{(C)} 0xE6, 0x18}{\textbf{(D)} 0x76, 0x81}
+\mcfour{\textbf{(A)} 0xF8, 0xA3}{\textbf{(B)} 0xA3, 0xF8}{\textbf{(C)} 0xC5, 0x1F}{\textbf{(D)} 0xA3, 0x7C}
 
 \end{enumerate}
 
@@ -143,7 +143,7 @@
 
 \item \textbf{(1 point)} Which bit time(s) contain a stuff bit?
 
-\mcfour{\textbf{(A)} Bit times 20 and 25}{\textbf{(B)} No stuff bits in this packet}{\textbf{(C)} Bit time 24 only}{\textbf{(D)} Bit times 12 and 19}
+\mcfour{\textbf{(A)} Bit times 20 and 26}{\textbf{(B)} No stuff bits in this packet}{\textbf{(C)} Bit time 26 only}{\textbf{(D)} Bit times 19 and 27}
 
 \item \textbf{(1.5 points)} Reading bit times 12--19 with NRZI decoding and checking the PID reference table above, what packet type does the PID field represent?
 
@@ -151,7 +151,7 @@
 
 \item \textbf{(1.5 points)} Decoding the data field with NRZI, what is the value of the data byte carried by this packet, in hex?
 
-\mcfour{\textbf{(A)} 0x0F}{\textbf{(B)} 0xFC}{\textbf{(C)} 0xF3}{\textbf{(D)} 0x3F}
+\mcfour{\textbf{(A)} 0x03}{\textbf{(B)} 0xFD}{\textbf{(C)} 0x3F}{\textbf{(D)} 0xBF}
 \end{enumerate}
 
 \end{enumerate}
@@ -339,9 +339,9 @@
 \item \textbf{(4 points)} Three threads are managed by a preemptive, priority-based scheduler with \textbf{no time slicing}. From highest to lowest priority they are TaskH, TaskM, and TaskL. The scheduler's idle thread has lower priority than all three and only runs when none of them are ready.
 
 \begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
-  \item \textbf{TaskH}: event-driven. Each time its event occurs, it runs for 10~us. Its events occur at \tm{50} and \tm{100}.
-  \item \textbf{TaskM}: periodic. Each time it runs it takes 20~us to finish, and it becomes ready again 20~us after the completion of its \emph{previous} run. It starts at \tm{0}.
-  \item \textbf{TaskL}: event-driven. Its event occurs once, at \tm{20}, and the run it triggers takes 30~us to finish.
+  \item \textbf{TaskH}: event-driven. Each time its event occurs, it runs for 10~us. Its events occur at \tm{70} and \tm{130}.
+  \item \textbf{TaskM}: periodic. Each time it runs it takes 20~us to finish, and it becomes ready again 40~us after the completion of its \emph{previous} run. It starts at \tm{0}.
+  \item \textbf{TaskL}: event-driven. Its event occurs once, at \tm{10}, and the run it triggers takes 30~us to finish.
 \end{itemize}
 
 \lpbreak
@@ -351,18 +351,18 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 \begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \schedAxis{160}
   \timelineAnswer{P}
-  \evstar{5}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{10}{hev}{TaskH\\Event!}{3.4}{taskorange}
-  \evstar{2}{lev}{TaskL\\Event!}{1.4}{taskgreen}
+  \evstar{7}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{13}{hev}{TaskH\\Event!}{3.4}{taskorange}
+  \evstar{1}{lev}{TaskL\\Event!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
 
 \lpbreak
-\item \textbf{(4 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 20~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
+\item \textbf{(4 points)} Two threads, TaskA and TaskB, have the \textbf{same priority} and are managed by a scheduler with \textbf{time slicing enabled}. Each time slice is 40~us long, and neither thread is ever preempted by a higher-priority thread in this scenario.
 
 \begin{itemize}[leftmargin=*, itemsep=1pt, topsep=2pt]
-  \item \textbf{TaskA}: continuous task. It becomes ready at \tm{0} and needs 35~us of processor time in total to finish.
-  \item \textbf{TaskB}: continuous task, the \emph{same} priority as TaskA. It becomes ready at \tm{10} and needs 45~us of processor time in total to finish.
+  \item \textbf{TaskA}: continuous task. It becomes ready at \tm{0} and needs 90~us of processor time in total to finish.
+  \item \textbf{TaskB}: continuous task, the \emph{same} priority as TaskA. It becomes ready at \tm{30} and needs 50~us of processor time in total to finish.
 \end{itemize}
 
 \lpbreak
@@ -372,7 +372,7 @@ Complete the timeline below from \tm{0} to \tm{160}, showing which thread (or th
 \begin{tikzpicture}[x=\schedx, y=0.8cm, >={Stealth[length=3mm]}]
   \tsAxis{160}
   \timelineAnswer{T}
-  \evstar{1}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
+  \evstar{3}{lev}{TaskB\\Ready!}{1.4}{taskgreen}
 \end{tikzpicture}
 \end{center}
 

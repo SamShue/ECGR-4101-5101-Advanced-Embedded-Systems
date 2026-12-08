@@ -1,7 +1,7 @@
 % Question 32 (ECGR 5101 only; from Exam 1). Shared by Versions A and B.
 
 \qhead{32}{4}{s}\textbf{(5101 Only)}\par\vspace{3pt}
-Use the following I2C transaction to answer the questions. Select one answer for each question.
+Use the following I2C transaction to answer the questions. Assume that the first byte sent after the write address selects a device register. Select one answer for each question.
 
 \vspace{6pt}
 \includegraphics[width=\waveformwidth]{images/i2c.png}
@@ -9,9 +9,9 @@ Use the following I2C transaction to answer the questions. Select one answer for
 \vspace{8pt}
 \noindent\textbf{1.} \textbf{(2 points)} What is the 7-bit slave address of the device?
 
-\mcfour{\textbf{A.} 0x48}{\textbf{B.} 0x24}{\textbf{C.} 0x49}{\textbf{D.} 0x2C}
+\mcfour{\textbf{A.} 0x29}{\textbf{B.} 0x53}{\textbf{C.} 0xA6}{\textbf{D.} 0x19}
 
 \vspace{6pt}
-\noindent\textbf{2.} \textbf{(2 points)} What is this waveform capturing?
+\noindent\textbf{2.} \textbf{(2 points)} Which register operation does this waveform show?
 
-\mclist{\textbf{A.} The master device reading from a slave device.}{\textbf{B.} The master device reading from a slave device's register.}{\textbf{C.} The master device writing to a slave device.}{\textbf{D.} The master device writing to a slave device's register.}
+\mclist{\textbf{A.} Reading 0xA6 from register 0x19.}{\textbf{B.} Reading 0x19 from register 0xA6.}{\textbf{C.} Writing 0x19 to register 0xA6.}{\textbf{D.} Writing 0xA6 to register 0x19.}

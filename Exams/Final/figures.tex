@@ -147,16 +147,12 @@
 
 % ---------------------------------------------------------------------------
 % Scheduling timelines.
-% \schedAxis{end}: blank timeline from 0 to #1 us (major ticks every 10 us,
-%   faint gridlines every 5 us) with lanes TaskH, TaskM, TaskL, and Idle.
+% \schedAxis{end}: timeline with 10 us ticks and lanes TaskH, TaskM, TaskL, and Idle.
 % \pinvAxis{end}: same, with only the TaskH, TaskM, and TaskL lanes.
 % \taskbar{start}{end}{lane}{color}: solved-schedule bar (times in 10 us units).
 % \evstar{time}{style}{label}{arrow target y}{arrow color}: event marker.
 % ---------------------------------------------------------------------------
 \newcommand{\schedGrid}[3]{% #1 end time, #2 gridline bottom y, #3 gridline top y
-  \foreach \t in {0,5,...,#1} {
-    \draw[gray!30, dotted] (\t/10,#2) -- (\t/10,#3);
-  }
   \foreach \t in {0,10,...,#1} {
     \draw[gray!60, dash pattern=on 2pt off 2pt] (\t/10,#2) -- (\t/10,#3);
     \node[below, font=\schedtick, gray!70] at (\t/10,#2) {\t};

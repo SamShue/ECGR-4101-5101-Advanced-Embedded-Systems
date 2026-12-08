@@ -200,7 +200,7 @@ def plot_uart_waveform(wb: WaveformBuilder, data_bytes: list[int], data_bits: in
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["LOW (0)", "HIGH (1)"])
     ax.set_ylabel("TX")
-    ax.set_xlabel("Time (bit periods)")
+    ax.set_xlabel("Time (samples)")
     if show_bit_labels:
         ax.set_title(f"UART Waveform  —  {config_str}")
     ax.grid(False)
