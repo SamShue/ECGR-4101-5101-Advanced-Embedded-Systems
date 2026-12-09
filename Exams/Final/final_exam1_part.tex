@@ -21,7 +21,7 @@ Which of the following datapath components is unused when fetching and executing
 \mcfour{\textbf{A.} Instruction memory}{\textbf{B.} PC increment adder}{\textbf{C.} Branch target adder}{\textbf{D.} Main ALU}
 
 \vspace{4pt}
-\includegraphics[width=\datapathwidth]{images/datapath.png}
+\noindent\includegraphics[width=\datapathwidth]{images/datapath.png}
 
 \qhead{3}{1.5}{s}
 Given R4 = 12 and R5 = 5, what are the values of R6, R7, and R8 after these instructions execute in order?
@@ -63,23 +63,25 @@ Which memory region stores program instructions?
 
 \mcfour{\textbf{A.} Heap}{\textbf{B.} Stack}{\textbf{C.} Text}{\textbf{D.} BSS}
 
-\cbreak
 \qhead{8}{1.5}{s}
-Assume each member is aligned to its size and the struct is aligned to its widest member. Which member order gives the smallest \texttt{sizeof}?
+Consider this struct:
+\begin{lstlisting}
+struct Packet {
+    uint8_t tag;
+    uint32_t id;
+    uint8_t mode;
+    uint16_t len;
+};
+\end{lstlisting}
+Align each member to its size and the struct to its largest member's alignment. Which order gives the smallest \texttt{sizeof(struct Packet)}?
 
-\mclist{\textbf{A.} \texttt{uint8\_t, uint32\_t, uint8\_t, uint16\_t}}{\textbf{B.} \texttt{uint16\_t, uint8\_t, uint32\_t, uint8\_t}}{\textbf{C.} \texttt{uint32\_t, uint8\_t, uint16\_t, uint8\_t}}{\textbf{D.} \texttt{uint32\_t, uint8\_t, uint8\_t, uint16\_t}}
+\mcfour{\textbf{A.} \texttt{tag,id,mode,len}}{\textbf{B.} \texttt{len,tag,id,mode}}{\textbf{C.} \texttt{id,tag,len,mode}}{\textbf{D.} \texttt{id,tag,mode,len}}
 
+\cbreak
 \qhead{9}{1}{}
 EXTI lines 5--9 share an interrupt handler. Which STM32 register records which lines have pending events?
 
 \mclist{\textbf{A.} EXTI falling trigger selection register}{\textbf{B.} EXTI interrupt mask register}{\textbf{C.} GPIO input data register}{\textbf{D.} EXTI pending register}
-
-\end{qcols}
-
-\newpage
-\examRunningHeader
-
-\begin{qcols}
 
 \qhead{10}{1}{}
 A function needs to pass the address of a read-only integer to another function. Which declaration inside the calling function creates an object whose address can be taken?
@@ -96,7 +98,13 @@ A 12-bit ADC uses a 3.0 V reference. For this question, multiply the input-to-re
 
 \mcfour{\textbf{A.} 819}{\textbf{B.} 1,024}{\textbf{C.} 2,457}{\textbf{D.} 1,638}
 
-\cbreak
+\end{qcols}
+
+\newpage
+\examRunningHeader
+
+\begin{qcols}
+
 \noindent\textit{Use the following code segment to answer the subsequent questions:}
 
 \begin{lstlisting}
@@ -128,14 +136,8 @@ Where would \texttt{static\_flag} normally be stored if its initializer changed 
 
 \mcfour{\textbf{A.} BSS}{\textbf{B.} Data}{\textbf{C.} Stack}{\textbf{D.} Heap}
 
-\end{qcols}
-
-\newpage
-\examRunningHeader
-
-\begin{qcols}
-
-\noindent\textit{Use the simplified peripheral model for the following questions.}
+\vspace{6pt}
+\noindent\textit{Use the simplified peripheral model for Question 16.}
 
 \begin{lstlisting}
 typedef struct {
@@ -155,12 +157,12 @@ What is the address of \texttt{GPIOB->PUPDR}?
 
 \mcfour{\textbf{A.} 0x4800040C}{\textbf{B.} 0x48000403}{\textbf{C.} 0x48000410}{\textbf{D.} 0x4800000C}
 
+\cbreak
 \qhead{17}{1.5}{s}
 An STM32 uses a 12-bit DAC with a 3.0 V reference. If the digital input is 1024, what analog voltage will it produce, rounded to the nearest hundredth of a volt?
 
 \mcfour{\textbf{A.} 0.25 V}{\textbf{B.} 1.50 V}{\textbf{C.} 0.75 V}{\textbf{D.} 2.25 V}
 
-\cbreak
 \qhead{18}{1.5}{s}
 An STM32 timer receives a 24 MHz clock. Its prescaler divides the input clock by 64. The counter counts upward from 0 through ARR, so each update takes ARR + 1 counter clock cycles. What value should be stored in ARR to generate an update interrupt every 12 ms?
 
