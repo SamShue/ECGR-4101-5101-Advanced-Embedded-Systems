@@ -5,7 +5,7 @@
 
 \begin{qcols}
 
-\qhead{1}{1.5}{s}
+\qhead{1}{1}{}
 A 16 KB peripheral region begins at address 0x4000 0000. What is the last valid address in the region?
 
 \mcfour{\textbf{A.} 0x4000 3FFF}{\textbf{B.} 0x4000 4000}{\textbf{C.} 0x4000 0FFF}{\textbf{D.} 0x4000 FFFF}
@@ -15,7 +15,7 @@ A 16 KB peripheral region begins at address 0x4000 0000. What is the last valid 
 \end{center}
 
 \cbreak
-\qhead{2}{1.5}{s}
+\qhead{2}{1}{}
 Which of the following datapath components is unused when fetching and executing \texttt{LDR R4, [R1, \#4]}?
 
 \mcfour{\textbf{A.} Instruction memory}{\textbf{B.} PC increment adder}{\textbf{C.} Branch target adder}{\textbf{D.} Main ALU}
@@ -23,7 +23,7 @@ Which of the following datapath components is unused when fetching and executing
 \vspace{4pt}
 \noindent\includegraphics[width=\datapathwidth]{images/datapath.png}
 
-\qhead{3}{1.5}{s}
+\qhead{3}{1}{}
 Given R4 = 12 and R5 = 5, what are the values of R6, R7, and R8 after these instructions execute in order?
 
 \vspace{6pt}
@@ -53,7 +53,7 @@ In C, what does the \texttt{sizeof()} operator return?
 
 \mclist{\textbf{A.} The current value of a variable}{\textbf{B.} The number of bytes used by a type, array, or struct}{\textbf{C.} The address of a variable in memory}{\textbf{D.} The maximum stack size}
 
-\qhead{6}{1.5}{s}
+\qhead{6}{1}{}
 Why write a two-bit register field mask as \texttt{0x3u << FIELD\_POS} instead of using a single hexadecimal constant?
 
 \mclist{\textbf{A.} It shows the field width and position separately.}{\textbf{B.} It selects a different register address.}{\textbf{C.} It makes the register write atomic.}{\textbf{D.} It updates the register without a write.}
@@ -63,7 +63,7 @@ Which memory region stores program instructions?
 
 \mcfour{\textbf{A.} Heap}{\textbf{B.} Stack}{\textbf{C.} Text}{\textbf{D.} BSS}
 
-\qhead{8}{1.5}{s}
+\qhead{8}{1}{}
 Consider this struct:
 \begin{lstlisting}
 struct Packet {
@@ -88,12 +88,12 @@ A function needs to pass the address of a read-only integer to another function.
 
 \mclist{\textbf{A.} \texttt{\#define LIMIT 24}}{\textbf{B.} \texttt{const int limit = 24;}}{\textbf{C.} \texttt{enum \{ LIMIT = 24 \};}}{\textbf{D.} \texttt{typedef int limit\_t;}}
 
-\qhead{11}{1.5}{s}
+\qhead{11}{1}{}
 In embedded C, the bit shift operator is often used to generate bit masks for register operations. Which of the following correctly creates a mask for bit 9 of a 32-bit register?
 
 \mclist{\textbf{A.} \texttt{uint32\_t mask = (1u << 9);}}{\textbf{B.} \texttt{uint32\_t mask = (9u << 1);}}{\textbf{C.} \texttt{uint32\_t mask = (1u >> 9);}}{\textbf{D.} \texttt{uint32\_t mask = (0x9u);}}
 
-\qhead{12}{1.5}{s}
+\qhead{12}{1}{}
 A 12-bit ADC uses a 3.0 V reference. For this question, multiply the input-to-reference voltage ratio by 4095 and round to the nearest integer. What code corresponds to an input of 1.2 V?
 
 \mcfour{\textbf{A.} 819}{\textbf{B.} 1,024}{\textbf{C.} 2,457}{\textbf{D.} 1,638}
@@ -121,17 +121,17 @@ int main(void) {
 }
 \end{lstlisting}
 
-\qhead{13}{1.5}{s}
+\qhead{13}{1}{}
 Assuming \texttt{malloc} succeeds, where are the bytes it allocates for \texttt{buffer} stored?
 
 \mcfour{\textbf{A.} Data}{\textbf{B.} Heap}{\textbf{C.} Stack}{\textbf{D.} BSS}
 
-\qhead{14}{1.5}{s}
+\qhead{14}{1}{}
 Which memory location does \texttt{global\_counter} belong to?
 
 \mcfour{\textbf{A.} Data}{\textbf{B.} BSS}{\textbf{C.} Stack}{\textbf{D.} Heap}
 
-\qhead{15}{1.5}{s}
+\qhead{15}{1}{}
 Where would \texttt{static\_flag} normally be stored if its initializer changed from 1 to 0?
 
 \mcfour{\textbf{A.} BSS}{\textbf{B.} Data}{\textbf{C.} Stack}{\textbf{D.} Heap}
@@ -152,23 +152,23 @@ typedef struct {
 #define GPIOB ((GPIO_TypeDef *)0x48000400u)
 \end{lstlisting}
 
-\qhead{16}{1.5}{s}
+\qhead{16}{1}{}
 What is the address of \texttt{GPIOB->PUPDR}?
 
 \mcfour{\textbf{A.} 0x4800040C}{\textbf{B.} 0x48000403}{\textbf{C.} 0x48000410}{\textbf{D.} 0x4800000C}
 
 \cbreak
-\qhead{17}{1.5}{s}
+\qhead{17}{1}{}
 An STM32 uses a 12-bit DAC with a 3.0 V reference. If the digital input is 1024, what analog voltage will it produce, rounded to the nearest hundredth of a volt?
 
 \mcfour{\textbf{A.} 0.25 V}{\textbf{B.} 1.50 V}{\textbf{C.} 0.75 V}{\textbf{D.} 2.25 V}
 
-\qhead{18}{1.5}{s}
+\qhead{18}{1}{}
 An STM32 timer receives a 24 MHz clock. Its prescaler divides the input clock by 64. The counter counts upward from 0 through ARR, so each update takes ARR + 1 counter clock cycles. What value should be stored in ARR to generate an update interrupt every 12 ms?
 
 \mcfour{\textbf{A.} 4,500}{\textbf{B.} 287,999}{\textbf{C.} 3,999}{\textbf{D.} 4,499}
 
-\qhead{19}{1.5}{s}
+\qhead{19}{1}{}
 The main loop reads GPIO ODR while pin 7 is low. An interrupt handler then sets pin 7. After the handler returns, the main loop writes the saved ODR value with bit 3 set. What could happen, and how would using BSRR to set pin 3 help?
 
 \mclist{\textbf{A.} Pin 3 could stay low because the interrupt locks ODR. BSRR unlocks it.}{\textbf{B.} Pin 7 could return low because the saved value is stale. BSRR sets pin 3 without rewriting pin 7.}{\textbf{C.} Pin 7 could return low because ODR toggles written bits. BSRR toggles only pin 3.}{\textbf{D.} Both pins stay high because an ODR write affects only the bits written as 1.}
@@ -246,14 +246,14 @@ int main(void) {
 \newpage
 \examRunningHeader
 
-\qhead{21}{4}{s}
+\qhead{21}{3}{s}
 The following UART waveform is captured on an oscilloscope. Two frames are transmitted back to back. Each has eight data bits and one parity bit. Select one answer for each question.
 
 \vspace{6pt}
 \includegraphics[width=\waveformwidth]{images/uart.png}
 
 \vspace{8pt}
-\noindent\textbf{1.} \textbf{(2 points)} What are the payload contents of the two frames? Select the correct pair.
+\noindent\textbf{1.} \textbf{(1 point)} What are the payload contents of the two frames? Select the correct pair.
 
 \mcfour{\textbf{A.} 0x69 and 0xCB}{\textbf{B.} 0x96 and 0xD3}{\textbf{C.} 0xD3 and 0x96}{\textbf{D.} 0x2C and 0x69}
 
@@ -271,7 +271,7 @@ The following UART waveform is captured on an oscilloscope. Two frames are trans
 \newpage
 \examRunningHeader
 
-\qhead{22}{4}{s}
+\qhead{22}{1}{}
 Assume this code runs on an STM32L496ZG-P. Eight normally open pushbuttons are connected between the configured GPIO inputs and ground. The internal pull-ups hold unpressed inputs high; pressing a button produces a falling edge. At the marked breakpoint, determine which port and pin correspond to the interrupt. Circle the correct answer.
 
 \vspace{4pt}
