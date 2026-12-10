@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+\begin{document}
+{\Large\bfseries ECGR 4101/5101 Final Exam Solutions}
+
+\textbf{Instructor copy, Versions A and B.}
+Questions 1--31 total 80 points. Questions 32--33 add 20 points for ECGR 5101.
+
+\section*{Questions 1--22, both versions}
+
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Question & Key & Solution \\
+\midrule
+1 & A & The last byte is at the base plus \texttt{0x3FFF}. \\
+2 & C & The load uses the main ALU to form its address. The branch target adder is unused. \\
+3 & B & R6 = 7, R7 = 13, and R8 = 9. \\
+4 & C & \texttt{uint16\_t} is an unsigned 16-bit integer type. \\
+5 & B & \texttt{sizeof} gives the size in bytes. \\
+6 & A & The unshifted mask shows the field width, and the shift shows its position. \\
+7 & C & The text section contains instructions. \\
+8 & D & Offsets are 0, 4, 5, and 6 for \texttt{id}, \texttt{tag}, \texttt{mode}, and \texttt{len}. The other orders each require 12 bytes. This order requires 8. \\
+9 & D & The EXTI pending register records pending lines. \\
+10 & B & The \texttt{const int} declaration creates an addressable object. \\
+11 & A & \texttt{1u << 9} sets bit 9 alone. \\
+12 & D & The specified ADC conversion gives $(1.2/3.0)\times4095=1638$. \\
+13 & B & The allocated bytes are on the heap. \\
+14 & A & The nonzero-initialized writable global is in the data section. \\
+15 & A & The zero-initialized static is normally in BSS. \\
+16 & A & \texttt{PUPDR} is at byte offset 12, giving \texttt{0x4800040C}. \\
+17 & C & The ideal 12-bit DAC result rounds to 0.75 V. \\
+18 & D & $(24\,000\,000/64)\times0.012=4500$ counter cycles, so ARR is 4499. \\
+19 & B & The stale ODR write can clear pin 7. BSRR sets pin 3 without rewriting pin 7. \\
+20(a--e) & C, A, D, B, C & The stack copy of \texttt{x} starts at \texttt{0x20007FE0} and points to \texttt{0x20007FF4}. The saved SP starts at \texttt{0x20007FE8} and the return address at \texttt{0x20007FEC}. The call changes \texttt{a} to 15. \\
+21(1--3) & B, B, B & The UART sends \texttt{0x96} then \texttt{0xD3}, LSB first. There are two stop bits. The parity bits are 0 and 1, respectively, giving even parity. \\
+22 & E & The breakpoint is in the line 9 branch. \texttt{EXTICR[2]} bits 7:4 equal 1, selecting GPIOB pin 9. \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section*{Questions 23--29 and 32--33}
+
+Letters appear in subpart order.
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Question & Version A & Version B \\
+\midrule
+23 (CAN waveform) & A, C, B, D & D, A, A, B \\
+24 (CAN concepts) & C, B, D, A, D, D, D, B, B & C, B, B, D, B, D, B, D, A \\
+25 (USB waveform) & A, C, A, A & B, C, D, D \\
+26 (USB concepts) & A, A, B, C, B, D, D, D, B & C, A, D, A, C, B, D, C, D \\
+27 (Startup) & C, C, B, A, D & D, C, D, D, C \\
+28 (Bootloader) & D, B, D, D, A & B, C, D, A, C \\
+29 (RTOS) & C, C, A, A, A, B & C, A, B, A, D, A \\
+32 (I2C waveform) & B, D & B, D \\
+33 (Graduate MCQs) & A, C, D, D, C, A, C, A & C, C, B, B, A, B, B, A \\
+\bottomrule
+\end{tabularx}
+
+\textbf{23, CAN waveform.}
+Version A has stuff bits at 21 and 36, DLC 2, ID \texttt{0x31D}, and data bytes \texttt{0xD2}, \texttt{0x07}.
+Version B has stuff bits at 13, 22, and 36, DLC 2, ID \texttt{0x507}, and data bytes \texttt{0xA3}, \texttt{0xF8}.
+Remove the stuff bits before reading the fields.
+
+\textbf{25, USB waveform.}
+Version A is low-speed, has no stuff bits, and carries DATA0 with payload \texttt{0xF7}.
+Version B is full-speed, has a stuff bit at 26, and carries DATA1 with payload \texttt{0xBF}.
+For NRZI, a transition represents zero. Remove the stuff bit and read the payload LSB first.
+
+\textbf{28(b), Flash bounds.}
+Add the reserved bootloader size to \texttt{0x08000000} to obtain the application start. The inclusive range ends at the last byte of Flash.
+Version A uses \texttt{0x08010000} through \texttt{0x080FFFFF}.
+Version B uses \texttt{0x08008000} through \texttt{0x0807FFFF}.
+
+\textbf{32, I2C waveform.}
+The first byte is \texttt{0xA6}, which contains the seven-bit address \texttt{0x53} and a write bit of 0.
+The next byte selects register \texttt{0x19}. The final byte writes \texttt{0xA6} to it.
+
+\textbf{33(c) and (g).}
+Clear the firmware-update flag after programming and verifying the new image's CRC.
+Priority inversion occurs when a high-priority thread waits for a mutex held by a lower-priority thread. Preempting that holder can extend the wait.
+
+\newpage
+\section*{30. Scheduling timelines (6 points)}
+
+All intervals are in microseconds and include the start but exclude the end. For (a), award 1 point for TaskH, 1 point for TaskM, and 1 point for TaskL and Idle together. For (b), award 1 point per correct row.
+
+\subsection*{30(a). Preemptive priority scheduling}
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Thread & Version A & Version B \\
+\midrule
+TaskH & 40--60, 110--130 & 70--80, 130--140 \\
+TaskM & 0--30, 60--90, 130--160 & 0--20, 60--70, 80--90, 140--160 \\
+TaskL & 30--40, 90--100 & 20--50 \\
+Idle & 100--110 & 50--60, 90--130 \\
+\bottomrule
+\end{tabularx}
+
+In Version A, TaskM completes its first two runs at 30 and 90, so its next releases are at 60 and 120. The release at 120 occurs while TaskH is running, so TaskM starts at 130.
+
+In Version B, TaskM completes its first run at 20 and its second at 90, so its next releases are at 60 and 130. At 130 both TaskH and TaskM are ready. TaskH runs first.
+
+\subsection*{30(b). Equal-priority time slicing}
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Thread & Version A & Version B \\
+\midrule
+TaskA & 0--30, 60--80 & 0--40, 80--120, 130--140 \\
+TaskB & 30--60, 80--110 & 40--80, 120--130 \\
+Idle & 110--160 & 140--160 \\
+\bottomrule
+\end{tabularx}
+
+The arrival of TaskB does not interrupt TaskA's current slice. The next ready thread can run when the current thread finishes before the end of its slice.
+
+\section*{31. Mutex placement (4 points)}
+
+\textbf{Version A.}
+In both tasks, call \texttt{lock(totalLock);} before updating \texttt{total}. Call \texttt{unlock(totalLock);} after the update and before the delay. The lock covers the entire read-modify-write operation.
+
+\textbf{Version B.}
+In \texttt{adcTask}, call \texttt{lock(bufferLock);} before the write loop and \texttt{unlock(bufferLock);} after it. In \texttt{averageTask}, use the same mutex around the full summation loop. Printing the computed average and the delay after the loop occur after unlocking. Locking once per array element would allow the reader to average samples from different passes.
+
+Award 1 point per correctly placed call.
+
+\end{document}

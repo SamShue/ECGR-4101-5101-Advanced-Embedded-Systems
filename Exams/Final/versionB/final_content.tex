@@ -74,50 +74,52 @@
 % ======================= PAGE 2: CAN BUS CONCEPTS =======================
 \examRunningHeader
 
+\begingroup\small
 % MCQ key: C, B, B, D, B, D, B, D, A.
 \begin{enumerate}[start=24, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
 
-\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=2pt]
-\item A motor introduces nearly the same voltage disturbance on both CAN wires. What helps the receiver recover the signal?
+\item \textbf{(1 point)} A motor introduces nearly the same voltage disturbance on both CAN wires. What helps the receiver recover the signal?
 
 \mcfourtight{\textbf{(A)} It treats any voltage rise as a dominant bit.}{\textbf{(B)} It averages the two wire voltages.}{\textbf{(C)} It measures the voltage difference between the wires.}{\textbf{(D)} It measures CAN\_H relative to ground only.}
 
-\item A CAN trunk shows reflections after an end terminator is removed. Which repair addresses the cause?
+\item \textbf{(1 point)} A CAN trunk shows reflections after an end terminator is removed. Which repair addresses the cause?
 
 \mcfourtight{\textbf{(A)} Place a 120~$\Omega$ resistor at every node.}{\textbf{(B)} Place a 120~$\Omega$ resistor across the pair at each end.}{\textbf{(C)} Place one 120~$\Omega$ resistor at the midpoint.}{\textbf{(D)} Place a 120~$\Omega$ resistor in series with CAN\_H.}
 
-\item One transmitter sends a recessive bit while another sends a dominant bit at the same instant. What do the receivers see?
+\item \textbf{(1 point)} One transmitter sends a recessive bit while another sends a dominant bit at the same instant. What do the receivers see?
 
 \mcfourtight{\textbf{(A)} A third logic state indicating a collision}{\textbf{(B)} A dominant bit}{\textbf{(C)} A recessive bit}{\textbf{(D)} The bit driven by the nearest transmitter}
 
-\item An ECU needs coolant temperature frames but ignores engine speed frames. How can its CAN controller reduce CPU work?
+\item \textbf{(1 point)} An ECU needs coolant temperature frames but ignores engine speed frames. How can its CAN controller reduce CPU work?
 
 \mcfourtight{\textbf{(A)} Filter by the sender's USB address.}{\textbf{(B)} Configure termination to reject other IDs.}{\textbf{(C)} Raise the ECU's CAN bit rate.}{\textbf{(D)} Accept only IDs of interest in hardware.}
 
-\item A node sends a recessive bit during arbitration and reads back a dominant bit. What should it do?
+\item \textbf{(1 point)} A node sends a recessive bit during arbitration and reads back a dominant bit. What should it do?
 
 \mcfourtight{\textbf{(A)} Keep transmitting until its data field ends.}{\textbf{(B)} Stop transmitting and retry when the bus is free.}{\textbf{(C)} Send an error flag and abort the winning frame.}{\textbf{(D)} Drive a dominant bit in the ACK slot immediately.}
 
-\item A transmitter sees a dominant ACK slot. What does this establish?
+\item \textbf{(1 point)} A transmitter sees a dominant ACK slot. What does this establish?
 
 \mcfourtight{\textbf{(A)} The transmitter won arbitration against another node.}{\textbf{(B)} Every ECU accepted the payload in its software.}{\textbf{(C)} The intended ECU has acted on the payload.}{\textbf{(D)} At least one other node received the frame without detecting an error.}
 
-\item A node wants to request the latest value associated with a Classical CAN ID. What does it send?
+\item \textbf{(1 point)} A node wants to request the latest value associated with a Classical CAN ID. What does it send?
 
 \mcfourtight{\textbf{(A)} An error frame followed by the ID}{\textbf{(B)} A remote frame with that ID and no data field}{\textbf{(C)} An ACK with the requested data length}{\textbf{(D)} A data frame with its own node address}
 
-\item Why do CAN devices need a shared message format?
+\item \textbf{(1 point)} Why do CAN devices need a shared message format?
 
 \mcfourtight{\textbf{(A)} So they can acknowledge different numbers of bits}{\textbf{(B)} So each device can transmit on a separate wire}{\textbf{(C)} So they can select different bit rates for the same bus}{\textbf{(D)} So they interpret the data bytes the same way}
 
-\item What does it mean that CAN is a multi-master bus?
+\item \textbf{(1 point)} What does it mean that CAN is a multi-master bus?
 
 \mcfourtight{\textbf{(A)} Any node can initiate a transmission when the bus is idle.}{\textbf{(B)} Each pair of nodes uses its own private link.}{\textbf{(C)} A node must be polled before it can send a data frame.}{\textbf{(D)} Only a designated controller can start a transmission.}
 \end{enumerate}
 
 \end{enumerate}
+\endgroup
 
 \newpage
 
@@ -164,42 +166,42 @@
 % MCQ key: C, A, D, A, C, B, D, C, D.
 \begin{enumerate}[start=26, label=\textbf{\arabic*.}, leftmargin=*, itemsep=8pt]
 
-\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+\item \textbf{(9 points)} \textit{Circle the letter of the correct answer for each part.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item A host detects a newly plugged-in USB device before exchanging packets. What electrical change tells it a device is present?
+\item \textbf{(1 point)} A host detects a newly plugged-in USB device before exchanging packets. What electrical change tells it a device is present?
 
 \mcfourtight{\textbf{(A)} The host detects an ACK on VBUS.}{\textbf{(B)} The device pulls both data lines high.}{\textbf{(C)} A device pull-up raises one data line.}{\textbf{(D)} The device drives both data lines low.}
 
-\item What is the purpose of USB enumeration?
+\item \textbf{(1 point)} What is the purpose of USB enumeration?
 
 \mcfourtight{\textbf{(A)} To identify and configure a connected device}{\textbf{(B)} To assign a separate address to each endpoint}{\textbf{(C)} To repeat the last failed transfer}{\textbf{(D)} To check every data packet for errors}
 
-\item Which descriptor fields help the operating system match a USB device to a driver by manufacturer and product model?
+\item \textbf{(1 point)} Which descriptor fields help the operating system match a USB device to a driver by manufacturer and product model?
 
 \mcfourtight{\textbf{(A)} Device address and endpoint number}{\textbf{(B)} Frame number and payload length}{\textbf{(C)} CRC and packet identifier}{\textbf{(D)} Vendor ID and Product ID}
 
-\item What is a USB endpoint?
+\item \textbf{(1 point)} What is a USB endpoint?
 
 \mcfourtight{\textbf{(A)} A logical source or destination for data on a device}{\textbf{(B)} A packet that confirms successful reception}{\textbf{(C)} The address assigned to the entire device}{\textbf{(D)} The physical connector at the end of the cable}
 
-\item In USB communication, who initiates transactions?
+\item \textbf{(1 point)} In USB communication, who initiates transactions?
 
 \mcfourtight{\textbf{(A)} The hub closest to the device}{\textbf{(B)} The device receiving the payload}{\textbf{(C)} The host}{\textbf{(D)} The device sending the payload}
 
-\item What does an ACK handshake report in a USB data transaction?
+\item \textbf{(1 point)} What does an ACK handshake report in a USB data transaction?
 
 \mcfourtight{\textbf{(A)} A new frame interval has begun.}{\textbf{(B)} The receiver accepted the data packet.}{\textbf{(C)} The endpoint is halted.}{\textbf{(D)} The receiver is temporarily unable to transfer data.}
 
-\item What is the purpose of the VBUS wire in a USB cable?
+\item \textbf{(1 point)} What is the purpose of the VBUS wire in a USB cable?
 
 \mcfourtight{\textbf{(A)} Provide the ground reference}{\textbf{(B)} Carry data from the device}{\textbf{(C)} Carry data from the host}{\textbf{(D)} Supply power to the device}
 
-\item A device receives an OUT data packet it cannot yet accept because its receive buffer is full. What handshake should it return?
+\item \textbf{(1 point)} A device receives an OUT data packet it cannot yet accept because its receive buffer is full. What handshake should it return?
 
 \mcfourtight{\textbf{(A)} SOF}{\textbf{(B)} ACK}{\textbf{(C)} NAK}{\textbf{(D)} IN}
 
-\item What is the purpose of the CRC field in a USB data packet?
+\item \textbf{(1 point)} What is the purpose of the CRC field in a USB data packet?
 
 \mcfourtight{\textbf{(A)} To indicate that the receiver accepted the packet}{\textbf{(B)} To specify the transfer direction}{\textbf{(C)} To identify the device sending the data}{\textbf{(D)} To detect errors in the received data}
 \end{enumerate}
@@ -216,28 +218,28 @@
 % MCQ key: D, C, D, D, C.
 \begin{enumerate}[start=27, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(5 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+\item \textbf{(5 points)} \textit{Circle the letter of the correct answer for each part.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item Why does a Cortex-M processor load an initial stack pointer at reset?
+\item \textbf{(1 point)} Why does a Cortex-M processor load an initial stack pointer at reset?
 
 \mcfour{\textbf{(A)} To set the size of the program's Flash region}{\textbf{(B)} To locate the initial values for writable globals}{\textbf{(C)} To select the reset handler's first instruction}{\textbf{(D)} To establish where the stack starts in memory}
 
 \lpbreak
-\item Which address tells the processor where to begin executing startup code after reset?
+\item \textbf{(1 point)} Which address tells the processor where to begin executing startup code after reset?
 
 \mcfour{\textbf{(A)} The start of the writable data section}{\textbf{(B)} The start of the heap}{\textbf{(C)} The reset handler address}{\textbf{(D)} The initial stack pointer}
 
-\item How does startup code initialize the \texttt{.bss} section?
+\item \textbf{(1 point)} How does startup code initialize the \texttt{.bss} section?
 
 \mcfour{\textbf{(A)} It leaves the section's RAM contents as they were at reset.}{\textbf{(B)} It fills the section with ones.}{\textbf{(C)} It copies the section's initial values from Flash.}{\textbf{(D)} It fills the section with zeros.}
 
 \lpbreak
-\item How do initialized, writable global variables get their starting values at boot?
+\item \textbf{(1 point)} How do initialized, writable global variables get their starting values at boot?
 
 \mcfour{\textbf{(A)} The scheduler initializes them when the first thread runs.}{\textbf{(B)} Startup code reads their values from the vector table.}{\textbf{(C)} Startup code clears them to zero in RAM.}{\textbf{(D)} Startup code copies their initial values from Flash to RAM.}
 
-\item What does the linker script specify when building an embedded program?
+\item \textbf{(1 point)} What does the linker script specify when building an embedded program?
 
 \mcfour{\textbf{(A)} When the application switches between tasks}{\textbf{(B)} Which interrupts are pending when the application runs}{\textbf{(C)} Where program sections are placed in Flash and RAM}{\textbf{(D)} Which thread the scheduler runs first}
 \end{enumerate}
@@ -294,32 +296,32 @@
 % MCQ key: C, A, B, A, D, A.
 \begin{enumerate}[start=29, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(6 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 1 point.}
+\item \textbf{(6 points)} \textit{Circle the letter of the correct answer for each part.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item What does the RTOS save and restore when switching between threads?
+\item \textbf{(1 point)} What does the RTOS save and restore when switching between threads?
 
 \mcfour{\textbf{(A)} The entire Flash image}{\textbf{(B)} All data in shared memory}{\textbf{(C)} Processor state, including register values}{\textbf{(D)} The executable code for each thread}
 
-\item Time slicing is enabled, but every other thread at the running thread's priority is blocked. What can happen when its time slice expires?
+\item \textbf{(1 point)} Time slicing is enabled, but every other thread at the running thread's priority is blocked. What can happen when its time slice expires?
 
 \mcfour{\textbf{(A)} It can continue if it is still the highest-priority ready thread.}{\textbf{(B)} A lower-priority ready thread must run next.}{\textbf{(C)} The scheduler must run a blocked thread next.}{\textbf{(D)} The kernel must enter the idle thread.}
 
 \lpbreak
-\item A thread calls \texttt{osDelay()}. Why can other threads execute while it waits?
+\item \textbf{(1 point)} A thread calls \texttt{osDelay()}. Why can other threads execute while it waits?
 
 \mcfour{\textbf{(A)} The delay suspends every thread at that priority.}{\textbf{(B)} The delay puts the calling thread into the blocked state.}{\textbf{(C)} The delay repeatedly polls the clock in the calling thread.}{\textbf{(D)} The delay restarts the thread after the timer expires.}
 
-\item One system has lower average latency, but sometimes misses its deadline. Another always responds before that deadline. Which behavior satisfies the real-time requirement?
+\item \textbf{(1 point)} One system has lower average latency, but sometimes misses its deadline. Another always responds before that deadline. Which behavior satisfies the real-time requirement?
 
 \mcfour{\textbf{(A)} Always responding before the deadline}{\textbf{(B)} Performing the fewest context switches}{\textbf{(C)} Running at the highest clock rate}{\textbf{(D)} Having the lowest average latency}
 
 \lpbreak
-\item A thread can execute as soon as the scheduler gives it CPU time. What state is it in while waiting for its turn?
+\item \textbf{(1 point)} A thread can execute as soon as the scheduler gives it CPU time. What state is it in while waiting for its turn?
 
 \mcfour{\textbf{(A)} Blocked}{\textbf{(B)} Terminated}{\textbf{(C)} Running}{\textbf{(D)} Ready}
 
-\item Two threads must serialize access to a shared peripheral. Which property of a mutex fits this use?
+\item \textbf{(1 point)} Two threads must serialize access to a shared peripheral. Which property of a mutex fits this use?
 
 \mcfour{\textbf{(A)} The thread that acquires it owns it until release.}{\textbf{(B)} It records a separate token for every peripheral interrupt.}{\textbf{(C)} It disables interrupts until it is released.}{\textbf{(D)} It forces the two threads to have the same priority.}
 \end{enumerate}
@@ -480,41 +482,41 @@ To protect a shared resource:\\[4pt]
 
 \vspace{6pt}
 \ifdefined\largePrintExam\else\small\fi
-% MCQ key: C, C, C, B, A, B, B, A.
+% MCQ key: C, C, B, B, A, B, B, A.
 \begin{enumerate}[start=33, label=\textbf{\arabic*.}, leftmargin=*, itemsep=10pt]
 
-\item \textbf{(16 points)} \textit{Circle the letter of the correct answer for each part. Each part is worth 2 points.}
+\item \textbf{(16 points)} \textit{Circle the letter of the correct answer for each part.}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*, itemsep=6pt]
-\item The USB host can recognize a HID keyboard but needs to know which fields in its reports contain key IDs. What describes those fields?
+\item \textbf{(2 points)} The USB host can recognize a HID keyboard but needs to know which fields in its reports contain key IDs. What describes those fields?
 
 \mcfour{\textbf{(A)} The USB device's vendor ID}{\textbf{(B)} The assigned USB address}{\textbf{(C)} The HID report descriptor}{\textbf{(D)} The SOF frame number}
 
-\item A full-speed host sends SOF packets even during intervals with no application data. What do these packets provide?
+\item \textbf{(2 points)} A full-speed host sends SOF packets even during intervals with no application data. What do these packets provide?
 
 \mcfour{\textbf{(A)} Confirmation that the last payload was accepted}{\textbf{(B)} The HID report format for the next interval}{\textbf{(C)} A periodic frame timing reference}{\textbf{(D)} A new address for each attached device}
 
-\item The application in STM32 main Flash is unusable. Which boot selection starts ST's factory updater?
+\item \textbf{(2 points)} A custom bootloader uses a persistent flag to indicate that a firmware update is pending. When should it clear the flag to mark the update complete?
 
-\mcfour{\textbf{(A)} Main Flash}{\textbf{(B)} The application stack in SRAM}{\textbf{(C)} System memory}{\textbf{(D)} The application's vector table}
+\mcfour{\textbf{(A)} After erasing the application pages}{\textbf{(B)} After programming the new application and verifying its CRC}{\textbf{(C)} As soon as it receives the update request}{\textbf{(D)} As soon as it receives the last byte, before verifying Flash}
 
-\item During a bootloader handoff, the application has its own vector table. Which two values are taken from its initial entries?
+\item \textbf{(2 points)} During a bootloader handoff, the application has its own vector table. Which two values are taken from its initial entries?
 
 \mcfour{\textbf{(A)} The application's Flash length and SRAM length}{\textbf{(B)} The application's initial MSP and its reset-handler address}{\textbf{(C)} The application's \texttt{.data} and \texttt{.bss} start addresses}{\textbf{(D)} The bootloader's initial MSP and its reset-handler address}
 
-\item A cooperative task returns after each call and must preserve a private counter between calls. Which declaration inside the function provides that storage?
+\item \textbf{(2 points)} A cooperative task returns after each call and must preserve a private counter between calls. Which declaration inside the function provides that storage?
 
 \mcfour{\textbf{(A)} \texttt{static unsigned count;}}{\textbf{(B)} \texttt{const unsigned count = 0;}}{\textbf{(C)} \texttt{enum \{ count = 0 \};}}{\textbf{(D)} \texttt{unsigned count = 0;}}
 
-\item Suppose a designer uses an unnecessarily short time slice. What cost increases when that choice causes more context switches?
+\item \textbf{(2 points)} Suppose a designer uses an unnecessarily short time slice. What cost increases when that choice causes more context switches?
 
 \mcfour{\textbf{(A)} The duration of every peripheral bus transaction}{\textbf{(B)} CPU time spent saving and restoring execution state}{\textbf{(C)} The number of stack bytes used by each local variable}{\textbf{(D)} Flash space occupied by the application image}
 
-\item A high-priority thread waits on a mutex held by a low-priority thread. Without priority inheritance, why can a medium-priority thread prolong that wait?
+\item \textbf{(2 points)} A low-priority thread holds a mutex needed by a high-priority thread. While the high-priority thread waits for the mutex, a medium-priority thread preempts the mutex holder and delays its release. What is this situation called?
 
-\mcfour{\textbf{(A)} It disables the interrupt that stores the mutex.}{\textbf{(B)} It can preempt the low-priority owner and delay the release.}{\textbf{(C)} It makes the high-priority thread drop the mutex.}{\textbf{(D)} It automatically becomes the owner when it is ready.}
+\mcfour{\textbf{(A)} Busy waiting}{\textbf{(B)} Priority inversion}{\textbf{(C)} Deadlock}{\textbf{(D)} Round-robin scheduling}
 
-\item An ISR posts three button events while the consumer cannot run. A counting semaphore starts at zero and has enough capacity. How many successful takes can the consumer make before blocking again if no new events arrive?
+\item \textbf{(2 points)} An ISR posts three button events while the consumer cannot run. A counting semaphore starts at zero and has enough capacity. How many successful takes can the consumer make before blocking again if no new events arrive?
 
 \mcfour{\textbf{(A)} Three}{\textbf{(B)} One}{\textbf{(C)} Two}{\textbf{(D)} Zero}
 \end{enumerate}
